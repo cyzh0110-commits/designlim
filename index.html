@@ -1229,7 +1229,8 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
   window.addEventListener('blur', endDrag);
   grid.addEventListener('mouseleave', function(e){ if(drag.down && e.buttons === 0) endDrag(); });
   grid.addEventListener('click', function(e){
-    if(drag.moved){ e.preventDefault(); e.stopPropagation(); }
+    if(!e.detail) return;
+    if(drag.moved || Math.abs(e.clientX - drag.x) > 8){ e.preventDefault(); e.stopPropagation(); }
   }, true);
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
