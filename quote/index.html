@@ -938,6 +938,226 @@
   }
 
   
+  /* ---- 간편 상담 · 정밀견적 신청 (고객용 웹 전용) ---- */
+  .consult {
+    position: relative;
+    z-index: 1;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 14px calc(74px + env(safe-area-inset-bottom));
+    scroll-margin-top: 10px;
+  }
+  @media (min-width: 860px) {
+    .consult { padding: 0 20px 44px; }
+  }
+  .consult-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-top: 3px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 18px 16px 16px;
+    box-shadow: var(--shadow);
+  }
+  @media (prefers-color-scheme: dark) {
+    .consult-card {
+      background: rgba(34, 34, 32, 0.94);
+      border-color: var(--border);
+      border-top-color: var(--teal);
+    }
+  }
+  .cf-kicker {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    border-radius: 999px;
+    padding: 3px 9px;
+    margin-bottom: 8px;
+  }
+  .cf-title {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+  }
+  .cf-sub {
+    margin: 0 0 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .cf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px 12px;
+  }
+  @media (min-width: 641px) {
+    .cf-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  @media (min-width: 641px) {
+    .cf-field.wide { grid-column: 1 / -1; }
+  }
+  .cf-lb {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cf-lb b { color: var(--accent-warn); font-weight: 800; }
+  .cf-lb .opt { font-size: 11px; font-weight: 500; color: var(--ink-muted); margin-left: 3px; }
+  .cf-field input[type="text"],
+  .cf-field input[type="tel"],
+  .cf-field select,
+  .cf-field textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface-sub);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .cf-field textarea { resize: vertical; min-height: 60px; line-height: 1.5; }
+  .cf-field input::placeholder,
+  .cf-field textarea::placeholder { color: var(--ink-muted); opacity: 0.72; font-size: 13px; }
+  .cf-field input:focus {
+    border-color: var(--teal);
+    background: var(--surface);
+  }
+  .cf-field select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2366635B' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  .cf-err {
+    display: block;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--accent-warn);
+  }
+  .cf-err[hidden] { display: none; }
+  .cf-field.bad input,
+  .cf-field.bad select,
+  .cf-field.bad textarea { border-color: var(--accent-warn); background: var(--surface); }
+  .cf-privacy {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-sub);
+  }
+  .cf-privacy summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    padding: 8px 11px;
+    list-style: none;
+  }
+  .cf-privacy summary::-webkit-details-marker { display: none; }
+  .cf-privacy summary::before { content: "＋ "; color: var(--teal-dark); font-weight: 800; }
+  .cf-privacy[open] summary::before { content: "－ "; }
+  .cf-privacy-body { padding: 0 11px 9px; font-size: 11px; line-height: 1.65; color: var(--ink-muted); }
+  .cf-privacy-body p { margin: 0 0 3px; }
+  .cf-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .cf-check input { width: 18px; height: 18px; flex: none; accent-color: var(--teal-dark); }
+  .cf-check b { color: var(--accent-warn); }
+  .cf-check.bad span { color: var(--accent-warn); }
+  .cf-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  @media (min-width: 641px) {
+    .cf-actions { grid-template-columns: 1.6fr 1fr; }
+  }
+  .cf-actions .cf-send { grid-column: 1 / -1; }
+  @media (min-width: 641px) {
+    .cf-actions .cf-send { grid-column: auto; }
+  }
+  .cf-copybox {
+    margin-top: 10px;
+    padding: 11px 12px;
+    background: var(--surface-sub);
+    border: 1px dashed var(--teal);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.55;
+    white-space: pre-line;
+    user-select: text;
+    -webkit-user-select: text;
+    color: var(--ink);
+  }
+  .cf-copybox[hidden] { display: none; }
+  .cf-hint {
+    margin: 9px 0 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .cf-hint b { color: var(--ink); }
+  .cf-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .cf-divider::before, .cf-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .cf-tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .cf-tel .num { color: var(--teal-dark); }
+  
+
+  
   /* Mobile sticky price bar */
   .price-bar {
     position: fixed;
@@ -1253,10 +1473,9 @@
 
       <div class="actions">
         
-        <button class="btn btn-primary btn-full" id="btnSms">📤 견적 내용 바로 문자 전송</button>
+        <button class="btn btn-primary btn-full" id="btnGoConsult">📝 간편 상담 · 정밀견적 신청</button>
         <button class="btn btn-sub" id="btnCopy">📋 견적 요약 복사 (카톡용)</button>
-        <a class="btn btn-sub" href="tel:010-3033-0629">📞 바로 전화 상담</a>
-        <a class="btn btn-full" href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener">📸 디자인림 포트폴리오 (@designlim_)</a>
+        <a class="btn btn-sub" href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener">📸 포트폴리오 (@designlim_)</a>
         
         
       </div>
@@ -1279,6 +1498,80 @@
     </div>
   </section>
 </main>
+
+
+<section class="consult" id="consultCard" aria-labelledby="consultTitle">
+  <div class="consult-card">
+    <span class="cf-kicker">무료 상담</span>
+    <h2 class="cf-title" id="consultTitle">간편 상담 · 정밀견적 신청</h2>
+    <p class="cf-sub">위에서 고르신 업종·평수·옵션은 문자에 자동으로 함께 담깁니다. 이름과 연락처만 남겨주시면 담당 부장이 직접 확인 후 정밀 견적과 실측 일정을 안내드립니다.</p>
+
+    <form id="cfForm" novalidate>
+      <div class="cf-grid">
+        <label class="cf-field">
+          <span class="cf-lb">이름 / 상호 <b>*</b></span>
+          <input type="text" id="cfName" name="name" placeholder="예: 홍길동 / OO카페" autocomplete="name" maxlength="40">
+          <span class="cf-err" id="cfErrName" hidden>이름 또는 상호를 적어주세요.</span>
+        </label>
+        <label class="cf-field">
+          <span class="cf-lb">연락처 <b>*</b></span>
+          <input type="tel" id="cfPhone" name="phone" inputmode="tel" placeholder="010-1234-5678" autocomplete="tel" maxlength="20">
+          <span class="cf-err" id="cfErrPhone" hidden>연락 가능한 번호를 정확히 적어주세요.</span>
+        </label>
+        <label class="cf-field">
+          <span class="cf-lb">현장 지역 / 주소 <span class="opt">선택</span></span>
+          <input type="text" id="cfPlace" name="place" placeholder="예: 경기 광주시 / OO상가 1층" maxlength="60">
+        </label>
+        <label class="cf-field">
+          <span class="cf-lb">예상 공사 시기 <span class="opt">선택</span></span>
+          <input type="text" id="cfWhen" name="when" placeholder="예: 2027년 1월 / 미정" maxlength="30">
+        </label>
+        <label class="cf-field wide">
+          <span class="cf-lb">유입 경로 <span class="opt">선택</span></span>
+          <select id="cfFrom" name="from">
+            <option value="">어디서 보셨나요?</option>
+            <option value="스레드">스레드</option>
+            <option value="인스타그램">인스타그램</option>
+            <option value="네이버 검색/블로그">네이버 검색/블로그</option>
+            <option value="당근">당근</option>
+            <option value="지인 소개">지인 소개</option>
+            <option value="기타">기타</option>
+          </select>
+        </label>
+        <label class="cf-field wide">
+          <span class="cf-lb">추가 문의 / 공사 범위 <span class="opt">선택</span></span>
+          <textarea id="cfMemo" name="memo" rows="2" placeholder="예: 주방·홀 전체 또는 부분 시공 등" maxlength="300"></textarea>
+        </label>
+      </div>
+
+      <details class="cf-privacy">
+        <summary>개인정보 수집·이용 안내 보기</summary>
+        <div class="cf-privacy-body">
+          <p>· 수집 항목: 이름(상호), 연락처, 현장 지역, 공사 시기, 유입 경로, 문의 내용</p>
+          <p>· 이용 목적: 상담 응대 및 견적 안내 (그 외 마케팅 활용 없음)</p>
+          <p>· 보유 기간: 상담 완료 후 1년, 이후 지체 없이 파기</p>
+          <p>· 동의를 거부하실 수 있으며, 이 경우 상담 신청이 제한됩니다.</p>
+        </div>
+      </details>
+      <label class="cf-check">
+        <input type="checkbox" id="cfAgree">
+        <span>위 개인정보 수집·이용에 동의합니다 <b>*</b></span>
+      </label>
+      <span class="cf-err" id="cfErrAgree" hidden>개인정보 수집·이용에 동의해 주세요.</span>
+
+      <div class="cf-actions">
+        <button class="btn btn-primary cf-send" type="submit" id="cfSend">📤 상담 신청 문자 보내기</button>
+        <button class="btn btn-sub" type="button" id="cfCopy">📋 내역 복사하기</button>
+      </div>
+      <div class="cf-copybox" id="cfCopyBox" hidden></div>
+      <p class="cf-hint">문자 앱이 열리면 <b>전송</b>만 눌러주세요. PC나 문자 앱이 없을 때는 [내역 복사하기]로 카톡에 붙여넣으시면 됩니다.</p>
+    </form>
+
+    <div class="cf-divider">또는</div>
+    <a class="cf-tel" href="tel:010-3033-0629">📞 대표님 바로 전화 걸기 · <span class="num">010-3033-0629</span></a>
+  </div>
+</section>
+
 
 
 <div class="price-bar" id="priceBar">
@@ -2657,13 +2950,124 @@
     if (e.target === $('thanksOverlay')) $('thanksOverlay').classList.remove('show');
   });
 
-  $('btnSms').addEventListener('click', function () {
-    var txt = buildSummaryText();
+  $('btnGoConsult').addEventListener('click', function () {
+    var el = $('consultCard');
+    if (!el) return;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - 10;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
+  /* ---- 간편 상담 신청 ---- */
+  function cfVal(id) {
+    var el = $(id);
+    return el && el.value ? el.value.replace(/^\s+|\s+$/g, '') : '';
+  }
+
+  function cfMark(fieldId, errId, bad) {
+    var el = $(fieldId);
+    var box = el ? el.closest('.cf-field') : null;
+    if (box) {
+      if (bad) box.classList.add('bad');
+      else box.classList.remove('bad');
+    }
+    var err = $(errId);
+    if (err) err.hidden = !bad;
+  }
+
+  function cfValidate() {
+    var okName = cfVal('cfName').length > 0;
+    var digits = cfVal('cfPhone').replace(/[^0-9]/g, '');
+    var okPhone = digits.length >= 9 && digits.length <= 11;
+    var okAgree = $('cfAgree').checked;
+    cfMark('cfName', 'cfErrName', !okName);
+    cfMark('cfPhone', 'cfErrPhone', !okPhone);
+    $('cfErrAgree').hidden = okAgree;
+    var chk = $('cfAgree').parentNode;
+    if (chk && chk.classList) {
+      if (okAgree) chk.classList.remove('bad');
+      else chk.classList.add('bad');
+    }
+    if (!okName) {
+      $('cfName').focus();
+      return false;
+    }
+    if (!okPhone) {
+      $('cfPhone').focus();
+      return false;
+    }
+    if (!okAgree) {
+      showToast('개인정보 수집·이용에 동의해 주세요');
+      return false;
+    }
+    return true;
+  }
+
+  function buildConsultText() {
+    var L = [];
+    L.push('[디자인림 간편 상담 · 정밀견적 신청]');
+    L.push('');
+    L.push('· 희망 견적 조건');
+    L.push('- 업종/규모: ' + $('sumSpace').textContent);
+    L.push('- 조건: ' + $('sumSpec').textContent);
+    L.push('- 선택 설비: ' + $('sumOpts').textContent);
+    L.push('- 간판: ' + $('sumSign').textContent);
+    L.push('- 내역: ' + $('sumSplit').textContent);
+    L.push('- 예상 공사금액(부가세 별도): ' + $('heroAmount').textContent);
+    L.push('');
+    L.push('· 상담 신청 정보');
+    L.push('- 이름/상호: ' + cfVal('cfName'));
+    L.push('- 연락처: ' + cfVal('cfPhone'));
+    if (cfVal('cfPlace')) L.push('- 현장: ' + cfVal('cfPlace'));
+    if (cfVal('cfWhen')) L.push('- 공사 시기: ' + cfVal('cfWhen'));
+    if (cfVal('cfFrom')) L.push('- 알게 된 경로: ' + cfVal('cfFrom'));
+    if (cfVal('cfMemo')) L.push('- 문의: ' + cfVal('cfMemo').replace(/\s*\n\s*/g, ' / '));
+    L.push('');
+    L.push('· 개인정보 수집·이용 동의함 (상담 완료 후 1년 보관)');
+    return L.join('\n');
+  }
+
+  function cfReveal(txt) {
+    var box = $('cfCopyBox');
+    box.textContent = txt;
+    box.hidden = false;
+    showToast('아래 내역을 길게 눌러 복사하세요');
+  }
+
+  $('cfForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!cfValidate()) return;
+    var txt = buildConsultText();
     var sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
     window.location.href = 'sms:010-3033-0629' + sep + 'body=' + encodeURIComponent(txt);
     setTimeout(function () {
-      showThanksModal('문자 전송이 준비되었습니다.<br>확인 후 담당자가 곧 연락드리겠습니다!');
+      showThanksModal('상담 신청 내용이 문자로 준비되었습니다.<br>전송만 누르면 담당자가 곧 연락드리겠습니다!');
     }, 350);
+  });
+
+  $('cfCopy').addEventListener('click', function () {
+    if (!cfValidate()) return;
+    var txt = buildConsultText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        showThanksModal('상담 신청 내역이 복사되었습니다.<br>카톡이나 문자로 보내주시면 담당자가 곧 연락드리겠습니다!');
+      }).catch(function () {
+        cfReveal(txt);
+      });
+      return;
+    }
+    cfReveal(txt);
+  });
+
+  ['cfName', 'cfPhone'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      cfMark(id, id === 'cfName' ? 'cfErrName' : 'cfErrPhone', false);
+    });
+  });
+  $('cfAgree').addEventListener('change', function () {
+    if (!$('cfAgree').checked) return;
+    $('cfErrAgree').hidden = true;
+    var chk = $('cfAgree').parentNode;
+    if (chk && chk.classList) chk.classList.remove('bad');
   });
 
   $('btnCopy').addEventListener('click', function () {
