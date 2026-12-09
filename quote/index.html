@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>디자인림(DESIGN LIM) 인테리어 간이 견적 계산기</title>
+<style>
+  :root {
+    --bg: #FAF8F2;
+    --surface: #FFFFFF;
+    --surface-sub: #F2EFE6;
+    --ink: #292929;
+    --ink-muted: #66635B;
+    --border: #E5E0D3;
+    --teal: #59C0C0;
+    --teal-dark: #3B9E9E;
+    --teal-soft: #E5F5F5;
+    --yellow: #FFDB15;
+    --yellow-ink: #292929;
+    --dark-bar: #292929;
+    --dark-bar-ink: #FAF8F2;
+    --accent-warn: #D96B27;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(41, 41, 41, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181817;
+      --surface: #232321;
+      --surface-sub: #2D2C29;
+      --ink: #F5F2EA;
+      --ink-muted: #A8A399;
+      --border: #383631;
+      --teal: #59C0C0;
+      --teal-dark: #75D1D1;
+      --teal-soft: #1E3434;
+      --yellow: #FFDB15;
+      --yellow-ink: #1F1F1D;
+      --dark-bar: #121211;
+      --dark-bar-ink: #F5F2EA;
+      --accent-warn: #F08A4B;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  .num {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Header Bar */
+  .topbar {
+    background: var(--dark-bar);
+    color: var(--dark-bar-ink);
+    padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+    border-bottom: 3px solid var(--teal);
+  }
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: #B9B4A8;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.1);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #CFCAC0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .mode-btn.active {
+    background: var(--teal);
+    color: #161615;
+  }
+
+  /* Main Layout */
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 820px) {
+    .wrap {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+      padding: 22px 20px 36px;
+      gap: 20px;
+    }
+    .result-col {
+      position: sticky;
+      top: 16px;
+    }
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  /* Chip Grids */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .chip-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: all 0.14s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .chip-btn .sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+  .chip-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: var(--ink);
+  }
+  .chip-btn.active .sub {
+    color: var(--teal-dark);
+    font-weight: 600;
+  }
+
+  /* Area Slider & Input */
+  .area-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .area-input-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+  }
+  .area-input-box input {
+    width: 52px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .area-sqm {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-left: auto;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--teal);
+    height: 6px;
+    cursor: pointer;
+  }
+  .range-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* Option Toggles */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.14s ease;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+    width: 100%;
+  }
+  .opt-item.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .opt-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .opt-name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .opt-desc {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .opt-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .opt-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal-dark);
+  }
+  .toggle-pill {
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--border);
+    position: relative;
+    transition: background 0.15s ease;
+  }
+  .toggle-pill::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.15s ease;
+  }
+  .opt-item.active .toggle-pill {
+    background: var(--teal);
+  }
+  .opt-item.active .toggle-pill::after {
+    transform: translateX(16px);
+  }
+
+  /* Result Card */
+  .quote-hero {
+    background: var(--yellow);
+    color: var(--yellow-ink);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .quote-hero-label {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quote-hero-amount {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 6px 0 4px;
+    letter-spacing: -0.5px;
+  }
+  .quote-hero-sub {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 12px;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .sum-row .lbl { color: var(--ink-muted); }
+  .sum-row .val { font-weight: 700; }
+
+  /* Breakdown Bars */
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .bar-track {
+    height: 7px;
+    background: var(--surface-sub);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Internal Margin Controls */
+  .internal-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .internal-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-warn);
+    margin-bottom: 8px;
+  }
+  .margin-Sliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .margin-field label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+
+  /* Action Buttons */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-sub {
+    background: var(--surface-sub);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #161615;
+  }
+  .btn-full {
+    grid-column: 1 / -1;
+    background: var(--dark-bar);
+    color: var(--dark-bar-ink);
+  }
+
+  .notice {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--dark-bar);
+    color: var(--dark-bar-ink);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <polygon points="18,4 32,30 4,30" fill="#59C0C0"/>
+        <polygon points="18,4 32,30 22,30" fill="#FFDB15"/>
+      </svg>
+      <div>
+        <span class="brand-title">DESIGN LIM 견적 계산기</span>
+        <span class="brand-sub">상업공간 인테리어 · 사인 · 시공</span>
+      </div>
+    </div>
+    </div>
+</header>
+
+<main class="wrap">
+  <section class="col">
+    <!-- 1. 업종 -->
+    <div class="card">
+      <div class="sec-head">
+        <span class="sec-title">1. 공간 유형</span>
+        <span class="sec-badge" id="badgeBiz">카페 · 디저트</span>
+      </div>
+      <div class="grid-3" id="bizGrid">
+        <button class="chip-btn" data-biz="office"><span>🏪 기본 상가·매장</span><span class="sub">소형매장·사무실</span></button>
+        <button class="chip-btn" data-biz="cafe"><span>☕ 카페·디저트</span><span class="sub">주방·홀 동선</span></button>
+        <button class="chip-btn" data-biz="food"><span>🍽️ 식당·주점</span><span class="sub">설비·덕트 중심</span></button>
+        <button class="chip-btn" data-biz="beauty"><span>💇 미용·뷰티</span><span class="sub">조명·거울·급배수</span></button>
+        <button class="chip-btn" data-biz="academy"><span>📐 학원·연습실</span><span class="sub">가벽·방음·바닥</span></button>
+        <button class="chip-btn" data-biz="home"><span>🏠 주거·아파트</span><span class="sub">전체 리모델링</span></button>
+      </div>
+    </div>
+
+    <!-- 2. 면적 -->
+    <div class="card">
+      <div class="sec-head">
+        <span class="sec-title">2. 전용 면적</span>
+        <span class="sec-badge num" id="badgeSqm">49.6㎡</span>
+      </div>
+      <div class="area-row">
+        <div class="area-input-box">
+          <input type="number" id="areaInput" min="4" max="150" value="15">
+          <span>평</span>
+        </div>
+        <span class="area-sqm num" id="areaSqmText">약 49.6㎡ (실측 전 기준)</span>
+      </div>
+      <input type="range" id="areaRange" min="4" max="150" value="12">
+      <div class="range-ticks"><span>4평</span><span>40평</span><span>80평</span><span>120평</span><span>150평</span></div>
+    </div>
+
+    <!-- 3. 철거 & 마감 -->
+    <div class="card">
+      <div class="sec-head">
+        <span class="sec-title">3. 현장 상태 및 마감 등급</span>
+      </div>
+      <div class="grid-3" id="demoGrid" style="margin-bottom:10px;">
+        <button class="chip-btn" data-demo="none"><span>신축 · 공실</span><span class="sub">철거 없음</span></button>
+        <button class="chip-btn" data-demo="part"><span>부분 철거</span><span class="sub">칸막이·바닥</span></button>
+        <button class="chip-btn" data-demo="full"><span>전체 철거</span><span class="sub">올철거·폐기물</span></button>
+      </div>
+      <div class="grid-3" id="gradeGrid">
+        <button class="chip-btn" data-grade="value"><span>실속형</span><span class="sub">가성비 마감</span></button>
+        <button class="chip-btn" data-grade="std"><span>표준형</span><span class="sub">디자인림 기본</span></button>
+        <button class="chip-btn" data-grade="high"><span>하이엔드</span><span class="sub">맞춤 집기·간접</span></button>
+      </div>
+    </div>
+
+    <!-- 4. 추가 공정 -->
+    <div class="card">
+      <div class="sec-head">
+        <span class="sec-title">4. 추가 설비 · 사인 옵션</span>
+        <span class="sec-badge" id="badgeOptCount">1개 선택</span>
+      </div>
+      <div class="opt-list" id="optList">
+        <button class="opt-item" data-opt="bath">
+          <div class="opt-left">
+            <span class="opt-name">🚿 화장실 · 급배수 신설/이전</span>
+            <span class="opt-desc">방수, 위생도기, 급배수 배관 포함 (2~3평 기준)</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+300만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="hood">
+          <div class="opt-left">
+            <span class="opt-name">🌀 주방 후드 · 덕트 환기</span>
+            <span class="opt-desc">스텐 후드, 시로코팬, 배기 덕트 (기기 2대~ 기준)</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+150만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="door">
+          <div class="opt-left">
+            <span class="opt-name">🪟 폴딩도어 · 외부 강화창호</span>
+            <span class="opt-desc">폴딩도어 신설 150만 / 강화도어 110만 기준</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+150만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="sign">
+          <div class="opt-left">
+            <span class="opt-name">✨ 외부 간판 · 사인물 제작/시공</span>
+            <span class="opt-desc">별도 판매가 기준 (소형 270만 · 25평↑ 320만)</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+270만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="hvac">
+          <div class="opt-left">
+            <span class="opt-name">❄️ 천장형 냉난방기 (4way)</span>
+            <span class="opt-desc">평수 비례 1~2대 기준 (기존 재사용 시 제외)</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+250만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="col result-col">
+    <div class="card">
+      <div class="sec-head">
+        <span class="sec-title">예상 견적 리포트</span>
+        <span class="sec-badge num" id="perPyeongBadge">평당 185만</span>
+      </div>
+
+      <div class="quote-hero">
+        <div class="quote-hero-label">
+          <span>예상 도급금액 (VAT 10% 포함)</span>
+          <span class="num" id="heroSummaryTag">카페 · 15평</span>
+        </div>
+        <div class="quote-hero-amount num" id="heroAmount">2,640만 ~ 3,040만 원</div>
+        <div class="quote-hero-sub num" id="heroSub">공급가 약 2,582만 원 · 부가세 약 258만 원</div>
+      </div>
+
+      <div class="summary-rows">
+        <div class="sum-row"><span class="lbl">공간 · 규모</span><span class="val" id="sumSpace">기본 상가·매장 · 12평 (39.7㎡)</span></div>
+        <div class="sum-row"><span class="lbl">인테리어 · 간판 분리</span><span class="val num" id="sumSplit">인테리어 약 980만 · 간판 약 260만</span></div>
+        <div class="sum-row"><span class="lbl">철거 · 마감</span><span class="val" id="sumSpec">부분 철거 · 표준형</span></div>
+        <div class="sum-row"><span class="lbl">추가 옵션</span><span class="val" id="sumOpts">외부 간판</span></div>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:8px;">
+        <span class="sec-title" style="font-size:13px;">공종별 예상 비중</span>
+      </div>
+      <div class="bars" id="barsWrap"></div>
+
+      <div class="actions">
+        <button class="btn btn-sub" id="btnCopy">📋 견적 요약 복사하기</button>
+        <a class="btn btn-primary" href="tel:010-3033-0629">📞 바로 전화 상담</a>
+        <a class="btn btn-full" href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener">📸 디자인림 포트폴리오 보기 (@designlim_)</a>
+      </div>
+
+      <div id="copyBox" style="display:none; margin-top:10px; padding:11px 12px; background:var(--surface-sub); border:1px dashed var(--teal); border-radius:10px; font-size:12px; white-space:pre-line; user-select:text; -webkit-user-select:text;"></div>
+
+      <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(89,192,192,0.12); border:1px solid rgba(89,192,192,0.35); font-size:12.5px; line-height:1.55;">
+        <strong style="display:block; margin-bottom:4px; color:var(--teal);">🎁 디자인림 현장 특전</strong>
+        • 가계약 시 <strong>3D 시안 무료 제공</strong> &amp; 추가금 없는 투명 견적<br>
+        • 본계약 진행 시 <strong>대표님 기분 좋으시면 유리 시트지 서비스나 소정 할인</strong>까지!
+      </div>
+
+      <p class="notice">
+        ※ 본 계산기는 실측 전 예비 예산 파악용 기준입니다. 천장고, 전기 증설, 기존 설비 상태 및 현장 양중 여건에 따라 실측 후 정밀 견적이 확정됩니다.<br>
+        ※ 디자인림 (경기 광주시 곤지암읍 광여로 748-16 · 담당 박태민 부장 010-3033-0629)
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+(() => {
+  const BIZ_DATA = {
+    office:  { name: '기본 상가·매장', basePerPyeong: 850000,  weights: { wood: 0.30, paint: 0.22, floor: 0.18, elec: 0.20, plmb: 0.03, etc: 0.07 } },
+    cafe:    { name: '카페·디저트',    basePerPyeong: 1320000, weights: { wood: 0.28, paint: 0.16, floor: 0.15, elec: 0.20, plmb: 0.13, etc: 0.08 } },
+    food:    { name: '식당·주점',      basePerPyeong: 1320000, weights: { wood: 0.22, paint: 0.14, floor: 0.16, elec: 0.18, plmb: 0.20, etc: 0.10 } },
+    beauty:  { name: '미용·뷰티',      basePerPyeong: 880000,  weights: { wood: 0.26, paint: 0.18, floor: 0.16, elec: 0.22, plmb: 0.12, etc: 0.06 } },
+    academy: { name: '학원·연습실',    basePerPyeong: 750000,  weights: { wood: 0.36, paint: 0.20, floor: 0.16, elec: 0.18, plmb: 0.04, etc: 0.06 } },
+    home:    { name: '주거·아파트',    basePerPyeong: 850000,  weights: { wood: 0.24, paint: 0.20, floor: 0.18, elec: 0.16, plmb: 0.15, etc: 0.07 } }
+  };
+
+  const DEMO_RATE = {
+    none: { label: '신축·공실', perPyeong: 0,      baseFee: 0 },
+    part: { label: '부분 철거', perPyeong: 80000,  baseFee: 330000 },
+    full: { label: '전체 철거', perPyeong: 160000, baseFee: 660000 }
+  };
+
+  const GRADE_MULT = {
+    value: { label: '실속형', mult: 0.85 },
+    std:   { label: '표준형', mult: 1.00 },
+    high:  { label: '하이엔드', mult: 1.25 }
+  };
+
+  // sign은 마진 미적용 별도 판매가(VAT 포함 기준), 나머지는 직접공사비 기준
+  const OPT_DATA = {
+    bath: { label: '화장실·급배수', calc: (p) => (p >= 20 ? 4200000 : 3000000) },
+    hood: { label: '주방 후드·덕트', calc: (p) => (p >= 20 ? 2200000 : 1500000) },
+    door: { label: '폴딩·강화도어', calc: () => 1500000 },
+    sign: { label: '외부 간판·사인', calc: (p) => (p >= 25 ? 3200000 : 2700000), isSalePrice: true },
+    hvac: { label: '천장형 냉난방기', calc: (p) => (p >= 22 ? 4200000 : 2500000) }
+  };
+
+  const KEYS = {
+    biz: 'dl_quote_biz',
+    area: 'dl_quote_area',
+    demo: 'dl_quote_demo',
+    grade: 'dl_quote_grade',
+    opt_bath: 'dl_quote_opt_bath',
+    opt_hood: 'dl_quote_opt_hood',
+    opt_door: 'dl_quote_opt_door',
+    opt_sign: 'dl_quote_opt_sign',
+    opt_hvac: 'dl_quote_opt_hvac',
+    
+  };
+
+  const state = {
+    biz: localStorage.getItem(KEYS.biz) || 'office',
+    area: Number(localStorage.getItem(KEYS.area)) || 12,
+    demo: localStorage.getItem(KEYS.demo) || 'part',
+    grade: localStorage.getItem(KEYS.grade) || 'std',
+    opts: {
+      bath: localStorage.getItem(KEYS.opt_bath) === '1',
+      hood: localStorage.getItem(KEYS.opt_hood) === '1',
+      door: localStorage.getItem(KEYS.opt_door) === '1',
+      sign: localStorage.getItem(KEYS.opt_sign) ? localStorage.getItem(KEYS.opt_sign) === '1' : true,
+      hvac: localStorage.getItem(KEYS.opt_hvac) === '1'
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function fmtMan(won) {
+    const man = Math.round(won / 10000);
+    return man.toLocaleString('ko-KR') + '만';
+  }
+  function fmtWon(won) {
+    return Math.round(won).toLocaleString('ko-KR') + '원';
+  }
+
+  function render() {
+
+
+    // Selections
+    document.querySelectorAll('#bizGrid .chip-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.biz === state.biz);
+    });
+    document.querySelectorAll('#demoGrid .chip-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.demo === state.demo);
+    });
+    document.querySelectorAll('#gradeGrid .chip-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.grade === state.grade);
+    });
+    document.querySelectorAll('#optList .opt-item').forEach(b => {
+      b.classList.toggle('active', !!state.opts[b.dataset.opt]);
+    });
+
+    const p = Math.max(4, Math.min(150, state.area));
+    $('areaInput').value = p;
+    $('areaRange').value = p;
+    const sqm = (p * 3.3058).toFixed(1);
+    $('badgeSqm').textContent = sqm + '㎡';
+    $('areaSqmText').textContent = `약 ${sqm}㎡ (실측 전 예비 추정)`;
+    $('badgeBiz').textContent = BIZ_DATA[state.biz].name;
+
+    const activeOpts = Object.keys(state.opts).filter(k => state.opts[k]);
+    $('badgeOptCount').textContent = `${activeOpts.length}개 선택`;
+
+    // Cost Calculation (간판은 별도 판매가, 나머지는 직접공사비 + 8%/12% + VAT)
+    const biz = BIZ_DATA[state.biz];
+    const scaleFactor = p < 10 ? 1.30 : p <= 15 ? 1.15 : p > 35 ? 0.94 : 1.0;
+    const baseDirect = p * biz.basePerPyeong * GRADE_MULT[state.grade].mult * scaleFactor;
+    const demoDirect = p * DEMO_RATE[state.demo].perPyeong + DEMO_RATE[state.demo].baseFee;
+    let optDirect = 0;
+    activeOpts.forEach(k => {
+      if (!OPT_DATA[k].isSalePrice) optDirect += OPT_DATA[k].calc(p);
+    });
+
+    const directCost = baseDirect + demoDirect + optDirect;
+    const expRate = 0.08;
+    const profRate = 0.12;
+
+    const expAmt = Math.round(directCost * expRate);
+    const profAmt = Math.round(directCost * profRate);
+    const interiorSupply = directCost + expAmt + profAmt;
+    const interiorVat = Math.round(interiorSupply * 0.1);
+    const interiorTotal = interiorSupply + interiorVat;
+
+    const signTotal = state.opts.sign ? OPT_DATA.sign.calc(p) : 0;
+    const signSupply = Math.round(signTotal / 1.1);
+    const signVat = signTotal - signSupply;
+
+    const supplyAmt = interiorSupply + signSupply;
+    const vatAmt = interiorVat + signVat;
+    const totalAmt = interiorTotal + signTotal;
+
+    const lowAmt = totalAmt * 0.95;
+    const highAmt = totalAmt * 1.25;
+
+    $('heroSummaryTag').textContent = `${biz.name} · ${p}평`;
+    $('heroAmount').textContent = `${fmtMan(lowAmt)} ~ ${fmtMan(highAmt)} 원`;
+    $('heroSub').textContent = `기준 도급 ${fmtMan(totalAmt)} 원 (공급 ${fmtMan(supplyAmt)} · 부가세 ${fmtMan(vatAmt)})`;
+    $('perPyeongBadge').textContent = `평당 약 ${fmtMan(totalAmt / p)}`;
+
+
+
+    // Summary rows
+    $('sumSpace').textContent = `${biz.name} · ${p}평 (${sqm}㎡)`;
+    $('sumSplit').textContent = state.opts.sign ? `인테리어 약 ${fmtMan(interiorTotal)} · 간판 약 ${fmtMan(signTotal)}` : `인테리어 약 ${fmtMan(interiorTotal)} (간판 미선택)`;
+    $('sumSpec').textContent = `${DEMO_RATE[state.demo].label} · ${GRADE_MULT[state.grade].label}`;
+    $('sumOpts').textContent = activeOpts.length ? activeOpts.map(k => OPT_DATA[k].label).join(', ') : '없음';
+
+    // Summary text box update if open
+    const copyBox = $('copyBox');
+    if (copyBox.style.display !== 'none') {
+      copyBox.textContent = `[디자인림 간이 견적 안내]\n- 유형/규모: ${$('sumSpace').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 도급금액(VAT 포함): ${$('heroAmount').textContent}\n* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.`;
+    }
+
+    // Breakdown Bars
+    const multInt = (1 + expRate + profRate) * 1.1;
+    const catTotals = [
+      { label: '가설 · 철거 · 폐기물', val: (demoDirect + baseDirect * biz.weights.etc) * multInt },
+      { label: '목공 · 가벽 · 천장',   val: (baseDirect * biz.weights.wood + (state.opts.door ? OPT_DATA.door.calc(p) : 0)) * multInt },
+      { label: '도장 · 필름 · 마감',   val: (baseDirect * biz.weights.paint) * multInt },
+      { label: '바닥 · 타일',          val: (baseDirect * biz.weights.floor) * multInt },
+      { label: '전기 · 조명 · 냉난방', val: (baseDirect * biz.weights.elec + (state.opts.hvac ? OPT_DATA.hvac.calc(p) : 0)) * multInt },
+      { label: '설비 · 덕트 · 간판',   val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0)) * multInt + signTotal }
+    ];
+    const sumCat = catTotals.reduce((a, b) => a + b.val, 0) || 1;
+    $('barsWrap').innerHTML = catTotals.map(c => {
+      const pct = Math.round((c.val / sumCat) * 100);
+      return `
+        <div class="bar-item">
+          <div class="bar-meta">
+            <span>${c.label}</span>
+            <span class="num"><strong>${fmtMan(c.val)}원</strong> (${pct}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Event bindings
+
+  $('bizGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip-btn');
+    if (!btn) return;
+    state.biz = btn.dataset.biz;
+    localStorage.setItem(KEYS.biz, state.biz);
+    render();
+  });
+
+  $('demoGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip-btn');
+    if (!btn) return;
+    state.demo = btn.dataset.demo;
+    localStorage.setItem(KEYS.demo, state.demo);
+    render();
+  });
+
+  $('gradeGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip-btn');
+    if (!btn) return;
+    state.grade = btn.dataset.grade;
+    localStorage.setItem(KEYS.grade, state.grade);
+    render();
+  });
+
+  $('optList').addEventListener('click', (e) => {
+    const btn = e.target.closest('.opt-item');
+    if (!btn) return;
+    const k = btn.dataset.opt;
+    state.opts[k] = !state.opts[k];
+    localStorage.setItem(KEYS['opt_' + k], state.opts[k] ? '1' : '0');
+    render();
+  });
+
+  $('areaRange').addEventListener('input', (e) => {
+    state.area = Number(e.target.value);
+    localStorage.setItem(KEYS.area, String(state.area));
+    render();
+  });
+  $('areaInput').addEventListener('change', (e) => {
+    state.area = Math.max(4, Math.min(150, Number(e.target.value) || 15));
+    localStorage.setItem(KEYS.area, String(state.area));
+    render();
+  });
+
+
+
+  $('btnCopy').addEventListener('click', async () => {
+    const box = $('copyBox');
+    const txt = `[디자인림 간이 견적 안내]\n- 유형/규모: ${$('sumSpace').textContent}\n- 분리내역: ${$('sumSplit').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 도급금액(VAT 포함): ${$('heroAmount').textContent}\n* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.`;
+    box.textContent = txt;
+    box.style.display = 'block';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+        showToast('견적 요약이 복사되었습니다! 카톡에 붙여넣기 하세요');
+        return;
+      }
+    } catch (e) {}
+    showToast('아래 문구를 길게 눌러 복사하세요');
+  });
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
