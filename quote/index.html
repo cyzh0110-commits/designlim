@@ -566,6 +566,77 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  /* Thanks Performance Modal */
+  .thanks-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(18, 18, 17, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .thanks-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .thanks-card {
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--teal);
+    border-radius: 20px;
+    padding: 28px 24px 22px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    transform: scale(0.92) translateY(10px);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .thanks-overlay.show .thanks-card {
+    transform: scale(1) translateY(0);
+  }
+  .thanks-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    display: block;
+  }
+  .thanks-brand {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  .thanks-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .thanks-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .thanks-close {
+    background: var(--teal);
+    color: #161615;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
 </style>
 </head>
 <body>
@@ -803,6 +874,19 @@
 
 <div class="toast" id="toast">복사되었습니다</div>
 
+<div class="thanks-overlay" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+  <div class="thanks-card">
+    <svg class="thanks-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <polygon points="18,4 32,30 4,30" fill="#59C0C0"/>
+      <polygon points="18,4 32,30 22,30" fill="#FFDB15"/>
+    </svg>
+    <div class="thanks-brand">DESIGN LIM</div>
+    <div class="thanks-title" id="thanksTitle">감사합니다!</div>
+    <div class="thanks-desc" id="thanksDesc">남겨주신 조건 확인 후<br>담당자(박태민 부장)가 곧 연락드리겠습니다.</div>
+    <button class="thanks-close" id="btnThanksClose">확인</button>
+  </div>
+</div>
+
 <script>
 (() => {
   const BIZ_DATA = {
@@ -1036,10 +1120,22 @@
     return `[디자인림 간이 견적 문의]\n- 유형/규모: ${$('sumSpace').textContent}\n- 분리내역: ${$('sumSplit').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 공사금액(부가세 별도): ${$('heroAmount').textContent}\n* 위 조건으로 상담 요청드립니다.`;
   }
 
+  function showThanksModal(descText) {
+    if (descText) $('thanksDesc').innerHTML = descText;
+    $('thanksOverlay').classList.add('show');
+  }
+  $('btnThanksClose').addEventListener('click', () => {
+    $('thanksOverlay').classList.remove('show');
+  });
+  $('thanksOverlay').addEventListener('click', (e) => {
+    if (e.target === $('thanksOverlay')) $('thanksOverlay').classList.remove('show');
+  });
+
   $('btnSms').addEventListener('click', () => {
     const txt = buildSummaryText();
     const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
     window.location.href = `sms:010-3033-0629${sep}body=${encodeURIComponent(txt)}`;
+    setTimeout(() => showThanksModal('문자 전송이 준비되었습니다.<br>확인 후 담당자가 곧 연락드리겠습니다!'), 350);
   });
 
   $('btnCopy').addEventListener('click', async () => {
@@ -1050,7 +1146,7 @@
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(txt);
-        showToast('견적 요약이 복사되었습니다! 카톡에 붙여넣기 하세요');
+        showThanksModal('견적 요약이 복사되었습니다.<br>카톡이나 문자로 보내주시면 곧 연락드리겠습니다!');
         return;
       }
     } catch (e) {}
