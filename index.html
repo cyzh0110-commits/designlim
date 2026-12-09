@@ -2293,7 +2293,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     var dx = b.x - a.x, dy = b.y - a.y;
     if(dx > 1.4) mmDir = 1; else if(dx < -1.4) mmDir = -1;   /* 좌우 반전은 히스테리시스로 떨림 방지 */
     var slope = Math.atan2(dy, Math.abs(dx) || .001) * 180 / Math.PI;
-    var tilt = Math.max(-15, Math.min(15, slope * 0.45));
+    var settle = mmT > 0.88 ? Math.max(0, (1 - mmT) / 0.12) : 1;   /* 주차 지점에서 차체를 바로 세운다 */
+    var tilt = Math.max(-12, Math.min(12, slope * 0.45)) * settle;
     var flip = mmDir > 0 ? -1 : 1;   /* 스프라이트 앞머리가 왼쪽 아래를 향함 → 오른쪽 진행 시 반전 */
     mmEv5Body.style.transform = 'scaleX(' + flip + ') rotate(' + (flip < 0 ? -tilt : tilt).toFixed(2) + 'deg)';
   }
