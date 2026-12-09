@@ -256,13 +256,9 @@
   .sw .chex{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;}
 
   .items{list-style:none;margin:0;padding:0;}
-  .item{
-    display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start;
-    padding:13px 0;border-top:1px solid var(--line);
-    color:inherit;text-decoration:none;
-  }
-  .items .item:first-child{border-top:0;padding-top:0;}
-  .items .item:last-child{padding-bottom:0;}
+  .items .item{padding:13px 0;border-top:1px solid var(--line);}
+  .items li:first-child .item{border-top:0;padding-top:0;}
+  .items li:last-child .item{padding-bottom:0;}
   .item-cat{
     font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--mint-dark);
     background:var(--mint-soft);border:1px solid var(--mint-line);
@@ -1072,7 +1068,7 @@
     setFont(ctx, 23, 600, 0);
     ctx.fillStyle = '#8B867A';
     var pickNames = t.items.slice(0, 2).map(function(it){ return it.name; }).join('  ·  ');
-    ctx.fillText(fitText(ctx, '함께 두면 좋은 것  ' + pickNames, 912), 84, 1010);
+    ctx.fillText(fitText(ctx, '함께 두면 좋은 것  ·  ' + pickNames, 912), 84, 1010);
 
     // 하단 CTA 밴드
     roundRect(ctx, 84, 1092, 912, 168, 26);
