@@ -611,16 +611,38 @@
     display: block;
     filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
   }
+  .thanks-yomi-wrap {
+    position: relative;
+    width: 148px;
+    height: 148px;
+    margin: 4px auto 10px;
+  }
   .thanks-yomi {
+    position: absolute;
+    left: 18px;
+    top: 22px;
     width: 112px;
     height: 112px;
     border-radius: 50%;
     object-fit: cover;
     object-position: center 20%;
     border: 3px solid var(--teal);
-    margin: 8px auto 12px;
     display: block;
     box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+  }
+  .thanks-arc {
+    position: absolute;
+    inset: 0;
+    width: 148px;
+    height: 148px;
+    pointer-events: none;
+  }
+  .thanks-arc text {
+    font-family: 'Jua', 'Pretendard', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--teal-dark);
+    letter-spacing: 0.8px;
   }
   .thanks-brand {
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
@@ -930,7 +952,17 @@
 <div class="thanks-overlay" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
   <div class="thanks-card">
     <img class="thanks-logo-wide" src="designlim-logo.png" alt="DESIGN LIM">
-    <img class="thanks-yomi" src="yomi-thanks.jpg" alt="디자인림 감사 인사">
+    <div class="thanks-yomi-wrap">
+      <img class="thanks-yomi" src="yomi-thanks.jpg" alt="디자인림 감사 인사">
+      <svg class="thanks-arc" viewBox="0 0 148 148" aria-hidden="true">
+        <defs>
+          <path id="ambassadorArc" d="M 68,14 A 64,64 0 0,1 136,78" />
+        </defs>
+        <text>
+          <textPath href="#ambassadorArc" startOffset="6%">디자인림 홍보대사!</textPath>
+        </text>
+      </svg>
+    </div>
     <div class="thanks-title" id="thanksTitle">감사합니다!</div>
     <div class="thanks-desc" id="thanksDesc">남겨주신 조건 확인 후<br>담당자(박태민 부장)가 곧 연락드리겠습니다.</div>
     <button class="thanks-close" id="btnThanksClose">확인</button>
