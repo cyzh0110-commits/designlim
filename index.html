@@ -1228,16 +1228,16 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
   }, true);
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hoverPause = false, touchPause = false, carouselInView = false;
+  var touchPause = false, carouselInView = false;
+  var hoverless = window.matchMedia('(hover: none)').matches;
   function modalOpen(){ return document.body.classList.contains('lock'); }
   if(!reduceMotion){
     setInterval(function(){
-      if(!carouselInView || hoverPause || touchPause || drag.down || document.hidden || modalOpen()) return;
+      if(!carouselInView || touchPause || drag.down || document.hidden || modalOpen()) return;
+      if(!hoverless && carousel.matches(':hover')) return;
       slide(1);
     }, 4800);
   }
-  carousel.addEventListener('mouseenter', function(){ hoverPause = true; });
-  carousel.addEventListener('mouseleave', function(){ hoverPause = false; });
   carousel.addEventListener('touchstart', function(){ touchPause = true; }, {passive:true});
   carousel.addEventListener('touchend', function(){ setTimeout(function(){ touchPause = false; }, 4000); }, {passive:true});
   carousel.addEventListener('touchcancel', function(){ touchPause = false; }, {passive:true});
