@@ -96,6 +96,7 @@ body.lock .prog{opacity:0;}
 .btn-quote{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;
   font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;white-space:nowrap;
   box-shadow:0 8px 20px rgba(30,30,28,.18);transition:transform .2s var(--ease),box-shadow .2s,background .2s;}
+.btn-quote .bq-short{display:none;}
 .btn-quote:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(30,30,28,.24);background:#000;}
 .btn-quote:active{transform:translateY(0) scale(.98);}
 .burger{display:none;width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:var(--shadow-sm);
@@ -178,7 +179,7 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 .hero-visual{position:relative;}
 .studio{position:relative;border-radius:28px;overflow:hidden;background:#E8E2D5;box-shadow:var(--shadow-lg);
   transform:translateZ(0);}
-.studio img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/11.4;transition:transform 1.2s var(--ease);}
+.studio img{width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:1672/941;transition:transform 1.2s var(--ease);}
 .hero-visual:hover .studio img{transform:scale(1.03);}
 .studio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,20,18,.42));}
 .studio-cap{position:absolute;left:22px;bottom:20px;right:22px;z-index:2;color:#fff;font-size:13px;font-weight:600;
@@ -446,7 +447,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;}
 .lb-shot img{-webkit-user-drag:none;user-select:none;width:100%;height:100%;object-fit:cover;max-height:92vh;opacity:1;transition:opacity .2s;cursor:zoom-in;}
 .lb-shot.fit img{object-fit:contain;background:#EFEAE0;cursor:zoom-out;}
-.lb-fit{position:absolute;right:12px;bottom:12px;z-index:6;width:34px;height:34px;border-radius:50%;
+.lb-fit{position:absolute;right:12px;bottom:78px;z-index:6;width:34px;height:34px;border-radius:50%;
   background:rgba(24,24,22,.5);color:#fff;border:0;display:flex;align-items:center;justify-content:center;
   font-size:14px;backdrop-filter:blur(4px);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 .lb-fit:hover{background:rgba(24,24,22,.72);}
@@ -461,11 +462,6 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .lb-arrow-next{right:12px;}
 .lb-shotnum{position:absolute;left:12px;top:12px;background:rgba(24,24,22,.6);color:#fff;font-size:11.5px;
   font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px);}
-.lb-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;gap:2px;}
-.lb-dot{position:relative;width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-.lb-dot::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7px;height:7px;
-  border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 4px rgba(0,0,0,.45);transition:width .22s,background .22s;}
-.lb-dot.on::after{width:18px;background:#fff;}
 .lb-sites{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;
   border-top:1px dashed #E3DDCF;padding-top:14px;}
 .lb-sites button{font-size:12.5px;font-weight:800;color:var(--ink-2);background:var(--surface-sub);border:1px solid var(--line);
@@ -514,6 +510,128 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .spark{position:absolute;font-size:15px;animation:sparkUp 1.15s var(--ease) forwards;opacity:0;}
 @keyframes sparkUp{0%{opacity:0;transform:translate(0,0) scale(.4)}22%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(140deg)}}
 
+/* ---------- nav: 오시는 길 ---------- */
+.nav-map{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--ink-2);
+  padding:8px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap;transition:.2s var(--ease);}
+.nav-map:hover{background:#fff;border-color:var(--line);box-shadow:var(--shadow-sm);color:var(--mint-dark);transform:translateY(-1px);}
+.nav-map .nm-pin{font-size:13px;line-height:1;}
+
+/* ---------- services: 요미 pop ---------- */
+.svc{cursor:pointer;}
+.svc:focus-visible{outline:3px solid var(--mint-dark);outline-offset:3px;}
+.svc-pop{position:fixed;inset:0;z-index:1120;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:rgba(20,20,18,.42);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .26s;}
+.svc-pop.on{opacity:1;pointer-events:auto;}
+.svc-pop-card{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.svc-pop-card.pop{animation:svcPop .62s cubic-bezier(.22,1.5,.36,1);}
+@keyframes svcPop{0%{transform:translateY(30px) scale(.68);opacity:0}55%{transform:translateY(-8px) scale(1.05);opacity:1}100%{transform:none}}
+.svc-pop-img{width:min(272px,56vw);height:auto;filter:drop-shadow(0 20px 28px rgba(0,0,0,.34));}
+.svc-pop-line{margin-top:6px;background:#fff;color:var(--ink);font-weight:800;font-size:15.5px;letter-spacing:-.02em;
+  padding:11px 20px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.26);}
+.svc-pop-hint{margin-top:12px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.72);}
+
+/* ---------- footer: 주소 보기 / 이스터에그2 ---------- */
+.f-map-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;color:var(--ink-2);transition:.2s var(--ease);}
+.f-map-btn:hover{border-color:var(--mint);color:var(--mint-dark);box-shadow:var(--shadow-sm);transform:translateY(-1px);}
+.egg2-trigger{display:flex;align-items:center;gap:5px;margin:0 0 9px;font-size:10.5px;font-weight:600;line-height:1;
+  color:#C0B9A9;padding:4px 8px 4px 0;border-radius:8px;transition:color .25s var(--ease),background .25s;}
+.egg2-trigger .e2-star{font-size:11.5px;color:#CFC8B8;line-height:1;animation:eggWink 4.4s ease-in-out infinite;transition:transform .3s var(--ease),color .25s;}
+.egg2-trigger:hover{color:var(--mint-dark);background:rgba(89,192,192,.08);}
+.egg2-trigger:hover .e2-star{color:var(--yellow);transform:rotate(90deg) scale(1.2);text-shadow:0 0 10px rgba(255,219,21,.7);}
+.egg2-trigger.tapped{color:var(--mint-dark);animation:eggNudge .36s var(--ease);}
+.egg2-trigger.tapped .e2-hint{font-weight:800;}
+@media (prefers-reduced-motion:reduce){.egg2-trigger .e2-star{animation:none;opacity:1;}}
+
+.egg2{position:fixed;inset:0;z-index:1160;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(18,18,16,.8);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s;}
+.egg2.on{opacity:1;pointer-events:auto;}
+.egg2-card{position:relative;width:min(410px,100%);background:#fff;border:2px solid var(--yellow);border-radius:26px;
+  padding:12px 12px 18px;text-align:center;box-shadow:0 34px 70px rgba(0,0,0,.45);
+  transform:scale(.8) translateY(20px) rotate(-2deg);transition:transform .55s cubic-bezier(.2,1.5,.4,1);}
+.egg2.on .egg2-card{transform:none;}
+.egg2-card img{width:100%;height:auto;border-radius:18px;display:block;}
+.egg2-cap{margin-top:14px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;}
+.egg2-sub{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+.egg2-x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);
+  box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink);z-index:2;}
+.egg2-x:hover{background:#fff;transform:rotate(90deg);}
+
+/* ---------- lightbox thumb strip ---------- */
+.lb-thumbs{position:absolute;left:0;right:0;bottom:0;display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;
+  padding:9px 10px 10px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,rgba(20,20,18,0),rgba(20,20,18,.62) 62%);z-index:5;}
+.lb-thumbs::-webkit-scrollbar{display:none;}
+.lb-thumb{flex:0 0 auto;width:46px;height:46px;padding:0;border-radius:9px;overflow:hidden;border:2px solid rgba(255,255,255,.35);
+  opacity:.74;background:#2A2A28;transition:opacity .2s,border-color .2s,transform .22s var(--ease);}
+.lb-thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+.lb-thumb:hover{opacity:1;}
+.lb-thumb.on{border-color:var(--yellow);opacity:1;transform:translateY(-2px);}
+
+/* ---------- 오시는 길 미니맵 ---------- */
+.map{position:fixed;inset:0;z-index:1170;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(18,18,16,.74);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s;}
+.map.on{opacity:1;pointer-events:auto;}
+.map-card{position:relative;width:min(700px,100%);max-height:93dvh;overflow:auto;overscroll-behavior:contain;
+  background:#FBF9F2;border-radius:26px;padding:20px 20px 18px;box-shadow:0 34px 70px rgba(0,0,0,.45);
+  transform:translateY(18px) scale(.96);transition:transform .45s var(--ease);}
+.map.on .map-card{transform:none;}
+.map-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink);z-index:6;}
+.map-x:hover{transform:rotate(90deg);background:#fff;}
+.map-head{padding-right:44px;}
+.map-badge{display:inline-flex;align-items:center;gap:5px;background:var(--mint-soft);color:var(--mint-dark);
+  font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:-.01em;}
+.map-title{font-family:'Jua','Pretendard Variable',sans-serif;font-size:23px;font-weight:400;letter-spacing:-.01em;margin-top:9px;line-height:1.3;}
+.map-addr{font-size:13px;font-weight:700;color:var(--ink-2);margin-top:4px;}
+.map-stage{position:relative;margin-top:13px;border-radius:18px;overflow:hidden;border:2px solid #E5DFD0;background:#EDF3E2;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);}
+.map-svg{display:block;width:100%;height:auto;}
+.mm-route{stroke-dasharray:12 9;animation:mmDash 4.6s linear infinite;}
+@keyframes mmDash{to{stroke-dashoffset:-168}}
+.mm-yomi{position:absolute;width:clamp(44px,7.4vw,64px);left:23%;top:27%;transform:translate(-50%,-96%);
+  cursor:pointer;z-index:4;transition:opacity .3s;will-change:left,top;}
+.mm-yomi.fade{opacity:0;}
+.mm-body{transform-origin:50% 100%;}
+.mm-flip{transform-origin:50% 100%;}
+.mm-flip img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));}
+.mm-yomi.walking .mm-flip{animation:mmWalk .48s ease-in-out infinite;}
+@keyframes mmWalk{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-3px) rotate(1.5deg)}
+  50%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(-2px) rotate(-1deg)}}
+.mm-yomi.jump .mm-flip{animation:mmJump .78s var(--ease);}
+@keyframes mmJump{0%{transform:translateY(0) scale(1)}28%{transform:translateY(-18px) scale(1.06) rotate(-4deg)}
+  58%{transform:translateY(0) scaleY(.92)}78%{transform:translateY(-6px)}100%{transform:none}}
+.mm-bubble{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;
+  background:#fff;color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.02em;padding:6px 11px;border-radius:999px;
+  box-shadow:0 8px 18px rgba(0,0,0,.22);opacity:0;transition:opacity .25s;pointer-events:none;}
+.mm-bubble.on{opacity:1;}
+.mm-bubble::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#fff;
+  transform:translateX(-50%) rotate(45deg);border-radius:1px;}
+.mm-ev5{position:absolute;width:clamp(72px,11vw,100px);left:86%;top:83%;transform:translate(-50%,-50%);
+  cursor:pointer;z-index:3;}
+.mm-ev5 img{width:100%;height:auto;display:block;animation:evBob 2.8s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.26));}
+@keyframes evBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.mm-ev5::after{content:"";position:absolute;right:0;top:46%;width:30%;height:18%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,246,190,.95),rgba(255,246,190,0) 72%);animation:evLight 3.6s ease-in-out infinite;}
+@keyframes evLight{0%,100%{opacity:.32}45%{opacity:1}58%{opacity:.45}}
+.mm-ev5-bubble{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;
+  background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;
+  box-shadow:0 8px 18px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;pointer-events:none;}
+.mm-ev5-bubble.on{opacity:1;}
+.map-route{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:#fff;
+  border:1px dashed #DED7C7;border-radius:12px;padding:10px 14px;font-weight:600;}
+.map-route b{color:var(--mint-dark);font-weight:800;}
+.map-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px;}
+.map-acts a,.map-acts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 8px;border-radius:12px;
+  font-size:13px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);transition:.2s var(--ease);}
+.map-acts a:hover,.map-acts button:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 10px 22px rgba(89,192,192,.18);}
+.map-acts .mp-primary{background:var(--mint);border-color:var(--mint);color:#0D2B2B;box-shadow:0 8px 20px rgba(89,192,192,.32);}
+.map-acts .mp-primary:hover{background:#4FB6B6;color:#0D2B2B;}
+@media (prefers-reduced-motion:reduce){
+  .mm-yomi.walking .mm-flip,.mm-yomi.jump .mm-flip{animation:none;}
+  .mm-ev5 img,.mm-ev5::after{animation:none;}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .hero-grid{gap:32px;}
@@ -525,7 +643,9 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   :root{--nav-h:68px;}
   .nav-links,.nav-tel{display:none;}
   .burger{display:flex;}
-  .nav-inner{padding:0 18px;gap:10px;}
+  .nav-inner{padding:0 18px;gap:8px;}
+  .nav-actions{gap:6px;}
+  .nav-map{font-size:12.5px;padding:8px 10px;}
   .btn-quote{font-size:13px;padding:10px 15px;}
   .brand img{height:23px;}
   .hero{padding-top:calc(var(--nav-h) + 34px);padding-bottom:56px;}
@@ -536,7 +656,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .hero-grid{grid-template-columns:1fr;gap:34px;}
   .hero-visual{order:2;max-width:620px;}
   .float.f1{left:auto;right:14px;bottom:-18px;}
-  .float.f2{right:auto;left:12px;top:12px;}
+  .float.f2{right:auto;left:12px;top:auto;bottom:-18px;}
   .svc-grid{grid-template-columns:repeat(2,1fr);}
   .pages, .pages.ready .portfolio-page{grid-template-columns:repeat(2,1fr);gap:16px;}
   .cbtn-prev{left:-8px;}
@@ -570,17 +690,23 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .wrap{padding:0 18px;}
   .quickbar{display:flex;}
   .hero h1{font-size:clamp(30px,8.6vw,38px);}
+  .studio-cap{display:none;}
+  .btn-quote .bq-long{display:none;}
+  .btn-quote .bq-short{display:inline;}
+  .btn-quote{font-size:12.5px;padding:9px 12px;gap:5px;}
+  .nav-map{font-size:12px;padding:8px 9px;gap:4px;}
   .yomi-greet{top:calc(var(--nav-h) + 4px);right:10px;}
-  .yg-avatar{width:64px;border-width:2px;}
-  .yomi-greet.dock .yg-avatar{width:52px;}
-  .yg-bubble{right:calc(100% + 8px);top:0;max-width:168px;font-size:11px;padding:7px 10px;border-radius:12px;}
+  .yg-avatar{width:60px;border-width:2px;}
+  .yomi-greet.dock .yg-avatar{width:50px;}
+  .yg-bubble{right:0;left:auto;top:calc(100% + 8px);max-width:176px;font-size:11px;padding:7px 10px;border-radius:12px;}
+  .yg-bubble::after{display:none;}
   .hero-lead{font-size:14.5px;}
   .hero-scroll{display:none;}
   .hero-cta .btn{flex:1 1 100%;}
   .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .chips .lbl{grid-column:1/-1;width:auto;margin-bottom:2px;}
   .chip{font-size:13px;padding:10px 12px;justify-content:center;}
-  .studio img{aspect-ratio:4/3;}
+  .studio img{aspect-ratio:1672/941;}
   .svc-grid{grid-template-columns:1fr;}
   .pages, .pages.ready .portfolio-page{grid-template-columns:repeat(2,1fr);gap:12px;}
   .pcard:hover{transform:none;}
@@ -618,6 +744,24 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .lb{padding:10px;}
   .lb-card{border-radius:18px;}
   .lb-close{right:10px;top:10px;width:38px;height:38px;}
+  .lb-img{height:270px;}
+  .lb-thumbs{padding:7px 8px 8px;gap:4px;}
+  .lb-thumb{width:40px;height:40px;border-radius:7px;}
+  .lb-fit{bottom:60px;right:10px;}
+  .map{padding:9px;}
+  .map-card{padding:15px 13px 13px;border-radius:20px;}
+  .map-title{font-size:18px;}
+  .map-addr{font-size:12px;}
+  .map-stage{border-radius:14px;}
+  .map-route{font-size:11.5px;padding:9px 12px;}
+  .map-acts{grid-template-columns:1fr 1fr;gap:7px;}
+  .map-acts .mp-primary{grid-column:1/-1;}
+  .map-acts a,.map-acts button{font-size:12.5px;padding:11px 6px;}
+  .mm-bubble{font-size:10px;padding:5px 8px;}
+  .mm-ev5-bubble{font-size:9.5px;padding:5px 8px;}
+  .svc-pop-img{width:min(228px,58vw);}
+  .svc-pop-line{font-size:14px;padding:10px 16px;}
+  .egg2-card{padding:10px 10px 16px;}
         .egg-card{padding:22px 18px 18px;}
   .egg-yomi-wrap{width:164px;height:164px;}
   .egg-yomi{left:20px;top:26px;width:124px;height:124px;}
@@ -641,11 +785,14 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       <a href="#promise" data-nav>강점</a>
     </nav>
     <div class="nav-actions">
+      <button class="nav-map" id="mapBtn" type="button" aria-haspopup="dialog" aria-controls="mapModal">
+        <span class="nm-pin" aria-hidden="true">📍</span><span class="nm-txt">오시는 길</span>
+      </button>
       <a href="tel:010-3033-0629" class="nav-tel">
         <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
         010-3033-0629
       </a>
-      <a href="/quote/" class="btn-quote">📐 30초 간이 견적</a>
+      <a href="/quote/" class="btn-quote">📐 <span class="bq-long">30초 간이 견적</span><span class="bq-short">견적</span></a>
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
         <i></i><i></i><i></i>
       </button>
@@ -738,22 +885,22 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <section class="services">
   <div class="wrap">
     <div class="svc-grid">
-      <div class="svc reveal">
+      <div class="svc reveal" role="button" tabindex="0" data-yomi="1" data-line="가게 첫인상은 여기서 시작해요! ✨">
         <div class="n">01</div>
         <h3>상업공간 인테리어</h3>
         <p>카페·식당·미용실·학원까지. 업종에 맞는 동선과 마감으로 설계부터 시공까지.</p>
       </div>
-      <div class="svc reveal" style="transition-delay:.06s">
+      <div class="svc reveal" role="button" tabindex="0" data-yomi="2" data-line="간판은 3초 안에 기억나야죠! 🪧" style="transition-delay:.06s">
         <div class="n">02</div>
         <h3>옥외간판 · 사인</h3>
         <p>브랜드의 첫인상을 만드는 간판. 기획·제작·설치를 한 번에 진행합니다.</p>
       </div>
-      <div class="svc reveal" style="transition-delay:.12s">
+      <div class="svc reveal" role="button" tabindex="0" data-yomi="3" data-line="공사 전에 3D로 먼저 걸어봐요 👀" style="transition-delay:.12s">
         <div class="n">03</div>
         <h3>3D 시안</h3>
         <p>시공 전에 완성된 공간을 3D로 먼저 확인합니다. 자재·컬러도 화면에서.</p>
       </div>
-      <div class="svc reveal" style="transition-delay:.18s">
+      <div class="svc reveal" role="button" tabindex="0" data-yomi="4" data-line="브랜드는 공간에서 완성돼요! 🏆" style="transition-delay:.18s">
         <div class="n">04</div>
         <h3>FC 사업본부</h3>
         <p>프랜차이즈 공간 기획과 시공. 브랜드 아이덴티티를 공간으로 구현합니다.</p>
@@ -775,7 +922,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <div class="sec-head reveal">
       <p class="eyebrow">Portfolio</p>
       <h2 class="sec-title">직접 시공한 <span class="teal">공간</span>들</h2>
-      <p class="sec-sub">인스타그램에 기록한 실제 시공 현장 20곳을 모두 모았습니다. 카드를 누르면 시공 포인트와 상담 버튼이 열립니다.</p>
+      <p class="sec-sub">인스타그램에 기록한 실제 시공 현장 20곳, 사진 341장을 모두 모았습니다. 카드를 누르면 그 현장의 사진 전체를 넘겨 볼 수 있어요.</p>
     </div>
 
     <div class="filters reveal" id="filters" role="tablist" aria-label="업종 필터">
@@ -795,7 +942,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="오아시스 헤어살롱" data-en="OASIS HAIR SALON"
         data-img="assets/portfolio/oasis-hair.jpg"
-        data-cuts="assets/portfolio/cuts/oasis-hair-1.jpg|assets/portfolio/cuts/oasis-hair-2.jpg|assets/portfolio/cuts/oasis-hair-3.jpg|assets/portfolio/cuts/oasis-hair-4.jpg"
+        data-gallery="assets/portfolio/all/01" data-shots="12"
         data-points="외관 간판·블랙 프레임 파사드|미러 스테이션과 시술 동선 정리|화이트·우드 톤 마감">
         <div class="pcard-img">
           <img src="assets/portfolio/oasis-hair.jpg" alt="오아시스 헤어살롱 외관과 시술 공간" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -813,7 +960,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="미아 헤어" data-en="MIA HAIR"
         data-img="assets/portfolio/mia-hair.jpg"
-        data-cuts="assets/portfolio/cuts/mia-hair-1.jpg|assets/portfolio/cuts/mia-hair-2.jpg|assets/portfolio/cuts/mia-hair-3.jpg|assets/portfolio/cuts/mia-hair-4.jpg"
+        data-gallery="assets/portfolio/all/02" data-shots="18"
         data-points="노후 상가 전면 리모델링|영문 간판과 유리 파사드|철거부터 마감까지 원스톱">
         <div class="pcard-img">
           <img src="assets/portfolio/mia-hair.jpg" alt="미아 헤어 외관 간판과 전면 리모델링" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -831,7 +978,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="푸르미도그" data-en="PUREUMI DOG"
         data-img="assets/portfolio/pureumi-dog.jpg"
-        data-cuts="assets/portfolio/cuts/pureumi-dog-1.jpg|assets/portfolio/cuts/pureumi-dog-2.jpg|assets/portfolio/cuts/pureumi-dog-3.jpg|assets/portfolio/cuts/pureumi-dog-4.jpg"
+        data-gallery="assets/portfolio/all/03" data-shots="20"
         data-points="아치 파티션과 간접조명|핑크 미장 마감|도어 그래픽과 사인">
         <div class="pcard-img">
           <img src="assets/portfolio/pureumi-dog.jpg" alt="푸르미도그 반려견 미용실 간판과 내부" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -849,7 +996,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="food" data-cat-label="식당·주점"
         data-name="바로바로정육점" data-en="BAROBARO MEAT"
         data-img="assets/portfolio/barobaro-meat.jpg"
-        data-cuts="assets/portfolio/cuts/barobaro-meat-1.jpg|assets/portfolio/cuts/barobaro-meat-2.jpg|assets/portfolio/cuts/barobaro-meat-3.jpg|assets/portfolio/cuts/barobaro-meat-4.jpg"
+        data-gallery="assets/portfolio/all/04" data-shots="20"
         data-points="대형 외관 간판|쇼케이스·냉장 진열 배치|매장 조명과 바닥 정비">
         <div class="pcard-img">
           <img src="assets/portfolio/barobaro-meat.jpg" alt="바로바로정육점 외관 간판과 진열장" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -867,7 +1014,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="실리아 에스테틱" data-en="CILIA AESTHETICS"
         data-img="assets/portfolio/cilia-aesthetics.jpg"
-        data-cuts="assets/portfolio/cuts/cilia-aesthetics-1.jpg|assets/portfolio/cuts/cilia-aesthetics-2.jpg|assets/portfolio/cuts/cilia-aesthetics-3.jpg|assets/portfolio/cuts/cilia-aesthetics-4.jpg"
+        data-gallery="assets/portfolio/all/05" data-shots="19"
         data-points="아치형 커튼 시술실|화이트·베이지 톤|조명과 거울 포인트">
         <div class="pcard-img">
           <img src="assets/portfolio/cilia-aesthetics.jpg" alt="실리아 에스테틱 아치 파티션과 시술실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -885,7 +1032,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="cafe" data-cat-label="카페·디저트"
         data-name="버터그램" data-en="BUTTER GRAMME"
         data-img="assets/portfolio/butter-gramme.jpg"
-        data-cuts="assets/portfolio/cuts/butter-gramme-1.jpg|assets/portfolio/cuts/butter-gramme-2.jpg|assets/portfolio/cuts/butter-gramme-3.jpg|assets/portfolio/cuts/butter-gramme-4.jpg"
+        data-gallery="assets/portfolio/all/06" data-shots="20"
         data-points="콘크리트 질감 바닥|화이트 마감과 조명|오픈형 매장 전면">
         <div class="pcard-img">
           <img src="assets/portfolio/butter-gramme.jpg" alt="버터그램 매장 내부와 전면 유리" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -903,7 +1050,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="food" data-cat-label="식당·주점"
         data-name="고등어 이섭" data-en="GODEUNGEO ISEOP"
         data-img="assets/portfolio/godeungeo-iseop.jpg"
-        data-cuts="assets/portfolio/cuts/godeungeo-iseop-1.jpg|assets/portfolio/cuts/godeungeo-iseop-2.jpg|assets/portfolio/cuts/godeungeo-iseop-3.jpg|assets/portfolio/cuts/godeungeo-iseop-4.jpg"
+        data-gallery="assets/portfolio/all/07" data-shots="18"
         data-points="목재 파사드와 한식당 간판|메뉴 사인과 조명|홀·주방 마감">
         <div class="pcard-img">
           <img src="assets/portfolio/godeungeo-iseop.jpg" alt="고등어 이섭 외관 목재 파사드와 간판" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -921,7 +1068,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="티에스엔지니어링" data-en="TS ENGINEERING"
         data-img="assets/portfolio/ts-engineering.jpg"
-        data-cuts="assets/portfolio/cuts/ts-engineering-1.jpg|assets/portfolio/cuts/ts-engineering-2.jpg|assets/portfolio/cuts/ts-engineering-3.jpg|assets/portfolio/cuts/ts-engineering-4.jpg"
+        data-gallery="assets/portfolio/all/08" data-shots="20"
         data-points="유리 파티션에 로고 시트 시공|회의실·대표실 도어와 문틀 교체|화이트 벽체와 걸레받이 마감">
         <div class="pcard-img">
           <img src="assets/portfolio/ts-engineering.jpg" alt="티에스엔지니어링 사무실 유리 파티션과 대표실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -939,7 +1086,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="cafe" data-cat-label="카페·디저트"
         data-name="클럽 드 댕댕" data-en="CLUB DE DANGDANG"
         data-img="assets/portfolio/club-de-dangdang.jpg"
-        data-cuts="assets/portfolio/cuts/club-de-dangdang-1.jpg|assets/portfolio/cuts/club-de-dangdang-2.jpg|assets/portfolio/cuts/club-de-dangdang-3.jpg|assets/portfolio/cuts/club-de-dangdang-4.jpg"
+        data-gallery="assets/portfolio/all/09" data-shots="9"
         data-points="반려견 놀이방·카페|유리 파티션으로 공간 분리|로고 사인과 안전 바닥">
         <div class="pcard-img">
           <img src="assets/portfolio/club-de-dangdang.jpg" alt="클럽 드 댕댕 반려견 놀이방 내부" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -957,7 +1104,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="쌍둥이부동산" data-en="SSANGDUNGI REALTY"
         data-img="assets/portfolio/ssangdungi-realty.jpg"
-        data-cuts="assets/portfolio/cuts/ssangdungi-realty-1.jpg|assets/portfolio/cuts/ssangdungi-realty-2.jpg|assets/portfolio/cuts/ssangdungi-realty-3.jpg|assets/portfolio/cuts/ssangdungi-realty-4.jpg"
+        data-gallery="assets/portfolio/all/10" data-shots="19"
         data-points="아치형 개구부로 상담 공간 분리|우드 루버 벽과 LED 간접조명 선반|카펫 마감과 외부 간판 시공">
         <div class="pcard-img">
           <img src="assets/portfolio/ssangdungi-realty.jpg" alt="쌍둥이부동산 매장 아치 개구부와 우드 루버 벽" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -975,7 +1122,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="그린아워" data-en="GREEN HOUR"
         data-img="assets/portfolio/green-hour.jpg"
-        data-cuts="assets/portfolio/cuts/green-hour-1.jpg|assets/portfolio/cuts/green-hour-2.jpg|assets/portfolio/cuts/green-hour-3.jpg|assets/portfolio/cuts/green-hour-4.jpg"
+        data-gallery="assets/portfolio/all/11" data-shots="7"
         data-points="산·강아지 그래픽 외벽 사인|민트 프레임 라인과 아치 입구|썬더 사인·입간판 제작">
         <div class="pcard-img">
           <img src="assets/portfolio/green-hour.jpg" alt="그린아워 반려견 시설 외벽 사인과 입구" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -993,7 +1140,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="home" data-cat-label="주거·기타"
         data-name="삼원 엑스포 아파트" data-en="SAMWON EXPO APT"
         data-img="assets/portfolio/samwon-expo-apt.jpg"
-        data-cuts="assets/portfolio/cuts/samwon-expo-apt-1.jpg|assets/portfolio/cuts/samwon-expo-apt-2.jpg|assets/portfolio/cuts/samwon-expo-apt-3.jpg|assets/portfolio/cuts/samwon-expo-apt-4.jpg"
+        data-gallery="assets/portfolio/all/12" data-shots="20"
         data-points="아파트 전체 리모델링|주방·욕실 교체|바닥·도배 마감">
         <div class="pcard-img">
           <img src="assets/portfolio/samwon-expo-apt.jpg" alt="삼원 엑스포 아파트 주방과 욕실 리모델링" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1011,7 +1158,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="home" data-cat-label="주거·기타"
         data-name="이공수학학원" data-en="IGONG MATH ACADEMY"
         data-img="assets/portfolio/igong-math-academy.jpg"
-        data-cuts="assets/portfolio/cuts/igong-math-academy-1.jpg|assets/portfolio/cuts/igong-math-academy-2.jpg|assets/portfolio/cuts/igong-math-academy-3.jpg|assets/portfolio/cuts/igong-math-academy-4.jpg"
+        data-gallery="assets/portfolio/all/13" data-shots="18"
         data-points="외벽 [이공]수학전문학원 채널 간판|강의실·자습실 도어와 마감|우드 루버 유리 파티션 시공">
         <div class="pcard-img">
           <img src="assets/portfolio/igong-math-academy.jpg" alt="이공수학학원 외벽 채널 간판과 강의실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1029,7 +1176,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="cafe" data-cat-label="카페·디저트"
         data-name="카페 네계절" data-en="CAFE FOUR SEASON"
         data-img="assets/portfolio/cafe-four-season.jpg"
-        data-cuts="assets/portfolio/cuts/cafe-four-season-1.jpg|assets/portfolio/cuts/cafe-four-season-2.jpg|assets/portfolio/cuts/cafe-four-season-3.jpg|assets/portfolio/cuts/cafe-four-season-4.jpg"
+        data-gallery="assets/portfolio/all/14" data-shots="20"
         data-points="홀 좌석 배치|조명과 가구 톤|카운터 마감">
         <div class="pcard-img">
           <img src="assets/portfolio/cafe-four-season.jpg" alt="카페 네계절 홀 좌석과 조명" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1047,7 +1194,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="cafe" data-cat-label="카페·디저트"
         data-name="더:옳은 커피" data-en="THE OREUN COFFEE"
         data-img="assets/portfolio/the-oreun-coffee.jpg"
-        data-cuts="assets/portfolio/cuts/the-oreun-coffee-1.jpg|assets/portfolio/cuts/the-oreun-coffee-2.jpg|assets/portfolio/cuts/the-oreun-coffee-3.jpg|assets/portfolio/cuts/the-oreun-coffee-4.jpg"
+        data-gallery="assets/portfolio/all/15" data-shots="20"
         data-points="외관 간판과 테이크아웃 창구|카운터·진열 구성|따뜻한 우드 톤">
         <div class="pcard-img">
           <img src="assets/portfolio/the-oreun-coffee.jpg" alt="더:옳은 커피 외관 간판과 카운터" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1065,7 +1212,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="코릭스 로스트볼" data-en="CORIX LOST BALL"
         data-img="assets/portfolio/corix-lost-ball.jpg"
-        data-cuts="assets/portfolio/cuts/corix-lost-ball-1.jpg|assets/portfolio/cuts/corix-lost-ball-2.jpg|assets/portfolio/cuts/corix-lost-ball-3.jpg|assets/portfolio/cuts/corix-lost-ball-4.jpg"
+        data-gallery="assets/portfolio/all/16" data-shots="20"
         data-points="우드 루버 월과 메탈 로고 사인|트랙 조명과 진열 수납 정리|헤링본 우드 바닥 마감">
         <div class="pcard-img">
           <img src="assets/portfolio/corix-lost-ball.jpg" alt="코릭스 로스트볼 매장 우드 루버 월과 로고" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1083,7 +1230,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="비스토스 용인" data-en="BISTOS YONGIN"
         data-img="assets/portfolio/bistos-yongin.jpg"
-        data-cuts="assets/portfolio/cuts/bistos-yongin-1.jpg|assets/portfolio/cuts/bistos-yongin-2.jpg|assets/portfolio/cuts/bistos-yongin-3.jpg|assets/portfolio/cuts/bistos-yongin-4.jpg"
+        data-gallery="assets/portfolio/all/17" data-shots="16"
         data-points="경량 판넬 파티션으로 공간 분리|문틀·도어 교체와 마감|바닥·전기 마감 정리">
         <div class="pcard-img">
           <img src="assets/portfolio/bistos-yongin.jpg" alt="비스토스 용인 판넬 파티션과 도어" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1101,7 +1248,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="오포 스크린골프" data-en="OPO SCREEN GOLF"
         data-img="assets/portfolio/opo-screen-golf.jpg"
-        data-cuts="assets/portfolio/cuts/opo-screen-golf-1.jpg|assets/portfolio/cuts/opo-screen-golf-2.jpg|assets/portfolio/cuts/opo-screen-golf-3.jpg|assets/portfolio/cuts/opo-screen-golf-4.jpg"
+        data-gallery="assets/portfolio/all/18" data-shots="13"
         data-points="타석 인조잔디와 단차 마감|방음 패널과 마감재 시공|타석 조명·동선 정리">
         <div class="pcard-img">
           <img src="assets/portfolio/opo-screen-golf.jpg" alt="오포 스크린골프 타석 인조잔디와 스크린" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1119,7 +1266,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="home" data-cat-label="주거·기타"
         data-name="한우리 독서토론논술" data-en="HANWOORI WIRYE"
         data-img="assets/portfolio/hanwoori-wirye.jpg"
-        data-cuts="assets/portfolio/cuts/hanwoori-wirye-1.jpg|assets/portfolio/cuts/hanwoori-wirye-2.jpg|assets/portfolio/cuts/hanwoori-wirye-3.jpg|assets/portfolio/cuts/hanwoori-wirye-4.jpg"
+        data-gallery="assets/portfolio/all/19" data-shots="16"
         data-points="학원 외관 간판 교체|세로 사인과 출입구 정비|창호·외벽 정리">
         <div class="pcard-img">
           <img src="assets/portfolio/hanwoori-wirye.jpg" alt="한우리 독서토론논술 외관 간판" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1137,7 +1284,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cat="home" data-cat-label="주거·기타"
         data-name="대원 새설봉 아파트" data-en="DAEWON SAESEOLBONG APT"
         data-img="assets/portfolio/daewon-saeseolbong-apt.jpg"
-        data-cuts="assets/portfolio/cuts/daewon-saeseolbong-apt-1.jpg|assets/portfolio/cuts/daewon-saeseolbong-apt-2.jpg|assets/portfolio/cuts/daewon-saeseolbong-apt-3.jpg|assets/portfolio/cuts/daewon-saeseolbong-apt-4.jpg"
+        data-gallery="assets/portfolio/all/20" data-shots="16"
         data-points="놀이터 우레탄 바닥 시공|목재 놀이시설 보수·정비|안전 펜스와 주변 정리">
         <div class="pcard-img">
           <img src="assets/portfolio/daewon-saeseolbong-apt.jpg" alt="대원 새설봉 아파트 놀이터 바닥과 놀이시설" loading="lazy" decoding="async" width="999" height="758" draggable="false">
@@ -1269,8 +1416,12 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   <div class="wrap">
     <div class="f-top">
       <div class="f-brand">
+        <button class="egg2-trigger" id="egg2Trigger" type="button" aria-haspopup="dialog" aria-controls="egg2">
+          <span class="e2-star" aria-hidden="true">✦</span><span class="e2-hint">여기도 3번 터치해보세요</span>
+        </button>
         <img src="quote/designlim-logo.png" alt="DESIGN LIM" id="footerLogo">
         <p>상업공간 인테리어 · 옥외간판 · 3D 시안<br>공간 인테리어, 옥외간판. 디자인림.</p>
+        <button class="f-map-btn" id="mapBtn2" type="button" aria-haspopup="dialog" aria-controls="mapModal">📍 주소 보기</button>
       </div>
       <div class="f-col">
         <h4>MENU</h4>
@@ -1325,7 +1476,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <button class="lb-arrow lb-arrow-next" id="lbShotNext" type="button" aria-label="다음 사진">›</button>
         <div class="lb-shotnum" id="lbShotNum">1 / 4</div>
         <button class="lb-fit" id="lbFit" type="button" aria-label="사진 전체 보기">⤢</button>
-        <div class="lb-dots" id="lbDots"></div>
+        <div class="lb-thumbs" id="lbThumbs" role="tablist" aria-label="현장 사진 목록"></div>
       </div>
       <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
     </div>
@@ -1339,7 +1490,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <span class="lb-sites-num" id="lbCount">1 / 20</span>
         <button id="lbNext" type="button">다음 현장 →</button>
       </div>
-      <p class="lb-note">실제 시공 사진입니다. 같은 업종·비슷한 평수라면 상담 때 더 자세히 보여드립니다.</p>
+      <p class="lb-note">인스타그램에 기록한 실제 시공 사진입니다. 좌우로 넘겨 현장 전체를 보실 수 있어요. 같은 업종·비슷한 평수라면 상담 때 더 자세히 보여드립니다.</p>
       <div class="lb-acts">
         <a href="/quote/" class="btn btn-primary">📐 비슷한 조건으로 견적 내보기</a>
         <a href="sms:010-3033-0629" class="btn btn-line" id="lbSms">💬 이 스타일로 문자 문의</a>
@@ -1369,6 +1520,138 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <div class="egg-acts">
       <a href="/quote/" class="btn btn-primary">📐 30초 간이 견적 보기</a>
       <button class="btn btn-line" id="eggClose2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICE CARD YOMI POP ===================== -->
+<div class="svc-pop" id="svcPop" role="dialog" aria-modal="true" aria-label="디자인림 홍보대사 요미">
+  <div class="svc-pop-card" id="svcPopCard">
+    <img class="svc-pop-img" id="svcImg" src="assets/yomi-card1.png" alt="디자인림 홍보대사 요미" draggable="false">
+    <p class="svc-pop-line" id="svcLine">가게 첫인상은 여기서 시작해요! ✨</p>
+    <p class="svc-pop-hint">화면을 누르면 사라져요</p>
+  </div>
+</div>
+
+<!-- ===================== EASTER EGG 2 ===================== -->
+<div class="egg2" id="egg2" role="dialog" aria-modal="true" aria-labelledby="egg2Title">
+  <div class="egg2-card">
+    <button class="egg2-x" id="egg2Close" aria-label="닫기">✕</button>
+    <img src="assets/yomi-egg2.jpg" alt="브이를 하고 윙크하는 요미의 시크릿 컷" width="900" height="1125">
+    <p class="egg2-cap" id="egg2Title">요미의 시크릿 컷 ✌️</p>
+    <p class="egg2-sub">여기까지 눌러보시다니, 눈썰미가 있으시네요.<br>오늘도 좋은 공간 같이 고민해요!</p>
+  </div>
+</div>
+
+<!-- ===================== 오시는 길 미니맵 ===================== -->
+<div class="map" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="map-card" id="mapCard">
+    <button class="map-x" id="mapClose" aria-label="닫기">✕</button>
+    <div class="map-head">
+      <span class="map-badge">📍 오시는 길 · 디자인림 스튜디오</span>
+      <h3 class="map-title" id="mapTitle">동곤지암IC에서 광여로 따라<br>바로 오시면 됩니다</h3>
+      <p class="map-addr">경기도 광주시 곤지암읍 광여로 748-16 1동</p>
+    </div>
+
+    <div class="map-stage" id="mapStage">
+      <svg class="map-svg" viewBox="0 0 640 340" role="img" aria-label="동곤지암IC에서 3번 국도 경충대로를 지나 광여로 디자인림 스튜디오까지 오는 약도">
+        <defs>
+          <linearGradient id="mmLand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F3F7E8"/><stop offset="1" stop-color="#E5EFDA"/>
+          </linearGradient>
+          <linearGradient id="mmRoute" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#59C0C0"/><stop offset="1" stop-color="#2E8C7E"/>
+          </linearGradient>
+          <filter id="mmShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#243" flood-opacity=".16"/>
+          </filter>
+        </defs>
+
+        <rect width="640" height="340" fill="url(#mmLand)"/>
+        <g fill="#D8E6C6" opacity=".9">
+          <rect x="24" y="166" width="92" height="34" rx="7"/>
+          <rect x="132" y="146" width="54" height="30" rx="6"/>
+          <rect x="238" y="34" width="74" height="40" rx="8"/>
+          <rect x="352" y="44" width="64" height="34" rx="8"/>
+          <rect x="500" y="40" width="96" height="46" rx="8"/>
+          <rect x="486" y="138" width="120" height="40" rx="8"/>
+          <rect x="44" y="288" width="112" height="38" rx="8"/>
+          <rect x="228" y="268" width="84" height="56" rx="8"/>
+        </g>
+        <g fill="#9BC98F" opacity=".55">
+          <circle cx="214" cy="112" r="13"/><circle cx="236" cy="124" r="9"/>
+          <circle cx="586" cy="232" r="11"/><circle cx="606" cy="248" r="8"/>
+          <circle cx="60" cy="262" r="9"/>
+        </g>
+
+        <!-- 광주원주고속도로 -->
+        <path d="M-20,36 L150,100" stroke="#C6D3E2" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M-20,36 L150,100" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="9 8" fill="none" opacity=".85"/>
+        <text x="14" y="52" fill="#7E93A8" font-size="10" font-weight="700" transform="rotate(19 14 52)">광주원주고속도로</text>
+
+        <!-- 경충대로 (3번 국도) -->
+        <path d="M-20,214 C180,208 440,200 660,192" stroke="#F2EDDD" stroke-width="30" fill="none"/>
+        <path d="M-20,214 C180,208 440,200 660,192" stroke="#DDD3B9" stroke-width="2" stroke-dasharray="11 10" fill="none"/>
+        <rect x="44" y="224" width="26" height="20" rx="4" fill="#3F6FB5"/>
+        <text x="57" y="239" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">3</text>
+        <text x="78" y="239" fill="#8A8474" font-size="12" font-weight="800">경충대로 · 국도 3호선</text>
+
+        <!-- 광여로 -->
+        <path d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256"
+              stroke="#F5F1E3" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <path d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256"
+              stroke="#DDD3B9" stroke-width="1.6" stroke-dasharray="8 8" fill="none"/>
+        <text x="352" y="146" fill="#8A8474" font-size="11" font-weight="800" transform="rotate(40 352 146)">광여로</text>
+
+        <!-- 안내 경로 -->
+        <path class="mm-route" d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256"
+              stroke="url(#mmRoute)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="mmPath" d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256"
+              stroke="none" fill="none"/>
+
+        <!-- 곤지암사거리 -->
+        <circle cx="416" cy="203" r="5" fill="#fff" stroke="#B9AE92" stroke-width="2"/>
+        <text x="428" y="197" fill="#8A8474" font-size="10" font-weight="700">곤지암사거리</text>
+
+        <!-- 동곤지암IC -->
+        <line x1="136" y1="128" x2="148" y2="104" stroke="#2C6E8F" stroke-width="1.6"/>
+        <circle cx="150" cy="100" r="7" fill="#2C6E8F" stroke="#fff" stroke-width="2.5"/>
+        <g filter="url(#mmShadow)">
+          <rect x="10" y="112" width="126" height="32" rx="9" fill="#2C6E8F"/>
+          <text x="73" y="133" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">동곤지암IC</text>
+        </g>
+
+        <!-- 주차 자리 -->
+        <rect x="516" y="246" width="112" height="78" rx="10" fill="#E9E3CF" stroke="#C9C0A6" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <text x="524" y="262" fill="#A79E86" font-size="11" font-weight="800">P 주차</text>
+
+        <!-- 스튜디오 -->
+        <line x1="472" y1="258" x2="472" y2="226" stroke="#3A3833" stroke-width="3" stroke-linecap="round"/>
+        <path d="M472,226 L502,235 L472,244 Z" fill="#FF5A5A"/>
+        <rect x="386" y="276" width="104" height="26" rx="7" fill="#1E1E1C"/>
+        <text x="438" y="294" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">DESIGNLIM</text>
+        <text x="438" y="318" text-anchor="middle" fill="#6E6A60" font-size="10.5" font-weight="700">광여로 748-16 1동</text>
+      </svg>
+
+      <div class="mm-ev5" id="mmEv5" role="button" tabindex="0" aria-label="디자인림 출동 차량 EV5">
+        <span class="mm-ev5-bubble" id="mmEv5Bubble">디자인림 출동 차량 EV5 🚙</span>
+        <img src="assets/ev5-sd.png" alt="디자인림 로고가 들어간 EV5">
+      </div>
+
+      <div class="mm-yomi walking" id="mmYomi" role="button" tabindex="0" aria-label="길을 안내하는 디자인림 요미">
+        <div class="mm-body" id="mmBody"><div class="mm-flip"><img src="assets/yomi-chibi.png" alt="지휘봉을 든 디자인림 요미"></div></div>
+        <div class="mm-bubble on" id="mmBubble">동곤지암IC에서 출발! 🚗</div>
+      </div>
+    </div>
+
+    <p class="map-route">
+      🛣️ <b>동곤지암IC</b> 진출 → <b>광여로</b> 방면 (곤지암사거리 지나 계속 직진)<br>
+      3번 국도(경충대로) 곤지암 방면에서도 접근 편리 · 건물 앞 <b>현장 주차 가능</b>
+    </p>
+    <div class="map-acts">
+      <button type="button" id="mapCopy" class="mp-primary">📋 주소 복사</button>
+      <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EA%B3%A4%EC%A7%80%EC%95%94%EC%9D%8D%20%EA%B4%91%EC%97%AC%EB%A1%9C%20748-16" target="_blank" rel="noopener">🟢 네이버 지도</a>
+      <a href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EA%B3%A4%EC%A7%80%EC%95%94%EC%9D%8D%20%EA%B4%91%EC%97%AC%EB%A1%9C%20748-16" target="_blank" rel="noopener">🟡 카카오맵</a>
     </div>
   </div>
 </div>
@@ -1423,7 +1706,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     burger.classList.toggle('on', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-    document.body.classList.toggle('lock', open || lb.classList.contains('on') || egg.classList.contains('on'));
+    document.body.classList.toggle('lock', open);
+    refreshLock();
   }
   burger.addEventListener('click', function(){ setDrawer(!drawer.classList.contains('open')); });
   scrim.addEventListener('click', function(){ setDrawer(false); });
@@ -1628,31 +1912,63 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     carouselInView = true;
   }
 
-  /* ---------- lightbox: 현장별 개별 사진 슬라이더 ---------- */
+  /* ---------- lightbox: 현장별 전체 사진 슬라이더 ---------- */
   var lb = $('#lb'), lbImg = $('#lbImg'), lbName = $('#lbName'), lbEn = $('#lbEn'),
       lbCat = $('#lbCat'), lbPoints = $('#lbPoints'), lbSms = $('#lbSms'), lbCount = $('#lbCount'),
-      lbShot = $('#lbShot'), lbDots = $('#lbDots'), lbShotNum = $('#lbShotNum');
+      lbShot = $('#lbShot'), lbThumbs = $('#lbThumbs'), lbShotNum = $('#lbShotNum');
   var lbIndex = 0;
   var shots = [], shotIdx = 0;
   var visible = function(){ return visibleCards(); };
 
+  /* 어떤 창이든 열려 있으면 배경 스크롤 잠금 */
+  function overlayOpen(){
+    return (drawer && drawer.classList.contains('open'))
+      || (lb && lb.classList.contains('on'))
+      || (egg && egg.classList.contains('on'))
+      || (egg2 && egg2.classList.contains('on'))
+      || (mapModal && mapModal.classList.contains('on'))
+      || (svcPop && svcPop.classList.contains('on'));
+  }
+  function refreshLock(){ document.body.classList.toggle('lock', !!overlayOpen()); }
+
+  /* 카드의 data-gallery(=/all/NN) 아래 01.jpg ~ NN.jpg 전장을 목록으로 */
+  function galleryShots(card){
+    var d = card.dataset, g = d.gallery, n = parseInt(d.shots, 10) || 0, list = [];
+    for(var i = 1; i <= n; i++){
+      var nm = (i < 10 ? '0' : '') + i + '.jpg';
+      list.push({ src: g + '/' + nm, thumb: g + '/t/' + nm });
+    }
+    if(!list.length && d.img) list.push({ src: d.img, thumb: d.img });
+    return list;
+  }
+  function centerThumb(){
+    var el = lbThumbs.children[shotIdx];
+    if(!el) return;
+    var left = el.offsetLeft - (lbThumbs.clientWidth - el.offsetWidth) / 2;
+    if(lbThumbs.scrollTo) lbThumbs.scrollTo({left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth'});
+    else lbThumbs.scrollLeft = Math.max(0, left);
+  }
   function syncShots(){
     var n = shots.length || 1;
     lbShotNum.textContent = (shotIdx + 1) + ' / ' + n;
-    lbDots.innerHTML = '';
-    for(var i = 0; i < n; i++){
+    lbThumbs.innerHTML = '';
+    shots.forEach(function(s, i){
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'lb-dot' + (i === shotIdx ? ' on' : '');
+      b.className = 'lb-thumb' + (i === shotIdx ? ' on' : '');
       b.setAttribute('aria-label', (i + 1) + '번째 사진');
+      var im = document.createElement('img');
+      im.loading = 'lazy'; im.decoding = 'async'; im.src = s.thumb; im.alt = '';
+      b.appendChild(im);
       b.addEventListener('click', (function(k){ return function(){ goShot(k); }; })(i));
-      lbDots.appendChild(b);
-    }
+      lbThumbs.appendChild(b);
+    });
     var single = n < 2;
     $('#lbShotPrev').hidden = single;
     $('#lbShotNext').hidden = single;
-    lbDots.hidden = single;
+    lbThumbs.hidden = single;
     lbShotNum.hidden = single;
+    if(!single) setTimeout(centerThumb, 30);
   }
   function loadShot(src, alt){
     lbImg.classList.add('pending');
@@ -1664,26 +1980,27 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   function goShot(i){
     if(!shots.length) return;
     shotIdx = (i + shots.length) % shots.length;
-    loadShot(shots[shotIdx], lbName.textContent + ' 시공 사진 ' + (shotIdx + 1));
-    var dots = lbDots.children;
-    for(var k = 0; k < dots.length; k++) dots[k].classList.toggle('on', k === shotIdx);
+    loadShot(shots[shotIdx].src, lbName.textContent + ' 시공 사진 ' + (shotIdx + 1));
+    var ths = lbThumbs.children;
+    for(var k = 0; k < ths.length; k++) ths[k].classList.toggle('on', k === shotIdx);
     lbShotNum.textContent = (shotIdx + 1) + ' / ' + shots.length;
+    centerThumb();
     // 다음 컷 미리 받기
     var nx = shots[(shotIdx + 1) % shots.length];
-    if(nx){ var pre = new Image(); pre.src = nx; }
+    if(nx && nx.src){ var pre = new Image(); pre.src = nx.src; }
   }
   function setShots(list){
     shots = (list && list.length) ? list : [];
     shotIdx = 0;
     syncShots();
-    if(shots.length) loadShot(shots[0], lbName.textContent + ' 시공 사진 1');
+    if(shots.length) loadShot(shots[0].src, lbName.textContent + ' 시공 사진 1');
   }
   function openLB(card){
     var list = visible();
     lbIndex = Math.max(0, list.indexOf(card));
     renderLB(list);
     lb.classList.add('on');
-    document.body.classList.add('lock');
+    refreshLock();
     $('#lbClose').focus({preventScroll:true});
   }
   function renderLB(list){
@@ -1702,15 +2019,14 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     });
     lbSms.href = smsHref('안녕하세요, 디자인림 홈페이지에서 "' + d.name + '" 시공 사례를 보고 문의드립니다.%0A업종/위치: %0A평수: %0A원하는 스타일: ');
     lbCount.textContent = (lbIndex + 1) + ' / ' + list.length;
-    var cutList = (d.cuts || '').split('|').filter(Boolean);
     lbShot.classList.remove('fit');
-    setShots(cutList.length ? cutList : [d.img]);
+    setShots(galleryShots(c));
     // 필터가 바뀌어 카드가 빠졌으면 전체로 되돌린다
     if(currentFilter !== 'all' && c.dataset.cat !== currentFilter){ applyFilter('all'); }
   }
   function closeLB(){
     lb.classList.remove('on');
-    if(!drawer.classList.contains('open') && !egg.classList.contains('on')) document.body.classList.remove('lock');
+    refreshLock();
   }
   cards.forEach(function(c){
     c.addEventListener('click', function(){ openLB(c); });
@@ -1832,12 +2148,12 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   function openEgg(){
     makeSparks();
     egg.classList.add('on');
-    document.body.classList.add('lock');
+    refreshLock();
     setTimeout(function(){ $('#eggClose').focus({preventScroll:true}); }, 60);
   }
   function closeEgg(){
     egg.classList.remove('on');
-    if(!drawer.classList.contains('open') && !lb.classList.contains('on')) document.body.classList.remove('lock');
+    refreshLock();
   }
   var eggTaps = 0, eggTapTimer = null;
   var eggHints = ['한 번 더 눌러보세요', '조금만 더!', '여기를 3번 눌러보세요'];
@@ -1864,6 +2180,153 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     clickTimer = setTimeout(function(){ clicks = 0; }, 900);
     if(clicks >= 3){ clicks = 0; openEgg(); }
   });
+
+  /* ---------- 이스터에그 2 : 푸터 로고 위 ✦ 3번 터치 ---------- */
+  var egg2 = $('#egg2'), egg2Trigger = $('#egg2Trigger');
+  function openEgg2(){
+    egg2.classList.add('on');
+    refreshLock();
+    setTimeout(function(){ $('#egg2Close').focus({preventScroll:true}); }, 60);
+  }
+  function closeEgg2(){ egg2.classList.remove('on'); refreshLock(); }
+  var e2Taps = 0, e2Timer = null;
+  var e2Hint = egg2Trigger.querySelector('.e2-hint');
+  var e2Hints = ['한 번 더!', '조금만 더!', '여기도 3번 터치해보세요'];
+  egg2Trigger.addEventListener('click', function(){
+    e2Taps++;
+    clearTimeout(e2Timer);
+    e2Timer = setTimeout(function(){ e2Taps = 0; e2Hint.textContent = e2Hints[2]; egg2Trigger.classList.remove('tapped'); }, 2500);
+    if(e2Taps >= 3){ e2Taps = 0; e2Hint.textContent = e2Hints[2]; openEgg2(); return; }
+    e2Hint.textContent = e2Hints[e2Taps - 1];
+    egg2Trigger.classList.remove('tapped');
+    void egg2Trigger.offsetWidth;
+    egg2Trigger.classList.add('tapped');
+  });
+  $('#egg2Close').addEventListener('click', closeEgg2);
+  egg2.addEventListener('click', function(e){ if(e.target === egg2) closeEgg2(); });
+
+  /* ---------- 핵심 4카드 : 투명 누끼 요미 톡! ---------- */
+  var svcPop = $('#svcPop'), svcPopCard = $('#svcPopCard'), svcImg = $('#svcImg'), svcLine = $('#svcLine');
+  function openSvc(card){
+    var n = card.dataset.yomi || '1';
+    svcImg.src = 'assets/yomi-card' + n + '.png';
+    svcLine.textContent = card.dataset.line || '';
+    svcImg.alt = '디자인림 홍보대사 요미';
+    svcPop.classList.add('on');
+    refreshLock();
+    svcPopCard.classList.remove('pop');
+    void svcPopCard.offsetWidth;
+    svcPopCard.classList.add('pop');
+  }
+  function closeSvc(){ svcPop.classList.remove('on'); refreshLock(); }
+  $$('.svc[data-yomi]').forEach(function(card){
+    card.addEventListener('click', function(){ openSvc(card); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSvc(card); }
+    });
+  });
+  svcPop.addEventListener('click', closeSvc);
+
+  /* ---------- 오시는 길 미니맵 ---------- */
+  var mapModal = $('#mapModal'), mapBtn = $('#mapBtn'), mapBtn2 = $('#mapBtn2'), mapCard = $('#mapCard');
+  var mmPath = $('#mmPath'), mmStage = $('#mapStage'), mmYomi = $('#mmYomi'), mmBody = $('#mmBody'),
+      mmBubble = $('#mmBubble'), mmEv5 = $('#mmEv5'), mmEv5Bubble = $('#mmEv5Bubble');
+  var MM_W = 640, MM_H = 340;
+  var MM_MSG = [[0, '동곤지암IC에서 출발! 🚗'], [0.33, '경충대로 → 광여로 직진~'], [0.68, '여기가 디자인림 스튜디오! 🚩']];
+  var mmLen = 0, mmRAF = 0, mmRunning = false, mmT0 = 0, mmPhase = 'walk', mmWalkMs = 8200, mmLastMsg = '';
+
+  function mmSetBubble(t){ if(t === mmLastMsg) return; mmLastMsg = t; mmBubble.textContent = t; mmBubble.classList.add('on'); }
+  function mmPlace(t){
+    if(!mmLen) return;
+    var len = Math.max(0, Math.min(1, t)) * mmLen;
+    var p = mmPath.getPointAtLength(len);
+    var a = mmPath.getPointAtLength(Math.max(0, len - 5));
+    var b = mmPath.getPointAtLength(Math.min(mmLen, len + 5));
+    mmYomi.style.left = (p.x / MM_W * 100).toFixed(3) + '%';
+    mmYomi.style.top = (p.y / MM_H * 100).toFixed(3) + '%';
+    mmBody.style.transform = 'scaleX(' + ((b.x - a.x) < -0.6 ? -1 : 1) + ')';
+  }
+  function mmJump(){
+    mmYomi.classList.remove('jump');
+    void mmYomi.offsetWidth;
+    mmYomi.classList.add('jump');
+    setTimeout(function(){ mmYomi.classList.remove('jump'); }, 800);
+  }
+  function mmLoop(ts){
+    if(!mmRunning) return;
+    if(!mmT0) mmT0 = ts;
+    var el = ts - mmT0;
+    if(mmPhase === 'walk'){
+      var t = Math.min(1, el / mmWalkMs);
+      mmPlace(t);
+      var msg = MM_MSG[0][1];
+      for(var i = 0; i < MM_MSG.length; i++){ if(t >= MM_MSG[i][0]) msg = MM_MSG[i][1]; }
+      mmSetBubble(msg);
+      if(t >= 1){
+        mmPhase = 'arrive'; mmT0 = ts;
+        mmYomi.classList.remove('walking');
+        mmJump();
+        mmSetBubble('주차 편해요! 🚗');
+      }
+    } else if(mmPhase === 'arrive'){
+      if(el > 2100){ mmPhase = 'reset'; mmT0 = ts; mmYomi.classList.add('fade'); }
+    } else {
+      if(el > 500){
+        mmYomi.classList.remove('fade');
+        mmPlace(0); mmYomi.classList.add('walking');
+        mmSetBubble(MM_MSG[0][1]);
+        mmPhase = 'walk'; mmT0 = ts;
+      }
+    }
+    mmRAF = requestAnimationFrame(mmLoop);
+  }
+  function mmStart(){ if(mmRunning) return; mmRunning = true; mmT0 = 0; mmPhase = 'walk'; mmLastMsg = ''; mmYomi.classList.add('walking'); mmPlace(0); if(reduceMotion){ mmPlace(1); mmSetBubble('여기가 디자인림 스튜디오! 🚩'); return; } requestAnimationFrame(mmLoop); }
+  function mmStop(){ mmRunning = false; if(mmRAF) cancelAnimationFrame(mmRAF); mmRAF = 0; }
+
+  function openMap(){
+    mapModal.classList.add('on');
+    refreshLock();
+    if(!mmLen){ try{ mmLen = mmPath.getTotalLength(); }catch(e){ mmLen = 0; } }
+    mmStart();
+    setTimeout(function(){ $('#mapClose').focus({preventScroll:true}); }, 80);
+  }
+  function closeMap(){ mapModal.classList.remove('on'); mmStop(); refreshLock(); }
+  mapBtn.addEventListener('click', openMap);
+  mapBtn2.addEventListener('click', openMap);
+  $('#mapClose').addEventListener('click', closeMap);
+  mapModal.addEventListener('click', function(e){ if(e.target === mapModal) closeMap(); });
+
+  mmYomi.addEventListener('click', function(){
+    mmJump();
+    mmSetBubble('어서 오세요! 여기가 디자인림이에요 🙌');
+  });
+  mmYomi.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mmJump(); mmSetBubble('어서 오세요! 🙌'); } });
+  function ev5Hello(){
+    mmEv5Bubble.textContent = '디자인림 출동 차량 EV5 🚙';
+    mmEv5Bubble.classList.add('on');
+    clearTimeout(ev5Hello._t);
+    ev5Hello._t = setTimeout(function(){ mmEv5Bubble.classList.remove('on'); }, 2800);
+  }
+  mmEv5.addEventListener('click', ev5Hello);
+  mmEv5.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ev5Hello(); } });
+
+  $('#mapCopy').addEventListener('click', function(){
+    var addr = '경기도 광주시 곤지암읍 광여로 748-16 1동';
+    var btn = $('#mapCopy'), old = '📋 주소 복사';
+    var done = function(){ btn.textContent = '복사됐어요 ✓'; clearTimeout(done._t); done._t = setTimeout(function(){ btn.textContent = old; }, 1800); };
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = addr; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent = addr; }
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(done).catch(fallback);
+    } else fallback();
+  });
+  window.addEventListener('resize', function(){ if(mapModal.classList.contains('on')) mmPlace(0); });
 
   /* ---------- hero greeting (scroll-reactive) ---------- */
   var greet = $('#yomiGreet'), greetAvatar = $('#ygAvatar'), greetBubble = $('#ygBubble');
@@ -1925,7 +2388,10 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
-      if(egg.classList.contains('on')) closeEgg();
+      if(svcPop.classList.contains('on')) closeSvc();
+      else if(mapModal.classList.contains('on')) closeMap();
+      else if(egg2.classList.contains('on')) closeEgg2();
+      else if(egg.classList.contains('on')) closeEgg();
       else if(lb.classList.contains('on')) closeLB();
       else if(drawer.classList.contains('open')) setDrawer(false);
     }
