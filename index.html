@@ -269,27 +269,39 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .fbtn:hover{transform:translateY(-2px);border-color:#CFE7E4;}
 .fbtn.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 10px 22px rgba(30,30,28,.18);}
 .fbtn.on .cnt{background:rgba(255,255,255,.16);color:#fff;}
-/* carousel */
+/* carousel: 한 페이지 6장(데스크톱 3×2 · 모바일 2×3) 페이지 슬라이더 */
 .carousel{margin-top:24px;position:relative;}
-.grid{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  scroll-behavior:auto;padding:10px 0 22px;-webkit-overflow-scrolling:touch;
-  scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-y pan-x;}
-.grid::-webkit-scrollbar{display:none;}
-.grid.dragging{scroll-snap-type:none;cursor:grabbing;}
-.grid.dragging .pcard{cursor:grabbing;}
-.cbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
-  background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 8px 22px rgba(30,30,28,.15);
+[hidden]{display:none !important;}
+.pages-viewport{overflow:hidden;touch-action:pan-y;padding:10px 0 20px;cursor:grab;-webkit-user-select:none;user-select:none;}
+.carousel.dragging .pages-viewport{cursor:grabbing;}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pages.ready{display:flex;align-items:flex-start;gap:0;will-change:transform;
+  transition:transform .52s cubic-bezier(.22,.61,.36,1);}
+.pages.ready .portfolio-page{flex:0 0 100%;min-width:0;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:18px;align-content:start;}
+.carousel.dragging .pages{transition:none;}
+.cbtn{position:absolute;top:44%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.97);border:1px solid var(--line);box-shadow:0 8px 22px rgba(30,30,28,.15);
   display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;color:var(--ink);padding-bottom:2px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:background .22s,color .22s,box-shadow .22s,transform .22s var(--ease);}
 .cbtn:hover{background:var(--mint);color:#0D2B2B;box-shadow:0 12px 28px rgba(89,192,192,.42);}
 .cbtn:active{transform:translateY(-50%) scale(.93);}
 .cbtn-prev{left:-16px;}
 .cbtn-next{right:-16px;}
-.pcard{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;}
+.pdots{display:flex;align-items:center;gap:2px;}
+.pdot{position:relative;width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.pdot::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;
+  border-radius:999px;background:#DCD6C7;transition:width .25s var(--ease),background .25s;}
+.pdot.on::after{width:22px;background:var(--mint-dark);}
+.pnum{font-size:12.5px;font-weight:800;color:#A9A395;letter-spacing:.06em;}
+.pnum b{color:var(--ink);}
+.pnum .psep{margin:0 4px;color:#CFC8B8;}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  cursor:pointer;position:relative;display:flex;flex-direction:column;
   transition:transform .34s var(--ease),box-shadow .34s var(--ease),border-color .25s;}
 .pcard:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(30,30,28,.13);border-color:#DBE9E6;}
-.pcard.gone{display:none;}
 .pcard-img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--surface-sub);}
 .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s;}
 .pcard:hover .pcard-img img{transform:scale(1.055);}
@@ -300,11 +312,11 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   display:flex;align-items:center;justify-content:center;font-size:15px;color:#241F00;
   opacity:0;transform:translateY(8px) scale(.85);transition:.32s var(--ease);box-shadow:0 6px 16px rgba(0,0,0,.18);}
 .pcard:hover .pcard-zoom{opacity:1;transform:none;}
-.pcard-body{padding:17px 18px 19px;}
+.pcard-body{padding:17px 18px 19px;display:flex;flex-direction:column;flex:1;}
 .pcard-body h3{font-size:17px;font-weight:800;letter-spacing:-.025em;display:flex;align-items:center;gap:7px;}
 .pcard-body h3 em{font-style:normal;font-size:10.5px;font-weight:700;color:#B7B0A1;letter-spacing:.08em;text-transform:uppercase;}
 .pcard-body p{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.55;}
-.pcard-more{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--mint-dark);}
+.pcard-more{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:800;color:var(--mint-dark);}
 .pcard-more svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.4;fill:none;transition:transform .25s var(--ease);}
 .pcard:hover .pcard-more svg{transform:translateX(4px);}
 .grid-foot{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
@@ -499,7 +511,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .float.f1{left:auto;right:14px;bottom:-18px;}
   .float.f2{right:auto;left:12px;top:12px;}
   .svc-grid{grid-template-columns:repeat(2,1fr);}
-  .pcard{flex-basis:calc((100% - 18px)/2);}
+  .pages, .pages.ready .portfolio-page{grid-template-columns:repeat(2,1fr);gap:16px;}
   .cbtn-prev{left:-8px;}
   .cbtn-next{right:-8px;}
   .steps{grid-template-columns:repeat(3,1fr);}
@@ -535,12 +547,20 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .chip{font-size:13px;padding:10px 12px;justify-content:center;}
   .studio img{aspect-ratio:4/3;}
   .svc-grid{grid-template-columns:1fr;}
-  .pcard{flex-basis:86%;}
+  .pages, .pages.ready .portfolio-page{grid-template-columns:repeat(2,1fr);gap:12px;}
   .pcard:hover{transform:none;}
-  .cbtn{width:38px;height:38px;font-size:19px;background:rgba(255,255,255,.93);}
-  .cbtn-prev{left:-6px;}
-  .cbtn-next{right:-6px;}
-  .grid{padding:6px 0 16px;}
+  .pcard-body{padding:12px 12px 14px;}
+  .pcard-body h3{font-size:14.5px;letter-spacing:-.03em;line-height:1.32;}
+  .pcard-body p{font-size:11.5px;margin-top:4px;line-height:1.45;}
+  .pcard-more{font-size:11px;padding-top:9px;gap:4px;}
+  .pcard-more svg{width:12px;height:12px;}
+  .pcard-cat{left:8px;top:8px;font-size:9.5px;padding:3px 8px;}
+  .pcard-zoom{display:none;}
+  .cbtn{top:42%;width:38px;height:38px;font-size:19px;background:rgba(255,255,255,.93);}
+  .cbtn-prev{left:2px;}
+  .cbtn-next{right:2px;}
+  .pages-viewport{padding:8px 0 16px;}
+  .pager{margin-top:12px;gap:10px;}
   .steps{grid-template-columns:1fr;gap:8px;}
   .step{display:flex;align-items:center;gap:14px;padding:13px 16px;}
   .step .st{margin-top:0;font-size:14px;}
@@ -723,20 +743,21 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <div class="sec-head reveal">
       <p class="eyebrow">Portfolio</p>
       <h2 class="sec-title">직접 시공한 <span class="teal">공간</span>들</h2>
-      <p class="sec-sub">인스타그램에 기록한 실제 현장 중 12곳을 골랐습니다. 카드를 누르면 시공 포인트와 상담 버튼이 열립니다.</p>
+      <p class="sec-sub">인스타그램에 기록한 실제 시공 현장 20곳을 모두 모았습니다. 카드를 누르면 시공 포인트와 상담 버튼이 열립니다.</p>
     </div>
 
     <div class="filters reveal" id="filters" role="tablist" aria-label="업종 필터">
-      <button class="fbtn on" data-filter="all" role="tab" aria-selected="true">전체 <span class="cnt">12</span></button>
+      <button class="fbtn on" data-filter="all" role="tab" aria-selected="true">전체 <span class="cnt">20</span></button>
       <button class="fbtn" data-filter="cafe" role="tab" aria-selected="false">카페·디저트 <span class="cnt">4</span></button>
       <button class="fbtn" data-filter="food" role="tab" aria-selected="false">식당·주점 <span class="cnt">2</span></button>
-      <button class="fbtn" data-filter="beauty" role="tab" aria-selected="false">뷰티·상업 <span class="cnt">4</span></button>
-      <button class="fbtn" data-filter="home" role="tab" aria-selected="false">주거·기타 <span class="cnt">2</span></button>
+      <button class="fbtn" data-filter="beauty" role="tab" aria-selected="false">뷰티·상업 <span class="cnt">10</span></button>
+      <button class="fbtn" data-filter="home" role="tab" aria-selected="false">주거·기타 <span class="cnt">4</span></button>
     </div>
 
     <div class="carousel reveal" id="carousel">
-      <button class="cbtn cbtn-prev" id="pPrev" aria-label="이전 포트폴리오" aria-controls="grid">‹</button>
-      <div class="grid" id="grid">
+      <button class="cbtn cbtn-prev" id="pPrev" type="button" aria-label="이전 포트폴리오 페이지" aria-controls="pages">‹</button>
+      <div class="pages-viewport" id="pagesViewport">
+        <div class="pages" id="pages">
 
       <article class="pcard" tabindex="0" role="button"
         data-cat="beauty" data-cat-label="뷰티·상업"
@@ -744,7 +765,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/oasis-hair.jpg"
         data-points="외관 간판·블랙 프레임 파사드|미러 스테이션과 시술 동선 정리|화이트·우드 톤 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/oasis-hair.jpg" alt="오아시스 헤어살롱 외관과 시술 공간" loading="lazy">
+          <img src="assets/portfolio/oasis-hair.jpg" alt="오아시스 헤어살롱 외관과 시술 공간" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -761,7 +782,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/mia-hair.jpg"
         data-points="노후 상가 전면 리모델링|영문 간판과 유리 파사드|철거부터 마감까지 원스톱">
         <div class="pcard-img">
-          <img src="assets/portfolio/mia-hair.jpg" alt="미아 헤어 외관 간판과 전면 리모델링" loading="lazy">
+          <img src="assets/portfolio/mia-hair.jpg" alt="미아 헤어 외관 간판과 전면 리모델링" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -778,7 +799,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/pureumi-dog.jpg"
         data-points="아치 파티션과 간접조명|핑크 미장 마감|도어 그래픽과 사인">
         <div class="pcard-img">
-          <img src="assets/portfolio/pureumi-dog.jpg" alt="푸르미도그 반려견 미용실 간판과 내부" loading="lazy">
+          <img src="assets/portfolio/pureumi-dog.jpg" alt="푸르미도그 반려견 미용실 간판과 내부" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -790,12 +811,29 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </article>
 
       <article class="pcard" tabindex="0" role="button"
+        data-cat="food" data-cat-label="식당·주점"
+        data-name="바로바로정육점" data-en="BAROBARO MEAT"
+        data-img="assets/portfolio/barobaro-meat.jpg"
+        data-points="대형 외관 간판|쇼케이스·냉장 진열 배치|매장 조명과 바닥 정비">
+        <div class="pcard-img">
+          <img src="assets/portfolio/barobaro-meat.jpg" alt="바로바로정육점 외관 간판과 진열장" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">식당·주점</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>바로바로정육점</h3>
+          <p>정육점 외관 간판과 냉장 진열 배치</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
         data-cat="beauty" data-cat-label="뷰티·상업"
         data-name="실리아 에스테틱" data-en="CILIA AESTHETICS"
         data-img="assets/portfolio/cilia-aesthetics.jpg"
         data-points="아치형 커튼 시술실|화이트·베이지 톤|조명과 거울 포인트">
         <div class="pcard-img">
-          <img src="assets/portfolio/cilia-aesthetics.jpg" alt="실리아 에스테틱 아치 파티션과 시술실" loading="lazy">
+          <img src="assets/portfolio/cilia-aesthetics.jpg" alt="실리아 에스테틱 아치 파티션과 시술실" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -812,7 +850,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/butter-gramme.jpg"
         data-points="콘크리트 질감 바닥|화이트 마감과 조명|오픈형 매장 전면">
         <div class="pcard-img">
-          <img src="assets/portfolio/butter-gramme.jpg" alt="버터그램 매장 내부와 전면 유리" loading="lazy">
+          <img src="assets/portfolio/butter-gramme.jpg" alt="버터그램 매장 내부와 전면 유리" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -829,7 +867,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/godeungeo-iseop.jpg"
         data-points="목재 파사드와 한식당 간판|메뉴 사인과 조명|홀·주방 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/godeungeo-iseop.jpg" alt="고등어 이섭 외관 목재 파사드와 간판" loading="lazy">
+          <img src="assets/portfolio/godeungeo-iseop.jpg" alt="고등어 이섭 외관 목재 파사드와 간판" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">식당·주점</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -841,18 +879,18 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </article>
 
       <article class="pcard" tabindex="0" role="button"
-        data-cat="food" data-cat-label="식당·주점"
-        data-name="바로바로정육점" data-en="BAROBARO MEAT"
-        data-img="assets/portfolio/barobaro-meat.jpg"
-        data-points="대형 외관 간판|쇼케이스·냉장 진열 배치|매장 조명과 바닥 정비">
+        data-cat="beauty" data-cat-label="뷰티·상업"
+        data-name="티에스엔지니어링" data-en="TS ENGINEERING"
+        data-img="assets/portfolio/ts-engineering.jpg"
+        data-points="유리 파티션에 로고 시트 시공|회의실·대표실 도어와 문틀 교체|화이트 벽체와 걸레받이 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/barobaro-meat.jpg" alt="바로바로정육점 외관 간판과 진열장" loading="lazy">
-          <span class="pcard-cat">식당·주점</span>
+          <img src="assets/portfolio/ts-engineering.jpg" alt="티에스엔지니어링 사무실 유리 파티션과 대표실" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
         <div class="pcard-body">
-          <h3>바로바로정육점</h3>
-          <p>정육점 외관 간판과 냉장 진열 배치</p>
+          <h3>티에스엔지니어링</h3>
+          <p>사무실 유리 파티션과 회의실·대표실 구획</p>
           <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </article>
@@ -863,7 +901,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/club-de-dangdang.jpg"
         data-points="반려견 놀이방·카페|유리 파티션으로 공간 분리|로고 사인과 안전 바닥">
         <div class="pcard-img">
-          <img src="assets/portfolio/club-de-dangdang.jpg" alt="클럽 드 댕댕 반려견 놀이방 내부" loading="lazy">
+          <img src="assets/portfolio/club-de-dangdang.jpg" alt="클럽 드 댕댕 반려견 놀이방 내부" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -875,12 +913,80 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </article>
 
       <article class="pcard" tabindex="0" role="button"
+        data-cat="beauty" data-cat-label="뷰티·상업"
+        data-name="쌍둥이부동산" data-en="SSANGDUNGI REALTY"
+        data-img="assets/portfolio/ssangdungi-realty.jpg"
+        data-points="아치형 개구부로 상담 공간 분리|우드 루버 벽과 LED 간접조명 선반|카펫 마감과 외부 간판 시공">
+        <div class="pcard-img">
+          <img src="assets/portfolio/ssangdungi-realty.jpg" alt="쌍둥이부동산 매장 아치 개구부와 우드 루버 벽" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">뷰티·상업</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>쌍둥이부동산</h3>
+          <p>아치 개구부와 우드 루버 상담 공간</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
+        data-cat="beauty" data-cat-label="뷰티·상업"
+        data-name="그린아워" data-en="GREEN HOUR"
+        data-img="assets/portfolio/green-hour.jpg"
+        data-points="산·강아지 그래픽 외벽 사인|민트 프레임 라인과 아치 입구|썬더 사인·입간판 제작">
+        <div class="pcard-img">
+          <img src="assets/portfolio/green-hour.jpg" alt="그린아워 반려견 시설 외벽 사인과 입구" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">뷰티·상업</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>그린아워</h3>
+          <p>반려견 시설 외벽 사인과 민트 라인 마감</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
+        data-cat="home" data-cat-label="주거·기타"
+        data-name="삼원 엑스포 아파트" data-en="SAMWON EXPO APT"
+        data-img="assets/portfolio/samwon-expo-apt.jpg"
+        data-points="아파트 전체 리모델링|주방·욕실 교체|바닥·도배 마감">
+        <div class="pcard-img">
+          <img src="assets/portfolio/samwon-expo-apt.jpg" alt="삼원 엑스포 아파트 주방과 욕실 리모델링" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">주거·기타</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>삼원 엑스포 아파트</h3>
+          <p>아파트 전체 리모델링·주방·욕실</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
+        data-cat="home" data-cat-label="주거·기타"
+        data-name="이공수학학원" data-en="IGONG MATH ACADEMY"
+        data-img="assets/portfolio/igong-math-academy.jpg"
+        data-points="외벽 [이공]수학전문학원 채널 간판|강의실·자습실 도어와 마감|우드 루버 유리 파티션 시공">
+        <div class="pcard-img">
+          <img src="assets/portfolio/igong-math-academy.jpg" alt="이공수학학원 외벽 채널 간판과 강의실" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">주거·기타</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>이공수학학원</h3>
+          <p>외벽 채널 간판과 강의실·자습실 정비</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
         data-cat="cafe" data-cat-label="카페·디저트"
         data-name="카페 네계절" data-en="CAFE FOUR SEASON"
         data-img="assets/portfolio/cafe-four-season.jpg"
         data-points="홀 좌석 배치|조명과 가구 톤|카운터 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/cafe-four-season.jpg" alt="카페 네계절 홀 좌석과 조명" loading="lazy">
+          <img src="assets/portfolio/cafe-four-season.jpg" alt="카페 네계절 홀 좌석과 조명" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -897,7 +1003,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/the-oreun-coffee.jpg"
         data-points="외관 간판과 테이크아웃 창구|카운터·진열 구성|따뜻한 우드 톤">
         <div class="pcard-img">
-          <img src="assets/portfolio/the-oreun-coffee.jpg" alt="더:옳은 커피 외관 간판과 카운터" loading="lazy">
+          <img src="assets/portfolio/the-oreun-coffee.jpg" alt="더:옳은 커피 외관 간판과 카운터" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -909,18 +1015,52 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </article>
 
       <article class="pcard" tabindex="0" role="button"
-        data-cat="home" data-cat-label="주거·기타"
-        data-name="삼원 엑스포 아파트" data-en="SAMWON EXPO APT"
-        data-img="assets/portfolio/samwon-expo-apt.jpg"
-        data-points="아파트 전체 리모델링|주방·욕실 교체|바닥·도배 마감">
+        data-cat="beauty" data-cat-label="뷰티·상업"
+        data-name="코릭스 로스트볼" data-en="CORIX LOST BALL"
+        data-img="assets/portfolio/corix-lost-ball.jpg"
+        data-points="우드 루버 월과 메탈 로고 사인|트랙 조명과 진열 수납 정리|헤링본 우드 바닥 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/samwon-expo-apt.jpg" alt="삼원 엑스포 아파트 주방과 욕실 리모델링" loading="lazy">
-          <span class="pcard-cat">주거·기타</span>
+          <img src="assets/portfolio/corix-lost-ball.jpg" alt="코릭스 로스트볼 매장 우드 루버 월과 로고" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
         <div class="pcard-body">
-          <h3>삼원 엑스포 아파트</h3>
-          <p>아파트 전체 리모델링·주방·욕실</p>
+          <h3>코릭스 로스트볼</h3>
+          <p>우드 루버 월과 로고 사인 매장</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
+        data-cat="beauty" data-cat-label="뷰티·상업"
+        data-name="비스토스 용인" data-en="BISTOS YONGIN"
+        data-img="assets/portfolio/bistos-yongin.jpg"
+        data-points="경량 판넬 파티션으로 공간 분리|문틀·도어 교체와 마감|바닥·전기 마감 정리">
+        <div class="pcard-img">
+          <img src="assets/portfolio/bistos-yongin.jpg" alt="비스토스 용인 판넬 파티션과 도어" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">뷰티·상업</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>비스토스 용인</h3>
+          <p>판넬 파티션과 도어 시공</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+      <article class="pcard" tabindex="0" role="button"
+        data-cat="beauty" data-cat-label="뷰티·상업"
+        data-name="오포 스크린골프" data-en="OPO SCREEN GOLF"
+        data-img="assets/portfolio/opo-screen-golf.jpg"
+        data-points="타석 인조잔디와 단차 마감|방음 패널과 마감재 시공|타석 조명·동선 정리">
+        <div class="pcard-img">
+          <img src="assets/portfolio/opo-screen-golf.jpg" alt="오포 스크린골프 타석 인조잔디와 스크린" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">뷰티·상업</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>오포 스크린골프</h3>
+          <p>스크린골프 타석 인조잔디 마감</p>
           <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </article>
@@ -931,7 +1071,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-img="assets/portfolio/hanwoori-wirye.jpg"
         data-points="학원 외관 간판 교체|세로 사인과 출입구 정비|창호·외벽 정리">
         <div class="pcard-img">
-          <img src="assets/portfolio/hanwoori-wirye.jpg" alt="한우리 독서토론논술 외관 간판" loading="lazy">
+          <img src="assets/portfolio/hanwoori-wirye.jpg" alt="한우리 독서토론논술 외관 간판" loading="lazy" decoding="async" width="999" height="758">
           <span class="pcard-cat">주거·기타</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -942,12 +1082,34 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         </div>
       </article>
 
+      <article class="pcard" tabindex="0" role="button"
+        data-cat="home" data-cat-label="주거·기타"
+        data-name="대원 새설봉 아파트" data-en="DAEWON SAESEOLBONG APT"
+        data-img="assets/portfolio/daewon-saeseolbong-apt.jpg"
+        data-points="놀이터 우레탄 바닥 시공|목재 놀이시설 보수·정비|안전 펜스와 주변 정리">
+        <div class="pcard-img">
+          <img src="assets/portfolio/daewon-saeseolbong-apt.jpg" alt="대원 새설봉 아파트 놀이터 바닥과 놀이시설" loading="lazy" decoding="async" width="999" height="758">
+          <span class="pcard-cat">주거·기타</span>
+          <span class="pcard-zoom" aria-hidden="true">⤢</span>
+        </div>
+        <div class="pcard-body">
+          <h3>대원 새설봉 아파트</h3>
+          <p>놀이터 우레탄 바닥과 시설 정비</p>
+          <span class="pcard-more">자세히 보기 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+
+        </div>
       </div>
-      <button class="cbtn cbtn-next" id="pNext" aria-label="다음 포트폴리오" aria-controls="grid">›</button>
+      <button class="cbtn cbtn-next" id="pNext" type="button" aria-label="다음 포트폴리오 페이지" aria-controls="pages">›</button>
+      <div class="pager" id="pager">
+        <div class="pdots" id="pdots"></div>
+        <span class="pnum"><b id="pcur">1</b><span class="psep">/</span><span id="ptotal">4</span></span>
+      </div>
     </div>
 
     <div class="grid-foot reveal">
-      <p>같은 업종·비슷한 평수로 시공한 현장이 더 있습니다. 상담 때 사진으로 보여드립니다.</p>
+      <p>사진은 모두 실제 시공 현장 기록입니다. 같은 업종·평수 상담 때 더 자세히 보여드립니다.</p>
       <a href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener" class="btn btn-line">인스타그램에서 더 보기</a>
     </div>
   </div>
@@ -1111,7 +1273,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <button id="lbPrev" aria-label="이전 현장">‹</button>
         <button id="lbNext" aria-label="다음 현장">›</button>
       </div>
-      <div class="lb-count" id="lbCount">1 / 12</div>
+      <div class="lb-count" id="lbCount">1 / 20</div>
     </div>
     <div class="lb-info">
       <span class="lb-cat" id="lbCat">뷰티·상업</span>
@@ -1208,11 +1370,94 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   scrim.addEventListener('click', function(){ setDrawer(false); });
   $$('#drawer a').forEach(function(a){ a.addEventListener('click', function(){ setDrawer(false); }); });
 
-  /* ---------- portfolio filter + carousel ---------- */
-  var grid = $('#grid'), carousel = $('#carousel');
+  /* ---------- portfolio: 6장씩 페이지, 필터, 페이지 슬라이더 ---------- */
+  var pagesEl = $('#pages'), viewport = $('#pagesViewport'), carousel = $('#carousel');
   var cards = $$('.pcard');
   var fbtns = $$('.fbtn');
+  var PER_PAGE = 6;
   var currentFilter = 'all';
+  var pageCount = 1, pageIndex = 0;
+  var suppressClickUntil = 0;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function visibleCards(f){
+    f = f || currentFilter;
+    return cards.filter(function(c){ return f === 'all' || c.dataset.cat === f; });
+  }
+  function setCounts(){
+    var n = {all: cards.length};
+    cards.forEach(function(c){ n[c.dataset.cat] = (n[c.dataset.cat] || 0) + 1; });
+    fbtns.forEach(function(b){
+      var el = b.querySelector('.cnt');
+      if(el) el.textContent = n[b.dataset.filter] || 0;
+    });
+  }
+  function renderPager(){
+    var dots = $('#pdots');
+    dots.innerHTML = '';
+    for(var i=0;i<pageCount;i++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pdot' + (i === pageIndex ? ' on' : '');
+      b.setAttribute('aria-label', (i+1) + '페이지');
+      b.addEventListener('click', (function(idx){ return function(){ goPage(idx); }; })(i));
+      dots.appendChild(b);
+    }
+    if($('#pcur')) $('#pcur').textContent = pageIndex + 1;
+    if($('#ptotal')) $('#ptotal').textContent = pageCount;
+    var single = pageCount < 2;
+    $('#pNext').hidden = single;
+    $('#pPrev').hidden = single;
+    $('#pager').hidden = single;
+  }
+  function loadImages(root){
+    if(!root) return;
+    var ims = root.querySelectorAll('img');
+    for(var i=0;i<ims.length;i++){
+      var im = ims[i];
+      if(im.loading === 'lazy') im.loading = 'eager';
+      if(!im.complete && im.getAttribute('src')) im.src = im.getAttribute('src');
+    }
+  }
+  function preloadPage(i){
+    loadImages(pagesEl.children[i]);
+    loadImages(pagesEl.children[i+1]);
+  }
+  function pageWidth(){ return viewport.clientWidth || pagesEl.clientWidth || 1; }
+  function applyTransform(dx, animate){
+    var x = -pageIndex * pageWidth() + (dx || 0);
+    pagesEl.style.transition = animate ? '' : 'none';
+    pagesEl.style.transform = 'translate3d(' + x + 'px,0,0)';
+    if(!animate) void pagesEl.offsetWidth;
+  }
+  function goPage(i, instant){
+    pageIndex = Math.max(0, Math.min(pageCount - 1, i));
+    applyTransform(0, !(instant || reduceMotion));
+    var dots = $('#pdots').children;
+    for(var k=0;k<dots.length;k++){
+      dots[k].classList.toggle('on', k === pageIndex);
+      dots[k].setAttribute('aria-current', k === pageIndex ? 'true' : 'false');
+    }
+    if($('#pcur')) $('#pcur').textContent = pageIndex + 1;
+    preloadPage(pageIndex);
+  }
+  function buildPages(f){
+    var list = visibleCards(f);
+    pagesEl.innerHTML = '';
+    pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    for(var p=0;p<pageCount;p++){
+      var page = document.createElement('div');
+      page.className = 'portfolio-page';
+      page.setAttribute('role','group');
+      page.setAttribute('aria-label', (p+1) + '페이지');
+      list.slice(p*PER_PAGE, (p+1)*PER_PAGE).forEach(function(c){ page.appendChild(c); });
+      pagesEl.appendChild(page);
+    }
+    pagesEl.classList.add('ready');
+    renderPager();
+    pageIndex = 0;
+    goPage(0, true);
+  }
   function applyFilter(f){
     currentFilter = f;
     fbtns.forEach(function(b){
@@ -1220,11 +1465,9 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    cards.forEach(function(c){
-      c.classList.toggle('gone', !(f === 'all' || c.dataset.cat === f));
-    });
-    grid.scrollTo({left:0, behavior:'smooth'});
+    buildPages(f);
   }
+  setCounts();
   fbtns.forEach(function(b){
     b.addEventListener('click', function(){ applyFilter(b.dataset.filter); });
   });
@@ -1237,73 +1480,87 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     });
   });
 
-  /* carousel motion: arrows, mouse drag, autoplay */
-  function gapPx(){
-    var g = parseFloat(getComputedStyle(grid).columnGap);
-    return isNaN(g) ? 18 : g;
+  /* arrows */
+  $('#pPrev').addEventListener('click', function(){ goPage(pageIndex - 1); });
+  $('#pNext').addEventListener('click', function(){ goPage(pageIndex + 1); });
+
+  /* touch / mouse drag between pages (세로 스크롤은 그대로 둔다) */
+  var drag = {active:false, id:null, x:0, y:0, dx:0, moved:false, w:0};
+  var pausedUntil = 0;
+  function dragStart(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    drag.active = true; drag.moved = false; drag.id = e.pointerId;
+    drag.x = e.clientX; drag.y = e.clientY; drag.dx = 0; drag.w = pageWidth();
+    pausedUntil = Date.now() + 8000;
   }
-  function cardStep(){
-    var first = grid.querySelector('.pcard:not(.gone)');
-    if(!first) return grid.clientWidth;
-    return first.getBoundingClientRect().width + gapPx();
-  }
-  function maxScroll(){ return Math.max(0, grid.scrollWidth - grid.clientWidth); }
-  function slide(dir){
-    var max = maxScroll(), step = cardStep(), target;
-    if(dir > 0){
-      target = grid.scrollLeft >= max - 6 ? 0 : grid.scrollLeft + step;
-    } else {
-      target = grid.scrollLeft <= 6 ? max : grid.scrollLeft - step;
+  function dragMove(e){
+    if(!drag.active) return;
+    if(drag.id !== null && e.pointerId !== undefined && e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(!drag.moved){
+      if(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2){
+        drag.moved = true;
+        carousel.classList.add('dragging');
+      } else if(Math.abs(dy) > 10){
+        drag.active = false;   /* 세로 스크롤: 브라우저에 넘긴다 */
+        return;
+      }
     }
-    grid.scrollTo({left: Math.max(0, Math.min(max, target)), behavior:'smooth'});
+    if(drag.moved){
+      drag.dx = dx;
+      var edge = (pageIndex === 0 && dx > 0) || (pageIndex === pageCount - 1 && dx < 0);
+      applyTransform(edge ? dx * 0.32 : dx, false);
+    }
   }
-  $('#pPrev').addEventListener('click', function(){ slide(-1); });
-  $('#pNext').addEventListener('click', function(){ slide(1); });
-
-  var drag = {down:false, moved:false, x:0, sl:0};
-  function endDrag(){
-    if(!drag.down) return;
-    drag.down = false;
+  function dragEnd(){
+    if(!drag.active) return;
+    drag.active = false;
     if(!drag.moved) return;
-    grid.classList.remove('dragging');
-    var step = cardStep();
-    var idx = Math.round(grid.scrollLeft / step);
-    grid.scrollTo({left: Math.min(maxScroll(), Math.max(0, idx * step)), behavior:'smooth'});
+    drag.moved = false;
+    carousel.classList.remove('dragging');
+    var w = drag.w || pageWidth();
+    var next = pageIndex;
+    if(drag.dx < -w * 0.14) next = pageIndex + 1;
+    else if(drag.dx > w * 0.14) next = pageIndex - 1;
+    drag.dx = 0;
+    suppressClickUntil = Date.now() + 420;   /* 드래그 뒤 카드 클릭으로 새지 않게 */
+    goPage(next);
   }
-  grid.addEventListener('pointerdown', function(e){
-    if(e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag.down = true; drag.moved = false; drag.x = e.clientX; drag.sl = grid.scrollLeft;
-  });
-  window.addEventListener('pointermove', function(e){
-    if(!drag.down) return;
-    var dx = e.clientX - drag.x;
-    if(!drag.moved && Math.abs(dx) > 5){ drag.moved = true; grid.classList.add('dragging'); }
-    if(drag.moved) grid.scrollLeft = drag.sl - dx;
-  });
-  document.addEventListener('pointerup', endDrag, true);
-  document.addEventListener('mouseup', endDrag, true);
-  document.addEventListener('pointercancel', endDrag, true);
-  window.addEventListener('blur', endDrag);
-  grid.addEventListener('mouseleave', function(e){ if(drag.down && e.buttons === 0) endDrag(); });
-  grid.addEventListener('click', function(e){
-    if(!e.detail) return;
-    if(drag.moved || Math.abs(e.clientX - drag.x) > 8){ e.preventDefault(); e.stopPropagation(); }
+  viewport.addEventListener('pointerdown', dragStart);
+  window.addEventListener('pointermove', dragMove, {passive:true});
+  window.addEventListener('pointerup', dragEnd, true);
+  window.addEventListener('pointercancel', dragEnd, true);
+  viewport.addEventListener('click', function(e){
+    if(Date.now() < suppressClickUntil){ e.preventDefault(); e.stopPropagation(); }
   }, true);
+  viewport.addEventListener('touchstart', function(){ pausedUntil = Date.now() + 9000; }, {passive:true});
+  window.addEventListener('resize', function(){ applyTransform(0, false); });
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var touchPause = false, carouselInView = false;
-  var hoverless = window.matchMedia('(hover: none)').matches;
+  buildPages('all');
+
+  /* 카드가 보이기 시작하면 모든 사진을 미리 받아 둔다(모바일에서 빈 카드 방지) */
+  var warmDone = false;
+  function warmImages(){ if(warmDone) return; warmDone = true; loadImages(pagesEl); }
+  if('IntersectionObserver' in window){
+    var pio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ warmImages(); pio.disconnect(); } });
+    }, {rootMargin:'700px 0px'});
+    pio.observe($('#portfolio'));
+  } else {
+    setTimeout(warmImages, 1200);
+  }
+
+  /* autoplay */
+  var carouselInView = false, hoverless = window.matchMedia('(hover: none)').matches;
   function modalOpen(){ return document.body.classList.contains('lock'); }
   if(!reduceMotion){
     setInterval(function(){
-      if(!carouselInView || touchPause || drag.down || document.hidden || modalOpen()) return;
+      if(pageCount < 2 || !carouselInView || drag.active || document.hidden || modalOpen()) return;
+      if(Date.now() < pausedUntil) return;
       if(!hoverless && carousel.matches(':hover')) return;
-      slide(1);
-    }, 4800);
+      goPage(pageIndex + 1 >= pageCount ? 0 : pageIndex + 1);
+    }, 5400);
   }
-  carousel.addEventListener('touchstart', function(){ touchPause = true; }, {passive:true});
-  carousel.addEventListener('touchend', function(){ setTimeout(function(){ touchPause = false; }, 4000); }, {passive:true});
-  carousel.addEventListener('touchcancel', function(){ touchPause = false; }, {passive:true});
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
       es.forEach(function(e){ carouselInView = e.isIntersecting; });
@@ -1316,9 +1573,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   var lb = $('#lb'), lbImg = $('#lbImg'), lbName = $('#lbName'), lbEn = $('#lbEn'),
       lbCat = $('#lbCat'), lbPoints = $('#lbPoints'), lbSms = $('#lbSms'), lbCount = $('#lbCount');
   var lbIndex = 0;
-  var visible = function(){
-    return cards.filter(function(c){ return !c.classList.contains('gone'); });
-  };
+  var visible = function(){ return visibleCards(); };
   function openLB(card){
     var list = visible();
     lbIndex = Math.max(0, list.indexOf(card));
@@ -1345,8 +1600,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     });
     lbSms.href = smsHref('안녕하세요, 디자인림 홈페이지에서 "' + d.name + '" 시공 사례를 보고 문의드립니다.%0A업종/위치: %0A평수: %0A원하는 스타일: ');
     lbCount.textContent = (lbIndex + 1) + ' / ' + list.length;
-    // ensure the card is visible even if a filter hides it
-    if(c.classList.contains('gone')){ applyFilter('all'); }
+    // 필터가 바뀌어 카드가 빠졌으면 전체로 되돌린다
+    if(currentFilter !== 'all' && c.dataset.cat !== currentFilter){ applyFilter('all'); }
   }
   function closeLB(){
     lb.classList.remove('on');
