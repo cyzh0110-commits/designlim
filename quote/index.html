@@ -68,15 +68,15 @@
   .studio-backdrop::before {
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: 0;
     background: url('studio-bg.jpg') center center / cover no-repeat;
-    filter: blur(2.5px) saturate(1.0);
+    filter: none;
   }
   .studio-backdrop::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(250, 248, 242, 0.28);
+    background: rgba(250, 248, 242, 0.06);
   }
   @media (prefers-color-scheme: dark) {
     .studio-backdrop::after {
@@ -197,12 +197,20 @@
   }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
     border-radius: var(--radius);
     padding: 16px;
     box-shadow: var(--shadow);
     min-width: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .card {
+      background: rgba(34, 34, 32, 0.84);
+      border-color: var(--border);
+    }
   }
 
   .sec-head {
