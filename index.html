@@ -205,6 +205,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   transition:opacity .35s var(--ease),transform .4s var(--ease);}
 .yomi-greet.dock{opacity:.95;}
 .yomi-greet.hide,body.lock .yomi-greet{opacity:0;pointer-events:none;transform:translateY(-10px);}
+.yomi-greet.off{opacity:0;pointer-events:none;}
 .yg-avatar{position:relative;display:block;width:clamp(84px,7vw,104px);aspect-ratio:1;border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 50% 16%,#fff 0%,#EAF7F6 56%,#D6EDEB 100%);
   border:2px solid rgba(255,255,255,.96);box-shadow:0 14px 28px rgba(30,30,28,.16),0 0 0 1px rgba(89,192,192,.20);
@@ -703,6 +704,11 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .yg-bubble{right:0;left:auto;top:calc(100% + 8px);max-width:176px;font-size:11px;padding:7px 10px;border-radius:12px;}
   .yg-bubble::after{display:none;}
   .hero-lead{font-size:14.5px;}
+  .float{padding:10px 13px;border-radius:14px;}
+  .float .v{font-size:13.5px;}
+  .float small{font-size:10.5px;}
+  .f2 .num{font-size:20px;}
+  .f-hint{display:none;}
   .hero-scroll{display:none;}
   .hero-cta .btn{flex:1 1 100%;}
   .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -2384,6 +2390,20 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   function greetOpen(){ greetBubble.classList.remove('on'); openEgg(); }
   greetAvatar.addEventListener('click', greetOpen);
   greetBubble.addEventListener('click', greetOpen);
+
+  /* 모바일: 히어로 CTA 버튼 위에 인사 요미가 겹치지 않게 */
+  var heroCta = document.querySelector('.hero-cta');
+  if(heroCta && 'IntersectionObserver' in window){
+    var ctaIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        greet.classList.toggle('off', e.isIntersecting && window.innerWidth <= 640);
+      });
+    }, {threshold:0.02});
+    ctaIO.observe(heroCta);
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 640) greet.classList.remove('off');
+    });
+  }
   setTimeout(function(){
     if(window.pageYOffset < 80 && window.innerWidth > 640) greetReact('down');
   }, 1400);
