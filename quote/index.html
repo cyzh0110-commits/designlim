@@ -663,11 +663,11 @@
         </button>
         <button class="opt-item" data-opt="panel">
           <div class="opt-left">
-            <span class="opt-name">⚡ 전기 승압 · 분전반 신설</span>
-            <span class="opt-desc">동력 증설, 메인 분전함 및 누전차단기 교체</span>
+            <span class="opt-name">⚡ 분전반 신설 · 차단기 증설</span>
+            <span class="opt-desc">메인 분전함 교체 및 누전차단기 신설 (한전 승압 별도)</span>
           </div>
           <div class="opt-right">
-            <span class="opt-price num">+150만~</span>
+            <span class="opt-price num">+80만~</span>
             <span class="toggle-pill"></span>
           </div>
         </button>
@@ -787,7 +787,7 @@
     door:      { label: '폴딩·강화도어',    calc: () => 1500000 },
     sign:      { label: '외부 간판·사인',   calc: (p) => (p >= 25 ? 3200000 : 2700000), isSalePrice: true },
     hvac:      { label: '천장형 냉난방기',  calc: (p) => (p >= 22 ? 4200000 : 2500000) },
-    panel:     { label: '전기 승압·분전반', calc: (p) => (p >= 20 ? 2200000 : 1500000) },
+    panel:     { label: '분전반 신설(승압 별도)', calc: (p) => (p >= 20 ? 1200000 : 800000) },
     sprinkler: { label: '소방·스프링클러',  calc: (p) => (p >= 20 ? 2800000 : 1800000) },
     gas:       { label: '온수기·가스배관',  calc: () => 1200000 },
     sound:     { label: '방음·흡음 보강',   calc: (p) => (p >= 20 ? 2800000 : 1800000) }
