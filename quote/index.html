@@ -764,26 +764,28 @@
     font-weight: 600;
   }
   .warn-line[hidden] { display: none; }
-  .fm-trust-box {
-    background: rgba(14, 124, 123, 0.08);
-    border: 1px solid rgba(14, 124, 123, 0.24);
+  .fm-hero-pill {
+    background: rgba(17, 24, 39, 0.075);
     border-left: 3px solid #0e7c7b;
-    border-radius: 10px;
-    padding: 9px 11px;
-    margin-bottom: 12px;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    text-align: left;
   }
-  .fm-trust-title {
-    font-size: 12px;
+  .fm-hero-title {
+    font-size: 11.5px;
     font-weight: 800;
-    color: #0b5e5d;
-    margin-bottom: 3px;
+    color: var(--yellow-ink);
     letter-spacing: -0.02em;
+    line-height: 1.35;
   }
-  .fm-trust-desc {
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--text-sub, #4a5568);
-    font-weight: 500;
+  .fm-hero-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--yellow-ink);
+    opacity: 0.78;
+    line-height: 1.4;
+    margin-top: 2px;
   }
 
   .summary-rows {
@@ -1220,12 +1222,11 @@
         <span class="sec-badge num" id="perPyeongBadge">평당 185만</span>
       </div>
 
-      <div class="fm-trust-box">
-        <div class="fm-trust-title">🛡️ 같은 예산, 더 좋은 자재, 확실한 사후관리</div>
-        <div class="fm-trust-desc">관공서 시공 출신의 FM 정석 공정 — 단가를 맞추려 자재를 낮추지 않고, 보이지 않는 기초와 마감·A/S까지 끝까지 책임집니다.</div>
-      </div>
-
       <div class="quote-hero">
+        <div class="fm-hero-pill">
+          <div class="fm-hero-title">🛡️ 같은 예산, 더 좋은 자재, 확실한 사후관리</div>
+          <div class="fm-hero-sub">관공서 시공 출신 FM 정석 공정 · 기초부터 A/S까지 끝까지 책임</div>
+        </div>
         <div class="quote-hero-label">
           <span>예상 공사금액 (부가세 별도)</span>
           <span class="num" id="heroSummaryTag">기본 상가·매장 · 12평</span>
