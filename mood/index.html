@@ -234,6 +234,18 @@
   }
   .space-pick .ok{color:var(--mint-dark);font-weight:800;font-size:11.5px;}
 
+  .room-cut{
+    position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
+    background:linear-gradient(100deg,#F4F0E6 20%,#FBF8F0 40%,#F4F0E6 60%);
+    background-size:220% 100%;animation:shimmer 1.5s infinite linear;
+  }
+  .room-cut img{
+    display:block;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity .45s ease;
+  }
+  .room-cut.ready{animation:none;background:#EFEAE0;}
+  .room-cut.ready img{opacity:1;}
+
   .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
   .sw{
     background:none;border:0;padding:0;text-align:left;cursor:pointer;
@@ -399,6 +411,17 @@
       <div class="block-h"><h3>찰떡 궁합 공간</h3></div>
       <p class="space-line" id="spaceLine">—</p>
       <div class="space-pick" id="spacePick"></div>
+    </div>
+
+    <div class="block" id="roomBlock">
+      <div class="block-h">
+        <h3>✨ 이런 분위기 공간이에요</h3>
+        <span class="hint">연출 이미지</span>
+      </div>
+      <div class="room-cut" id="roomCutBox">
+        <img id="roomCut" alt="" width="1200" height="751">
+      </div>
+      <p class="tiny" id="roomNote">실제 시공 시 공간 조건과 예산에 맞춰 디자인림이 맞춤 제안해 드려요.</p>
     </div>
 
     <div class="block">
@@ -848,6 +871,16 @@
     $('spacePick').innerHTML =
       '<span class="pick">고르신 공간 · ' + SPACES[chosenSpace] + '</span>' +
       (isMatch ? '<span class="ok">✦ 찰떡 궁합</span>' : '<span style="font-size:11.5px;color:var(--muted);">이 팔레트를 그대로 옮겨보세요</span>');
+
+    // 이 무드 공간 연출 컷
+    var roomBlock = $('roomBlock'), cutBox = $('roomCutBox'), cut = $('roomCut');
+    roomBlock.style.display = '';
+    cutBox.classList.remove('ready');
+    cut.alt = t.name + ' 무드의 상업공간 연출 예시';
+    cut.onload = function(){ cutBox.classList.add('ready'); };
+    cut.onerror = function(){ roomBlock.style.display = 'none'; };
+    cut.src = 'samples/type-' + String(currentType + 1).padStart(2, '0') + '.jpg';
+    if (cut.complete && cut.naturalWidth) cutBox.classList.add('ready');
 
     $('palette').innerHTML = t.palette.map(function(c){
       return '<button class="sw" type="button" data-hex="' + c.hex + '" aria-label="' + c.name + ' ' + c.hex + ' 복사">' +
