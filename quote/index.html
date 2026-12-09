@@ -644,10 +644,10 @@
         <button class="opt-item" data-opt="sign">
           <div class="opt-left">
             <span class="opt-name">✨ 외부 간판 · 사인물 제작/시공</span>
-            <span class="opt-desc">별도 판매가 기준 (소형 270만 · 25평↑ 320만)</span>
+            <span class="opt-desc">별도 판매가 기준 (소형 245만 · 25평↑ 290만)</span>
           </div>
           <div class="opt-right">
-            <span class="opt-price num">+270만~</span>
+            <span class="opt-price num">+245만~</span>
             <span class="toggle-pill"></span>
           </div>
         </button>
@@ -658,6 +658,46 @@
           </div>
           <div class="opt-right">
             <span class="opt-price num">+250만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="panel">
+          <div class="opt-left">
+            <span class="opt-name">⚡ 전기 승압 · 분전반 신설</span>
+            <span class="opt-desc">동력 증설, 메인 분전함 및 누전차단기 교체</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+150만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="sprinkler">
+          <div class="opt-left">
+            <span class="opt-name">🧯 소방 · 스프링클러 이설/증설</span>
+            <span class="opt-desc">헤드 높이·위치 조정, 감지기·유도등 포함</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+180만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="gas">
+          <div class="opt-left">
+            <span class="opt-name">🔥 온수기 · 도시가스 배관</span>
+            <span class="opt-desc">전기/가스 온수기 신설 및 주방·샴푸실 배관</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+120만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="sound">
+          <div class="opt-left">
+            <span class="opt-name">🔇 방음 · 흡음 보강 시공</span>
+            <span class="opt-desc">차음시트·흡음재 충진 (학원·연습실·회의실)</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+180만~</span>
             <span class="toggle-pill"></span>
           </div>
         </button>
@@ -742,11 +782,15 @@
 
   // sign은 마진 미적용 별도 판매가(VAT 포함 기준), 나머지는 직접공사비 기준
   const OPT_DATA = {
-    bath: { label: '화장실·급배수', calc: (p) => (p >= 20 ? 4200000 : 3000000) },
-    hood: { label: '주방 후드·덕트', calc: (p) => (p >= 20 ? 2200000 : 1500000) },
-    door: { label: '폴딩·강화도어', calc: () => 1500000 },
-    sign: { label: '외부 간판·사인', calc: (p) => (p >= 25 ? 3200000 : 2700000), isSalePrice: true },
-    hvac: { label: '천장형 냉난방기', calc: (p) => (p >= 22 ? 4200000 : 2500000) }
+    bath:      { label: '화장실·급배수',    calc: (p) => (p >= 20 ? 4200000 : 3000000) },
+    hood:      { label: '주방 후드·덕트',   calc: (p) => (p >= 20 ? 2200000 : 1500000) },
+    door:      { label: '폴딩·강화도어',    calc: () => 1500000 },
+    sign:      { label: '외부 간판·사인',   calc: (p) => (p >= 25 ? 3200000 : 2700000), isSalePrice: true },
+    hvac:      { label: '천장형 냉난방기',  calc: (p) => (p >= 22 ? 4200000 : 2500000) },
+    panel:     { label: '전기 승압·분전반', calc: (p) => (p >= 20 ? 2200000 : 1500000) },
+    sprinkler: { label: '소방·스프링클러',  calc: (p) => (p >= 20 ? 2800000 : 1800000) },
+    gas:       { label: '온수기·가스배관',  calc: () => 1200000 },
+    sound:     { label: '방음·흡음 보강',   calc: (p) => (p >= 20 ? 2800000 : 1800000) }
   };
 
   const KEYS = {
@@ -759,6 +803,10 @@
     opt_door: 'dl_quote_opt_door',
     opt_sign: 'dl_quote_opt_sign',
     opt_hvac: 'dl_quote_opt_hvac',
+    opt_panel: 'dl_quote_opt_panel',
+    opt_sprinkler: 'dl_quote_opt_sprinkler',
+    opt_gas: 'dl_quote_opt_gas',
+    opt_sound: 'dl_quote_opt_sound',
     
   };
 
@@ -772,7 +820,11 @@
       hood: localStorage.getItem(KEYS.opt_hood) === '1',
       door: localStorage.getItem(KEYS.opt_door) === '1',
       sign: localStorage.getItem(KEYS.opt_sign) ? localStorage.getItem(KEYS.opt_sign) === '1' : true,
-      hvac: localStorage.getItem(KEYS.opt_hvac) === '1'
+      hvac: localStorage.getItem(KEYS.opt_hvac) === '1',
+      panel: localStorage.getItem(KEYS.opt_panel) === '1',
+      sprinkler: localStorage.getItem(KEYS.opt_sprinkler) === '1',
+      gas: localStorage.getItem(KEYS.opt_gas) === '1',
+      sound: localStorage.getItem(KEYS.opt_sound) === '1'
     }
   };
 
@@ -862,11 +914,11 @@
     const multInt = 1 + expRate + profRate;
     const catTotals = [
       { label: '가설 · 철거 · 폐기물', val: (demoDirect + baseDirect * biz.weights.etc) * multInt },
-      { label: '목공 · 가벽 · 천장',   val: (baseDirect * biz.weights.wood + (state.opts.door ? OPT_DATA.door.calc(p) : 0)) * multInt },
+      { label: '목공 · 가벽 · 방음',   val: (baseDirect * biz.weights.wood + (state.opts.door ? OPT_DATA.door.calc(p) : 0) + (state.opts.sound ? OPT_DATA.sound.calc(p) : 0)) * multInt },
       { label: '도장 · 필름 · 마감',   val: (baseDirect * biz.weights.paint) * multInt },
       { label: '바닥 · 타일',          val: (baseDirect * biz.weights.floor) * multInt },
-      { label: '전기 · 조명 · 냉난방', val: (baseDirect * biz.weights.elec + (state.opts.hvac ? OPT_DATA.hvac.calc(p) : 0)) * multInt },
-      { label: '설비 · 덕트 · 간판',   val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0)) * multInt + signSupply }
+      { label: '전기 · 분전반 · 냉난방', val: (baseDirect * biz.weights.elec + (state.opts.hvac ? OPT_DATA.hvac.calc(p) : 0) + (state.opts.panel ? OPT_DATA.panel.calc(p) : 0)) * multInt },
+      { label: '설비 · 소방 · 간판',   val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0) + (state.opts.sprinkler ? OPT_DATA.sprinkler.calc(p) : 0) + (state.opts.gas ? OPT_DATA.gas.calc(p) : 0)) * multInt + signSupply }
     ];
     const sumCat = catTotals.reduce((a, b) => a + b.val, 0) || 1;
     $('barsWrap').innerHTML = catTotals.map(c => {
