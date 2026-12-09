@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://designlim.shop/mood/">
 <meta name="theme-color" content="#FAF8F2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
   :root{
     --bg:#FAF8F2;
@@ -38,7 +38,7 @@
   body{
     min-height:100svh;
     color:var(--ink);
-    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
     line-height:1.5;
     letter-spacing:-0.01em;
     background:
@@ -351,7 +351,7 @@
   <section class="screen active intro" id="introScreen">
     <p class="eyebrow"><span class="dot"></span>DESIGN LIM · 30 SEC TEST</p>
     <h1>30초 내<br><em>공간 무드</em> 테스트</h1>
-    <p class="lead">내 가게, 내 방에 딱 맞는<br><b>컬러와 분위기 유형</b>은?</p>
+    <p class="lead">내 가게, 내 방에 딱 맞는<br> <b>컬러와 분위기 유형</b>은?</p>
 
     <div class="mood-strip" aria-hidden="true">
       <span style="background:#D9C3A5"></span>
@@ -929,7 +929,7 @@
   }
 
   function setFont(ctx, size, weight, ls){
-    ctx.font = weight + ' ' + size + 'px "Pretendard Variable", Pretendard, -apple-system, sans-serif';
+    ctx.font = weight + ' ' + size + 'px Pretendard, -apple-system, sans-serif';
     if ('letterSpacing' in ctx){ ctx.letterSpacing = (ls || 0) + 'px'; }
   }
 
