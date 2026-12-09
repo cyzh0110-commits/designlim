@@ -674,8 +674,8 @@
 
       <div class="quote-hero">
         <div class="quote-hero-label">
-          <span>예상 도급금액 (VAT 10% 포함)</span>
-          <span class="num" id="heroSummaryTag">카페 · 15평</span>
+          <span>예상 공사금액 (부가세 별도)</span>
+          <span class="num" id="heroSummaryTag">기본 상가·매장 · 12평</span>
         </div>
         <div class="quote-hero-amount num" id="heroAmount">2,640만 ~ 3,040만 원</div>
         <div class="quote-hero-sub num" id="heroSub">공급가 약 2,582만 원 · 부가세 약 258만 원</div>
@@ -831,48 +831,42 @@
     const expAmt = Math.round(directCost * expRate);
     const profAmt = Math.round(directCost * profRate);
     const interiorSupply = directCost + expAmt + profAmt;
-    const interiorVat = Math.round(interiorSupply * 0.1);
-    const interiorTotal = interiorSupply + interiorVat;
-
-    const signTotal = state.opts.sign ? OPT_DATA.sign.calc(p) : 0;
-    const signSupply = Math.round(signTotal / 1.1);
-    const signVat = signTotal - signSupply;
+    const signSupply = state.opts.sign ? Math.round(OPT_DATA.sign.calc(p) / 1.1) : 0;
 
     const supplyAmt = interiorSupply + signSupply;
-    const vatAmt = interiorVat + signVat;
-    const totalAmt = interiorTotal + signTotal;
+    const vatAmt = Math.round(supplyAmt * 0.1);
 
-    const lowAmt = totalAmt * 0.95;
-    const highAmt = totalAmt * 1.25;
+    const lowAmt = supplyAmt * 0.88;
+    const highAmt = supplyAmt * 1.25;
 
     $('heroSummaryTag').textContent = `${biz.name} · ${p}평`;
     $('heroAmount').innerHTML = `<span>${fmtMan(lowAmt)} 원~</span><span class="quote-hero-max">(현장 조건 시 최대 ${fmtMan(highAmt)} 원)</span>`;
-    $('heroSub').textContent = `기준 도급 ${fmtMan(totalAmt)} 원 (공급 ${fmtMan(supplyAmt)} · 부가세 ${fmtMan(vatAmt)})`;
-    $('perPyeongBadge').textContent = `평당 약 ${fmtMan(totalAmt / p)}`;
+    $('heroSub').textContent = `부가세 별도 · 실측 및 마감 선택에 따라 변동`;
+    $('perPyeongBadge').textContent = `평당 약 ${fmtMan(supplyAmt / p)}`;
 
 
 
     // Summary rows
     $('sumSpace').textContent = `${biz.name} · ${p}평 (${sqm}㎡)`;
-    $('sumSplit').textContent = state.opts.sign ? `인테리어 약 ${fmtMan(interiorTotal)} · 간판 약 ${fmtMan(signTotal)}` : `인테리어 약 ${fmtMan(interiorTotal)} (간판 미선택)`;
+    $('sumSplit').textContent = state.opts.sign ? `인테리어 약 ${fmtMan(interiorSupply)} · 간판 약 ${fmtMan(signSupply)} (VAT 별도)` : `인테리어 약 ${fmtMan(interiorSupply)} (간판 미선택 · VAT 별도)`;
     $('sumSpec').textContent = `${DEMO_RATE[state.demo].label} · ${GRADE_MULT[state.grade].label}`;
     $('sumOpts').textContent = activeOpts.length ? activeOpts.map(k => OPT_DATA[k].label).join(', ') : '없음';
 
     // Summary text box update if open
     const copyBox = $('copyBox');
     if (copyBox.style.display !== 'none') {
-      copyBox.textContent = `[디자인림 간이 견적 안내]\n- 유형/규모: ${$('sumSpace').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 도급금액(VAT 포함): ${$('heroAmount').textContent}\n* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.`;
+      copyBox.textContent = `[디자인림 간이 견적 안내]\n- 유형/규모: ${$('sumSpace').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 공사금액(부가세 별도): ${$('heroAmount').textContent}\n* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.`;
     }
 
-    // Breakdown Bars
-    const multInt = (1 + expRate + profRate) * 1.1;
+    // Breakdown Bars (공급가 기준)
+    const multInt = 1 + expRate + profRate;
     const catTotals = [
       { label: '가설 · 철거 · 폐기물', val: (demoDirect + baseDirect * biz.weights.etc) * multInt },
       { label: '목공 · 가벽 · 천장',   val: (baseDirect * biz.weights.wood + (state.opts.door ? OPT_DATA.door.calc(p) : 0)) * multInt },
       { label: '도장 · 필름 · 마감',   val: (baseDirect * biz.weights.paint) * multInt },
       { label: '바닥 · 타일',          val: (baseDirect * biz.weights.floor) * multInt },
       { label: '전기 · 조명 · 냉난방', val: (baseDirect * biz.weights.elec + (state.opts.hvac ? OPT_DATA.hvac.calc(p) : 0)) * multInt },
-      { label: '설비 · 덕트 · 간판',   val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0)) * multInt + signTotal }
+      { label: '설비 · 덕트 · 간판',   val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0)) * multInt + signSupply }
     ];
     const sumCat = catTotals.reduce((a, b) => a + b.val, 0) || 1;
     $('barsWrap').innerHTML = catTotals.map(c => {
@@ -939,7 +933,7 @@
 
   $('btnCopy').addEventListener('click', async () => {
     const box = $('copyBox');
-    const txt = `[디자인림 간이 견적 안내]\n- 유형/규모: ${$('sumSpace').textContent}\n- 분리내역: ${$('sumSplit').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 도급금액(VAT 포함): ${$('heroAmount').textContent}\n* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.`;
+    const txt = `[디자인림 간이 견적 안내]\n- 유형/규모: ${$('sumSpace').textContent}\n- 분리내역: ${$('sumSplit').textContent}\n- 조건: ${$('sumSpec').textContent}\n- 추가옵션: ${$('sumOpts').textContent}\n- 예상 공사금액(부가세 별도): ${$('heroAmount').textContent}\n* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.`;
     box.textContent = txt;
     box.style.display = 'block';
     try {
