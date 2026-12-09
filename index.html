@@ -183,17 +183,16 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 .hero-visual:hover .studio img{transform:scale(1.014);}
 .studio::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 66%,rgba(20,20,18,.30));}
-.studio-cap{position:absolute;right:14px;bottom:12px;z-index:2;max-width:min(240px,calc(100% - 200px));
-  padding:7px 12px;border-radius:14px;background:rgba(16,18,16,.42);backdrop-filter:blur(8px);
-  color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.005em;line-height:1.42;text-align:right;}
-.studio-cap b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;}
+.studio-cap{position:absolute;right:14px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;background:rgba(16,18,16,.44);backdrop-filter:blur(8px);
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.2;white-space:nowrap;}
 .float{position:absolute;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-radius:15px;
   box-shadow:var(--shadow);padding:11px 14px;border:1px solid rgba(255,255,255,.7);}
-.float .k{font-size:11px;font-weight:700;color:var(--mint-dark);letter-spacing:.1em;}
-.float .v{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;margin-top:2px;}
-.float small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px;}
-.f1{left:-22px;bottom:-22px;animation:floaty 6s ease-in-out infinite;}
-.f2{right:-16px;top:-16px;text-align:center;animation:floaty 6s ease-in-out .8s infinite;}
+.float .k{font-size:11px;font-weight:700;color:var(--mint-dark);letter-spacing:.1em;line-height:1.2;}
+.float .v{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;margin-top:2px;line-height:1.25;}
+.float small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.3;}
+.f1{left:-22px;bottom:-30px;animation:floaty 6s ease-in-out infinite;}
+.f2{right:-16px;top:-14px;text-align:center;animation:floaty 6s ease-in-out .8s infinite;}
 a.f-tel{display:block;color:inherit;text-decoration:none;cursor:pointer;
   transition:box-shadow .3s var(--ease),border-color .3s;}
 a.f-tel:hover{box-shadow:0 18px 36px rgba(30,30,28,.17);border-color:rgba(89,192,192,.55);}
@@ -894,7 +893,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       <div class="hero-visual">
         <div class="studio">
           <img src="assets/hero-4stage-yomi.jpg" alt="상담·도면·공사·마감 — 디자인림의 네 단계를 함께하는 현장" fetchpriority="high">
-          <div class="studio-cap"><b>디자인림 스튜디오</b>상담·도면·공사·마감까지 함께하는 공간</div>
+          <div class="studio-cap">상담 · 도면 · 공사 · 마감</div>
         </div>
         <a href="tel:010-3033-0629" class="float f1 f-tel" aria-label="담당 박태민 부장에게 전화 연결 010-3033-0629">
           <div class="k">담당</div>
