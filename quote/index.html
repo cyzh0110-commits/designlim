@@ -3012,7 +3012,7 @@
     L.push('- 선택 설비: ' + $('sumOpts').textContent);
     L.push('- 간판: ' + $('sumSign').textContent);
     L.push('- 내역: ' + $('sumSplit').textContent);
-    L.push('- 예상 공사금액(부가세 별도): ' + $('heroAmount').textContent);
+    L.push('- 예상 공사금액(부가세 별도): ' + $('heroAmount').textContent.replace(/\s*\(현장 조건 시 최대 (.*?)\)/, ' (최대 $1)'));
     L.push('');
     L.push('· 상담 신청 정보');
     L.push('- 이름/상호: ' + cfVal('cfName'));
