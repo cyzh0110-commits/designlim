@@ -593,7 +593,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .mm-route{stroke-dasharray:12 9;animation:mmDash 4.6s linear infinite;}
 @keyframes mmDash{to{stroke-dashoffset:-168}}
 /* 요미: 스튜디오 깃발·안내 포인트 옆에 서서 지휘봉으로 길을 가리킨다 */
-.mm-yomi{position:absolute;width:clamp(40px,5.9vw,58px);left:87.5%;top:89.7%;transform:translate(-50%,-96%);
+.mm-yomi{position:absolute;width:clamp(40px,5.9vw,58px);left:87.5%;top:68.2%;transform:translate(-50%,-96%);
   cursor:pointer;z-index:4;transition:opacity .3s;}
 .mm-yomi.fade{opacity:0;}
 .mm-body{transform-origin:50% 100%;}
@@ -618,7 +618,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .mm-bubble.on{opacity:1;}
 .mm-bubble::after{content:"";position:absolute;right:24%;bottom:-4px;width:8px;height:8px;background:#fff;
   transform:rotate(45deg);border-radius:1px;}
-.mm-ev5{position:absolute;width:clamp(46px,6.6vw,80px);left:23.4%;top:29.4%;transform:translate(-50%,-50%);
+.mm-ev5{position:absolute;width:clamp(44px,6.2vw,72px);left:23.4%;top:29.4%;transform:translate(-50%,-50%);
   cursor:pointer;z-index:5;transition:opacity .35s;will-change:left,top;}
 .mm-ev5.fade{opacity:0;}
 .mm-ev5-body{position:relative;transform-origin:50% 62%;will-change:transform;}
@@ -1627,9 +1627,9 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <text class="mm-lbl" x="352" y="146" fill="#8A8474" font-size="12.5" font-weight="800" transform="rotate(40 352 146)">광여로</text>
 
         <!-- 안내 경로 -->
-        <path class="mm-route" d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256"
+        <path class="mm-route" d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256 C458,268 470,262 484,262 C502,262 518,272 548,300"
               stroke="url(#mmRoute)" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <path id="mmPath" d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256"
+        <path id="mmPath" d="M150,100 C230,104 288,128 330,162 C364,190 396,199 416,208 C438,218 446,238 450,256 C458,268 470,262 484,262 C502,262 518,272 548,300"
               stroke="none" fill="none"/>
 
         <!-- 곤지암사거리 -->
