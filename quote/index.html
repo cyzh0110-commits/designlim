@@ -701,6 +701,16 @@
             <span class="toggle-pill"></span>
           </div>
         </button>
+        <button class="opt-item" data-opt="protect">
+          <div class="opt-left">
+            <span class="opt-name">🛡️ 엘리베이터 · 현장 이동경로 보양</span>
+            <span class="opt-desc">승강기 내부·복도 이동경로 플라베니 보양 및 분진막</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+40만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
       </div>
     </div>
   </section>
@@ -790,7 +800,8 @@
     panel:     { label: '분전반 신설(승압 별도)', calc: (p) => (p >= 20 ? 1200000 : 800000) },
     sprinkler: { label: '소방·스프링클러',  calc: (p) => (p >= 20 ? 2800000 : 1800000) },
     gas:       { label: '온수기·가스배관',  calc: () => 1200000 },
-    sound:     { label: '방음·흡음 보강',   calc: (p) => (p >= 20 ? 2800000 : 1800000) }
+    sound:     { label: '방음·흡음 보강',   calc: (p) => (p >= 20 ? 2800000 : 1800000) },
+    protect:   { label: '엘리베이터·이동경로 보양', calc: (p) => (p >= 25 ? 700000 : 400000) }
   };
 
   const KEYS = {
@@ -807,6 +818,7 @@
     opt_sprinkler: 'dl_quote_opt_sprinkler',
     opt_gas: 'dl_quote_opt_gas',
     opt_sound: 'dl_quote_opt_sound',
+    opt_protect: 'dl_quote_opt_protect',
     
   };
 
@@ -824,7 +836,8 @@
       panel: localStorage.getItem(KEYS.opt_panel) === '1',
       sprinkler: localStorage.getItem(KEYS.opt_sprinkler) === '1',
       gas: localStorage.getItem(KEYS.opt_gas) === '1',
-      sound: localStorage.getItem(KEYS.opt_sound) === '1'
+      sound: localStorage.getItem(KEYS.opt_sound) === '1',
+      protect: localStorage.getItem(KEYS.opt_protect) === '1'
     }
   };
 
@@ -913,7 +926,7 @@
     // Breakdown Bars (공급가 기준)
     const multInt = 1 + expRate + profRate;
     const catTotals = [
-      { label: '가설 · 철거 · 폐기물', val: (demoDirect + baseDirect * biz.weights.etc) * multInt },
+      { label: '가설 · 철거 · 보양', val: (demoDirect + baseDirect * biz.weights.etc + (state.opts.protect ? OPT_DATA.protect.calc(p) : 0)) * multInt },
       { label: '목공 · 가벽 · 방음',   val: (baseDirect * biz.weights.wood + (state.opts.door ? OPT_DATA.door.calc(p) : 0) + (state.opts.sound ? OPT_DATA.sound.calc(p) : 0)) * multInt },
       { label: '도장 · 필름 · 마감',   val: (baseDirect * biz.weights.paint) * multInt },
       { label: '바닥 · 타일',          val: (baseDirect * biz.weights.floor) * multInt },
