@@ -1219,14 +1219,15 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
   });
   window.addEventListener('pointermove', function(e){
     if(!drag.down) return;
-    if(e.buttons === 0){ endDrag(); return; }
     var dx = e.clientX - drag.x;
     if(!drag.moved && Math.abs(dx) > 5){ drag.moved = true; grid.classList.add('dragging'); }
     if(drag.moved) grid.scrollLeft = drag.sl - dx;
   });
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
+  document.addEventListener('pointerup', endDrag, true);
+  document.addEventListener('mouseup', endDrag, true);
+  document.addEventListener('pointercancel', endDrag, true);
   window.addEventListener('blur', endDrag);
+  grid.addEventListener('mouseleave', function(e){ if(drag.down && e.buttons === 0) endDrag(); });
   grid.addEventListener('click', function(e){
     if(drag.moved){ e.preventDefault(); e.stopPropagation(); }
   }, true);
