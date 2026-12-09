@@ -280,7 +280,8 @@
     animation:shimmer 1.5s infinite linear;
   }
   @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
-  #cardPreview{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;}
+  #cardPreview{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;
+    pointer-events:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;}
   #cardPreview.ready{opacity:1;}
   .card-frame.done .skeleton{display:none;}
 
@@ -425,7 +426,7 @@
           <img id="cardPreview" alt="공간 무드 테스트 결과 카드">
         </div>
         <button class="btn soft" id="saveBtn" type="button"><span class="ic">📸</span>결과 카드 저장하기</button>
-        <p class="tiny" style="margin:0;text-align:center;">저장이 안 되면 카드를 길게 눌러 저장해 주세요.</p>
+        <p class="tiny" style="margin:0;text-align:center;">공유 창이 안 뜨면 위 카드를 길게 눌러 [사진 앱에 저장]해 주세요.</p>
       </div>
     </div>
 
@@ -718,12 +719,12 @@
   }
 
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, ms){
     var el = $('toast');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, ms || 2400);
   }
 
   /* ---------- quiz ---------- */
@@ -873,6 +874,8 @@
     frame.classList.remove('done');
     $('cardPreview').classList.remove('ready');
 
+    cardFile = null;
+    cardFileName = '';
     drawCard(t, currentType).then(function(dataUrl){
       var img = $('cardPreview');
       img.src = dataUrl;
@@ -880,6 +883,17 @@
         img.classList.add('ready');
         frame.classList.add('done');
       };
+      // 공유 시트가 클릭 즉시 열리도록 저장용 파일을 미리 만들어 둡니다
+      var name = 'designlim-mood-' + t.slug + '.png';
+      try {
+        $('cardCanvas').toBlob(function(blob){
+          if (!blob) return;
+          try {
+            cardFile = new File([blob], name, { type: 'image/png' });
+            cardFileName = name;
+          } catch(e){ cardFile = null; }
+        }, 'image/png');
+      } catch(e){ /* toBlob 미지원 시 data URL로 저장 */ }
     });
 
     show('result');
@@ -907,6 +921,20 @@
     } else {
       fallback();
     }
+  }
+
+  /* ---------- brand logo (mono, black) ---------- */
+  var logoImg = new Image();
+  var logoPromise = null;
+  function loadLogo(){
+    if (logoPromise) return logoPromise;
+    logoPromise = new Promise(function(resolve){
+      logoImg.onload = function(){ resolve(logoImg.naturalWidth > 0); };
+      logoImg.onerror = function(){ resolve(false); };
+      logoImg.src = 'designlim-logo-black.png';
+      if (logoImg.complete && logoImg.naturalWidth > 0) resolve(true);
+    });
+    return logoPromise;
   }
 
   /* ---------- canvas result card ---------- */
@@ -940,6 +968,8 @@
     var ctx = canvas.getContext('2d');
     var W = canvas.width, H = canvas.height;
 
+    var logoOK = await loadLogo();
+
     try {
       if (document.fonts && document.fonts.ready){ await document.fonts.ready; }
     } catch(e){ /* 폰트 로딩 실패 시 기본 폰트로 그립니다 */ }
@@ -968,16 +998,21 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // 헤더
-    ctx.fillStyle = '#00BFA5';
-    roundRect(ctx, 84, 88, 10, 10, 2);
-    ctx.fill();
-
+    // 헤더 · 블랙 로고
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    setFont(ctx, 25, 800, 5);
-    ctx.fillStyle = '#26251F';
-    ctx.fillText('DESIGN LIM', 108, 100);
+    if (logoOK){
+      var lh = 50;
+      var lw = lh * (logoImg.naturalWidth / logoImg.naturalHeight);
+      ctx.drawImage(logoImg, 84, 66, lw, lh);
+    } else {
+      ctx.fillStyle = '#00BFA5';
+      roundRect(ctx, 84, 88, 10, 10, 2);
+      ctx.fill();
+      setFont(ctx, 25, 800, 5);
+      ctx.fillStyle = '#1D1F21';
+      ctx.fillText('DESIGN LIM', 108, 100);
+    }
 
     setFont(ctx, 17, 700, 4);
     ctx.fillStyle = '#8B867A';
@@ -1103,19 +1138,61 @@
     return canvas.toDataURL('image/png');
   }
 
-  function saveCard(){
-    if (currentType < 0) return;
-    var img = $('cardPreview');
-    var t = TYPES[currentType];
-    if (!img.src){ toast('카드를 만드는 중이에요. 잠시만 기다려 주세요.'); return; }
+  /* ---------- save (iOS 인앱 브라우저 대응) ---------- */
+  var HOLD_HINT = '공유 창이 안 뜨면 위 카드를 길게 눌러 [사진 앱에 저장]해 주세요';
+  var cardFile = null;
+  var cardFileName = '';
+  var saving = false;
 
+  function downloadLink(href, name){
     var a = document.createElement('a');
-    a.href = img.src;
-    a.download = 'designlim-mood-' + t.slug + '.png';
+    a.href = href;
+    a.download = name;
+    a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    toast('결과 카드를 저장했어요 · 안 되면 카드를 길게 눌러 주세요');
+  }
+
+  function canShareFile(file){
+    try {
+      return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch(e){ return false; }
+  }
+
+  function saveCard(){
+    if (currentType < 0 || saving) return;
+    var img = $('cardPreview');
+    var t = TYPES[currentType];
+    if (!t || !img.src){ toast('카드를 만드는 중이에요. 잠시만 기다려 주세요.'); return; }
+
+    var name = 'designlim-mood-' + t.slug + '.png';
+    var file = (cardFile && cardFileName === name) ? cardFile : null;
+
+    // 1단계 · 공유 시트에 이미지 파일을 넘깁니다 (iOS: '이미지 저장'으로 사진 앱 저장)
+    if (file && canShareFile(file)){
+      saving = true;
+      navigator.share({
+        files: [file],
+        title: '디자인림 · 공간 무드 테스트',
+        text: t.name + ' · designlim.shop/mood'
+      }).then(function(){
+        saving = false;
+        toast('사진 앱에 저장되지 않았다면 카드를 길게 눌러 저장해 주세요', 3600);
+      }).catch(function(err){
+        saving = false;
+        if (err && err.name === 'AbortError') return;  // 사용자가 직접 닫은 경우
+        // 2단계 · <a download> 시도
+        downloadLink(img.src, name);
+        toast(HOLD_HINT, 4600);
+      });
+      return;
+    }
+
+    // 2단계 · <a download>
+    downloadLink(img.src, name);
+    // 3단계 · 인앱 브라우저에서 저장이 막혀도 길게 눌러 저장할 수 있게 안내
+    toast(HOLD_HINT, 4600);
   }
 
   /* ---------- events ---------- */
