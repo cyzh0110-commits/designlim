@@ -372,10 +372,20 @@
     align-items: center;
   }
   .quote-hero-amount {
-    font-size: 25px;
+    font-size: 30px;
     font-weight: 800;
     margin: 6px 0 4px;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+  }
+  .quote-hero-max {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.72;
+    letter-spacing: -0.2px;
   }
   .quote-hero-sub {
     font-size: 12px;
@@ -836,7 +846,7 @@
     const highAmt = totalAmt * 1.25;
 
     $('heroSummaryTag').textContent = `${biz.name} · ${p}평`;
-    $('heroAmount').textContent = `${fmtMan(lowAmt)} ~ ${fmtMan(highAmt)} 원`;
+    $('heroAmount').innerHTML = `<span>${fmtMan(lowAmt)} 원~</span><span class="quote-hero-max">(현장 조건 시 최대 ${fmtMan(highAmt)} 원)</span>`;
     $('heroSub').textContent = `기준 도급 ${fmtMan(totalAmt)} 원 (공급 ${fmtMan(supplyAmt)} · 부가세 ${fmtMan(vatAmt)})`;
     $('perPyeongBadge').textContent = `평당 약 ${fmtMan(totalAmt / p)}`;
 
