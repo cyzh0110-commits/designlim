@@ -256,7 +256,11 @@
   .sw .chex{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;}
 
   .items{list-style:none;margin:0;padding:0;}
-  .items .item{padding:13px 0;border-top:1px solid var(--line);}
+  .items .item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start;
+    padding:13px 0;border-top:1px solid var(--line);
+    color:inherit;text-decoration:none;
+  }
   .items li:first-child .item{border-top:0;padding-top:0;}
   .items li:last-child .item{padding-bottom:0;}
   .item-cat{
