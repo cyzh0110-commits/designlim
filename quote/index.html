@@ -106,8 +106,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px 14px;
   }
+  .data-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #EAE7DE;
+    background: rgba(89, 192, 192, 0.14);
+    border: 1px solid rgba(89, 192, 192, 0.42);
+    padding: 6px 11px;
+    border-radius: 999px;
+    line-height: 1.35;
+  }
+  .data-badge b { color: var(--yellow); font-weight: 700; }
   .brand {
     display: flex;
     align-items: center;
@@ -712,7 +724,8 @@
         <span class="brand-sub">상업공간 인테리어 · 사인 · 시공</span>
       </div>
     </div>
-    </div>
+    <div class="data-badge">✨ 디자인림 <b>실제 공사완료 견적</b> 빅데이터 기반 AI 분석·정리</div>
+  </div>
 </header>
 
 <main class="wrap">
