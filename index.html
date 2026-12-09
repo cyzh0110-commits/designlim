@@ -210,6 +210,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .yomi-greet.dock{opacity:.95;}
 .yomi-greet.hide,body.lock .yomi-greet{opacity:0;pointer-events:none;transform:translateY(-10px);}
 .yomi-greet.off{opacity:0;pointer-events:none;}
+.yomi-greet.peek{opacity:0;pointer-events:none;transform:translateY(-8px) scale(.94);}
 .yg-avatar{position:relative;display:block;width:clamp(84px,7vw,104px);aspect-ratio:1;border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 50% 16%,#fff 0%,#EAF7F6 56%,#D6EDEB 100%);
   border:2px solid rgba(255,255,255,.96);box-shadow:0 14px 28px rgba(30,30,28,.16),0 0 0 1px rgba(89,192,192,.20);
@@ -2462,12 +2463,24 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     greetHideTimer = setTimeout(function(){ greetBubble.classList.remove('on'); }, 3400);
   }
   var greetHero = document.querySelector('.hero'), greetFooter = document.querySelector('.footer');
+  var greetHeroBits = document.querySelectorAll('.hero-visual .float, .hero-visual .studio-cap');
   function greetPlace(){
     var y = window.pageYOffset;
     var heroBottom = greetHero ? greetHero.offsetTop + greetHero.offsetHeight : 700;
     greet.classList.toggle('dock', y > Math.max(140, heroBottom - 200));
     var ft = greetFooter ? greetFooter.offsetTop : 1e9;
     greet.classList.toggle('hide', y + window.innerHeight > ft + 40);
+    /* 모바일: 히어로 이미지 안의 카드(20+ 시공현장 등)가 인사요미 자리로 지나가면 잠깐 비켜준다 */
+    var peek = false;
+    if(window.innerWidth <= 640){
+      var g = greet.getBoundingClientRect();
+      for(var i = 0; i < greetHeroBits.length; i++){
+        var b = greetHeroBits[i].getBoundingClientRect();
+        if(b.width && b.bottom > g.top - 6 && b.top < g.bottom + 6 &&
+           b.right > g.left - 6 && b.left < g.right + 6){ peek = true; break; }
+      }
+    }
+    greet.classList.toggle('peek', peek);
   }
   window.addEventListener('scroll', function(){
     var y = window.pageYOffset, d = y - greetLastY;
@@ -2480,19 +2493,10 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   greetAvatar.addEventListener('click', greetOpen);
   greetBubble.addEventListener('click', greetOpen);
 
-  /* 모바일: 히어로 CTA 버튼 위에 인사 요미가 겹치지 않게 */
-  var heroCta = document.querySelector('.hero-cta');
-  if(heroCta && 'IntersectionObserver' in window){
-    var ctaIO = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        greet.classList.toggle('off', e.isIntersecting && window.innerWidth <= 640);
-      });
-    }, {threshold:0.02});
-    ctaIO.observe(heroCta);
-    window.addEventListener('resize', function(){
-      if(window.innerWidth > 640) greet.classList.remove('off');
-    });
-  }
+  /* 모바일: 인사 요미는 첫 화면부터 보이되, 히어로 카드와 겹칠 때만 greetPlace가 비켜준다 */
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 640) greet.classList.remove('peek');
+  });
   setTimeout(function(){
     if(window.pageYOffset < 80 && window.innerWidth > 640) greetReact('down');
   }, 1400);
