@@ -1824,7 +1824,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   eggTrigger.addEventListener('click', function(){
     eggTaps++;
     clearTimeout(eggTapTimer);
-    eggTapTimer = setTimeout(function(){ eggTaps = 0; eggHintEl.textContent = eggHints[2]; eggTrigger.classList.remove('tapped'); }, 1400);
+    eggTapTimer = setTimeout(function(){ eggTaps = 0; eggHintEl.textContent = eggHints[2]; eggTrigger.classList.remove('tapped'); }, 2500);
     if(eggTaps >= 3){ eggTaps = 0; eggHintEl.textContent = eggHints[2]; openEgg(); return; }
     eggHintEl.textContent = eggHints[eggTaps - 1];
     eggTrigger.classList.remove('tapped');
