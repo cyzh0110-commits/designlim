@@ -604,10 +604,21 @@
     transform: scale(1) translateY(0);
   }
   .thanks-logo {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 12px;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 6px;
     display: block;
+  }
+  .thanks-yomi {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 3px solid var(--teal);
+    margin: 8px auto 12px;
+    display: block;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14);
   }
   .thanks-brand {
     font-family: 'Do Hyeon', 'Pretendard', sans-serif;
@@ -881,6 +892,7 @@
       <polygon points="18,4 32,30 22,30" fill="#FFDB15"/>
     </svg>
     <div class="thanks-brand">DESIGN LIM</div>
+    <img class="thanks-yomi" src="yomi-thanks.jpg" alt="디자인림 감사 인사">
     <div class="thanks-title" id="thanksTitle">감사합니다!</div>
     <div class="thanks-desc" id="thanksDesc">남겨주신 조건 확인 후<br>담당자(박태민 부장)가 곧 연락드리겠습니다.</div>
     <button class="thanks-close" id="btnThanksClose">확인</button>
