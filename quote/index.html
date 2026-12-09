@@ -117,16 +117,14 @@
     min-width: 0;
   }
   .logo-plate {
-    background: #FFFFFF;
-    border-radius: 9px;
-    padding: 5px 9px;
+    background: transparent;
+    padding: 0;
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   }
   .brand-logo {
-    height: 22px;
+    height: 28px;
     width: auto;
     display: block;
   }
@@ -1080,7 +1078,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <span class="logo-plate"><img class="brand-logo" src="designlim-logo.png" alt="DESIGN LIM"></span>
+      <span class="logo-plate"><img class="brand-logo" src="designlim-logo-header.png" alt="DESIGN LIM"></span>
       <div>
         <span class="brand-title">간이 견적 계산기</span>
         <span class="brand-sub">상업공간 인테리어 · 사인 · 시공</span>
@@ -1353,6 +1351,7 @@
     }
   ],
   "optOrder": [
+    "plumb",
     "bath",
     "hood",
     "kitchen",
@@ -1374,9 +1373,16 @@
     "protect"
   ],
   "opts": {
+    "plumb": {
+      "emoji": "🚰",
+      "name": "수도·배수 수전",
+      "one": "싱크대·세면대·배수구 등 기본 수도설비 공사 (30만~)",
+      "amt": 300000,
+      "p15": 800000
+    },
     "bath": {
       "emoji": "🚿",
-      "name": "화장실·급배수",
+      "name": "화장실 신설·방수",
       "one": "변기·세면대·타일·방수까지 화장실을 새로 만듭니다",
       "amt": 3000000,
       "p20": 4200000
@@ -1579,6 +1585,7 @@
         "gas"
       ],
       "rec": [
+        "plumb",
         "glassdoor",
         "bath"
       ],
@@ -1651,7 +1658,9 @@
       "minP": 6,
       "minCost": 8900000,
       "risk": "바닥 배수 유무만 확인하면 됩니다",
-      "on": [],
+      "on": [
+        "plumb"
+      ],
       "rec": [
         "bath",
         "hvac",
@@ -1786,7 +1795,9 @@
       "minP": 6,
       "minCost": 8200000,
       "risk": "공중위생영업 신고",
-      "on": [],
+      "on": [
+        "plumb"
+      ],
       "rec": [
         "bath",
         "gas",
@@ -2447,7 +2458,7 @@
       paint: (r.baseDirect * w.paint) * multInt * barFactor,
       floor: (r.baseDirect * w.floor + (state.opts.leveling ? optAmount('leveling', r.p) : 0) + (state.opts.epoxy ? optAmount('epoxy', r.p) : 0) + (state.opts.dog_wp ? optAmount('dog_wp', r.p) : 0) + (state.opts.oa_floor ? optAmount('oa_floor', r.p) : 0)) * multInt * barFactor,
       elec: (r.baseDirect * w.elec + (state.opts.hvac ? optAmount('hvac', r.p) : 0) + (state.opts.panel ? optAmount('panel', r.p) : 0)) * multInt * barFactor,
-      plumb: (r.baseDirect * w.plmb + (state.opts.bath ? optAmount('bath', r.p) : 0) + (state.opts.hood ? optAmount('hood', r.p) : 0) + (state.opts.kitchen ? optAmount('kitchen', r.p) : 0) + (state.opts.sprinkler ? optAmount('sprinkler', r.p) : 0) + (state.opts.gas ? optAmount('gas', r.p) : 0) + (state.opts.oilsep ? optAmount('oilsep', r.p) : 0) + (state.opts.dog_vent ? optAmount('dog_vent', r.p) : 0) + (state.opts.shower ? optAmount('shower', r.p) : 0)) * multInt * barFactor + r.sign.total
+      plumb: (r.baseDirect * w.plmb + (state.opts.plumb ? optAmount('plumb', r.p) : 0) + (state.opts.bath ? optAmount('bath', r.p) : 0) + (state.opts.hood ? optAmount('hood', r.p) : 0) + (state.opts.kitchen ? optAmount('kitchen', r.p) : 0) + (state.opts.sprinkler ? optAmount('sprinkler', r.p) : 0) + (state.opts.gas ? optAmount('gas', r.p) : 0) + (state.opts.oilsep ? optAmount('oilsep', r.p) : 0) + (state.opts.dog_vent ? optAmount('dog_vent', r.p) : 0) + (state.opts.shower ? optAmount('shower', r.p) : 0)) * multInt * barFactor + r.sign.total
     };
 
     var totalBar = 0;
