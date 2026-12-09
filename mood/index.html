@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ko" style="color-scheme: light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>30초 내 공간 무드 테스트 · 디자인림 DESIGN LIM</title>
+<meta name="description" content="7문항, 30초. 내 가게·내 방에 어울리는 컬러와 분위기 유형을 찾고, 추천 팔레트와 소품, 저장할 수 있는 결과 카드까지 받아보세요. 디자인림 DESIGN LIM.">
+<meta property="og:title" content="30초 내 공간 무드 테스트 · 디자인림">
+<meta property="og:description" content="내 가게, 내 방에 딱 맞는 컬러와 분위기 유형은? 7문항으로 알아보고 결과 카드를 저장해보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://designlim.shop/mood/">
+<meta name="theme-color" content="#FAF8F2">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#FAF8F2;
+    --paper:#FFFFFF;
+    --ink:#26251F;
+    --ink-2:#5F5B51;
+    --muted:#8B867A;
+    --line:#EAE3D4;
+    --line-strong:#DCD3C1;
+    --mint:#00BFA5;
+    --mint-dark:#00897B;
+    --mint-soft:#E7F8F4;
+    --mint-line:#B9EBE2;
+    --mint-ink:#06302B;
+    --gold:#C6A15B;
+    --gold-soft:#F6EDDA;
+    --gold-ink:#8E6E2E;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(38,37,31,.06), 0 2px 6px rgba(38,37,31,.04);
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100svh;
+    color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    line-height:1.5;
+    letter-spacing:-0.01em;
+    background:
+      radial-gradient(900px 620px at 88% -12%, rgba(0,191,165,.10), transparent 62%),
+      radial-gradient(720px 520px at -12% 104%, rgba(198,161,91,.13), transparent 62%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  button{font-family:inherit;}
+  img{max-width:100%;display:block;}
+
+  .top{
+    max-width:560px;margin:0 auto;
+    padding:calc(16px + env(safe-area-inset-top)) 20px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .top img{height:18px;width:auto;opacity:.9;}
+  .top .tag{
+    font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.6);
+  }
+
+  main{max-width:560px;margin:0 auto;padding:0 20px calc(48px + env(safe-area-inset-bottom));}
+
+  .screen{display:none;}
+  .screen.active{display:block;animation:fadeIn .42s ease both;}
+  .screen.intro.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- Intro ---------- */
+  .intro{
+    flex-direction:column;justify-content:center;
+    min-height:calc(100svh - 96px);
+    padding:28px 0 32px;
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold-ink);
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(0,191,165,.12);}
+  .intro h1{
+    margin:0 0 14px;
+    font-size:36px;line-height:1.24;font-weight:800;letter-spacing:-0.035em;
+  }
+  .intro h1 em{
+    font-style:normal;
+    background:linear-gradient(to top, rgba(0,191,165,.20) 36%, transparent 36%);
+    padding:0 1px;
+  }
+  .intro .lead{
+    margin:0 0 22px;font-size:16px;line-height:1.62;color:var(--ink-2);font-weight:500;
+  }
+  .intro .lead b{color:var(--ink);font-weight:700;}
+  .mood-strip{
+    display:flex;gap:7px;margin:0 0 26px;
+  }
+  .mood-strip span{
+    flex:1;height:34px;border-radius:10px;
+    border:1px solid rgba(38,37,31,.06);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .facts{
+    display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px;
+  }
+  .facts span{
+    font-size:11.5px;font-weight:600;color:var(--ink-2);
+    background:rgba(255,255,255,.82);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  }
+  .facts span i{font-style:normal;color:var(--mint-dark);margin-right:4px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;padding:17px 20px;border-radius:16px;
+    font-size:16px;font-weight:700;letter-spacing:-0.01em;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+  }
+  .btn:active{transform:scale(.988);}
+  .btn.primary{
+    background:var(--mint);color:var(--mint-ink);
+    box-shadow:0 10px 22px rgba(0,191,165,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .btn.primary:hover{background:#0AC9AE;}
+  .btn.ghost{
+    background:rgba(255,255,255,.9);color:var(--ink);border-color:var(--line-strong);
+  }
+  .btn.ghost:hover{border-color:#CFC5B0;background:#fff;}
+  .btn.soft{
+    background:var(--mint-soft);color:var(--mint-dark);border-color:var(--mint-line);
+  }
+  .btn.soft:hover{background:#DDF5EF;}
+  .btn .ic{font-size:16px;line-height:1;}
+
+  .tiny{margin:12px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted);}
+  .intro .tiny{text-align:center;}
+
+  /* ---------- Quiz ---------- */
+  .quiz{padding-top:22px;}
+  .quiz-top{display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+  .icon-btn{
+    flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.9);border:1px solid var(--line);
+    color:var(--ink);font-size:16px;cursor:pointer;
+    transition:opacity .16s ease, border-color .16s ease;
+  }
+  .icon-btn:hover{border-color:var(--line-strong);}
+  .icon-btn:disabled{opacity:.32;cursor:default;}
+  .progress{flex:1;display:flex;align-items:center;gap:10px;}
+  .bar{flex:1;height:6px;border-radius:999px;background:#EDE7D9;overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--mint),#5FD8C4);
+    transition:width .38s cubic-bezier(.2,.7,.2,1);}
+  .step{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+
+  .q-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold-ink);margin:0 0 10px;}
+  .q-title{
+    margin:0 0 22px;font-size:23px;line-height:1.36;font-weight:800;letter-spacing:-0.03em;
+  }
+  #quizBody.q-in{animation:qIn .34s cubic-bezier(.2,.7,.2,1) both;}
+  @keyframes qIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .options{display:grid;gap:10px;}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:15px 16px;font-size:15px;font-weight:600;color:var(--ink);
+    cursor:pointer;box-shadow:0 1px 2px rgba(38,37,31,.03);
+    transition:border-color .16s ease, background .16s ease, transform .12s ease, box-shadow .16s ease;
+  }
+  .opt:hover{border-color:var(--mint-line);box-shadow:0 6px 16px rgba(38,37,31,.06);}
+  .opt:active{transform:scale(.994);}
+  .opt .key{
+    flex:0 0 auto;width:26px;height:26px;border-radius:9px;
+    display:grid;place-items:center;
+    background:#F4F0E5;color:var(--muted);
+    font-size:11.5px;font-weight:800;letter-spacing:0;
+    transition:background .16s ease,color .16s ease;
+  }
+  .opt .opt-t{flex:1;min-width:0;}
+  .opt .check{
+    flex:0 0 auto;font-size:13px;font-weight:800;color:var(--mint-dark);
+    opacity:0;transform:scale(.8);transition:opacity .14s ease,transform .14s ease;
+  }
+  .opt.picked{border-color:var(--mint);background:var(--mint-soft);box-shadow:0 8px 20px rgba(0,191,165,.12);}
+  .opt.picked .key{background:var(--mint);color:var(--mint-ink);}
+  .opt.picked .check{opacity:1;transform:none;}
+
+  /* ---------- Result ---------- */
+  .result{padding-top:20px;}
+  .result-head{text-align:center;padding:8px 0 18px;}
+  .type-no{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.2em;
+    color:var(--gold-ink);background:var(--gold-soft);
+    border:1px solid #EBDDBF;border-radius:999px;padding:6px 12px;margin-bottom:14px;
+  }
+  .type-name{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:-0.035em;line-height:1.28;}
+  .type-line{margin:0 0 12px;font-size:14.5px;font-weight:600;color:var(--mint-dark);}
+  .type-desc{margin:0 auto;max-width:420px;font-size:13.5px;line-height:1.72;color:var(--ink-2);}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px;}
+  .chips span{
+    font-size:11.5px;font-weight:600;color:var(--ink-2);
+    background:rgba(255,255,255,.85);border:1px solid var(--line);
+    border-radius:999px;padding:5px 10px;
+  }
+
+  .block{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;margin-top:14px;box-shadow:var(--shadow);
+  }
+  .block-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;}
+  .block-h h3{
+    margin:0;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--ink);
+    display:flex;align-items:center;gap:8px;
+  }
+  .block-h h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--mint);display:inline-block;}
+  .block-h .hint{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0;}
+
+  .space-line{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 10px;}
+  .space-line small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:6px;}
+  .space-pick{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--ink-2);
+  }
+  .space-pick .pick{
+    display:inline-flex;align-items:center;gap:5px;
+    background:#F7F3E9;border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+    font-weight:700;color:var(--ink);font-size:12px;
+  }
+  .space-pick .ok{color:var(--mint-dark);font-weight:800;font-size:11.5px;}
+
+  .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .sw{
+    background:none;border:0;padding:0;text-align:left;cursor:pointer;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .sw .chip{
+    height:64px;border-radius:12px;border:1px solid rgba(38,37,31,.07);
+    position:relative;overflow:hidden;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .sw .chip::after{
+    content:"복사";position:absolute;inset:auto 0 0 0;
+    font-size:9.5px;font-weight:700;color:#fff;
+    background:rgba(38,37,31,.55);
+    text-align:center;padding:3px 0;
+    opacity:0;transition:opacity .16s ease;
+  }
+  .sw:hover .chip{transform:translateY(-2px);box-shadow:0 8px 16px rgba(38,37,31,.12);}
+  .sw:hover .chip::after{opacity:1;}
+  .sw .cname{font-size:10px;font-weight:600;color:var(--muted);line-height:1.3;}
+  .sw .chex{font-size:10.5px;font-weight:800;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;}
+
+  .items{list-style:none;margin:0;padding:0;}
+  .item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:start;
+    padding:13px 0;border-top:1px solid var(--line);
+    color:inherit;text-decoration:none;
+  }
+  .items .item:first-child{border-top:0;padding-top:0;}
+  .items .item:last-child{padding-bottom:0;}
+  .item-cat{
+    font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--mint-dark);
+    background:var(--mint-soft);border:1px solid var(--mint-line);
+    border-radius:7px;padding:4px 6px;margin-top:1px;white-space:nowrap;
+  }
+  .item-name{margin:0;font-size:14px;font-weight:700;line-height:1.4;}
+  .item-why{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);}
+  .item-go{color:var(--mint-dark);font-weight:800;font-size:13px;margin-top:2px;}
+  a.item:hover .item-name{color:var(--mint-dark);}
+
+  .share-box{display:flex;flex-direction:column;gap:12px;}
+  .card-frame{
+    position:relative;border-radius:16px;overflow:hidden;
+    background:#F4F0E6;border:1px solid var(--line);
+    aspect-ratio:4/5;display:grid;place-items:center;
+    max-width:330px;width:100%;margin:0 auto;
+  }
+  .card-frame .skeleton{
+    position:absolute;inset:0;
+    background:linear-gradient(100deg,#F4F0E6 20%,#FBF8F0 40%,#F4F0E6 60%);
+    background-size:220% 100%;
+    animation:shimmer 1.5s infinite linear;
+  }
+  @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+  #cardPreview{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease;}
+  #cardPreview.ready{opacity:1;}
+  .card-frame.done .skeleton{display:none;}
+
+  .actions{display:grid;gap:10px;margin-top:16px;}
+  .quote-cta{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:18px;padding:16px 18px;border-radius:18px;
+    background:linear-gradient(180deg,#FFFDF8,#F7F1E3);
+    border:1px solid #EADFC7;text-decoration:none;color:var(--ink);
+    transition:border-color .16s ease, transform .12s ease;
+  }
+  .quote-cta:hover{border-color:var(--gold);}
+  .quote-cta:active{transform:scale(.995);}
+  .quote-cta .cta-main{display:block;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;}
+  .quote-cta .cta-sub{display:block;font-size:11px;color:var(--muted);margin-top:3px;}
+  .quote-cta .cta-arrow{font-size:16px;color:var(--gold-ink);font-weight:800;}
+
+  .foot{
+    margin:26px 0 0;text-align:center;font-size:10.5px;letter-spacing:.12em;color:var(--muted);
+  }
+  .foot b{font-weight:700;color:var(--ink-2);}
+
+  #toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);
+    max-width:calc(100% - 40px);
+    background:#26251F;color:#FAF8F2;
+    font-size:12.5px;font-weight:600;line-height:1.45;
+    padding:12px 18px;border-radius:999px;
+    box-shadow:0 12px 30px rgba(38,37,31,.24);
+    opacity:0;pointer-events:none;z-index:80;
+    transition:opacity .22s ease, transform .22s ease;
+    text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (min-width:720px){
+    .intro h1{font-size:44px;}
+    .intro .lead{font-size:17px;}
+    .q-title{font-size:26px;}
+    .opt{font-size:15.5px;padding:17px 18px;}
+    .type-name{font-size:34px;}
+    .block{padding:22px;}
+    .sw .chip{height:78px;}
+    .card-frame{max-width:360px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;transition-duration:.001s !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <img src="../quote/designlim-logo-header.png" alt="DESIGN LIM">
+  <span class="tag">SPACE MOOD TEST</span>
+</div>
+
+<main>
+  <!-- INTRO -->
+  <section class="screen active intro" id="introScreen">
+    <p class="eyebrow"><span class="dot"></span>DESIGN LIM · 30 SEC TEST</p>
+    <h1>30초 내<br><em>공간 무드</em> 테스트</h1>
+    <p class="lead">내 가게, 내 방에 딱 맞는<br><b>컬러와 분위기 유형</b>은?</p>
+
+    <div class="mood-strip" aria-hidden="true">
+      <span style="background:#D9C3A5"></span>
+      <span style="background:#F0DFC8"></span>
+      <span style="background:#78736B"></span>
+      <span style="background:#BFEDE4"></span>
+      <span style="background:#CE8A6A"></span>
+      <span style="background:#D5D5D1"></span>
+      <span style="background:#7E9B72"></span>
+      <span style="background:#E4572E"></span>
+    </div>
+
+    <div class="facts">
+      <span><i>✦</i>7문항</span>
+      <span><i>✦</i>30초</span>
+      <span><i>✦</i>팔레트·소품 추천</span>
+      <span><i>✦</i>결과 카드 저장</span>
+    </div>
+
+    <button class="btn primary" id="startBtn" type="button">테스트 시작하기</button>
+    <p class="tiny">정답은 없어요. 끌리는 쪽을 편하게 골라 주세요.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen quiz" id="quizScreen">
+    <div class="quiz-top">
+      <button class="icon-btn" id="backBtn" type="button" aria-label="이전 문항으로">←</button>
+      <div class="progress">
+        <div class="bar"><i id="barFill"></i></div>
+        <span class="step" id="stepLabel">1 / 7</span>
+      </div>
+    </div>
+    <div id="quizBody">
+      <p class="q-eyebrow" id="qCat">Q1 · 공간</p>
+      <h2 class="q-title" id="qTitle" tabindex="-1">어떤 공간을 꾸미고 싶나요?</h2>
+      <div class="options" id="options" role="group" aria-labelledby="qTitle"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen result" id="resultScreen">
+    <div class="result-head">
+      <span class="type-no" id="typeNo">TYPE 01</span>
+      <h2 class="type-name" id="typeName">—</h2>
+      <p class="type-line" id="typeLine"></p>
+      <p class="type-desc" id="typeDesc"></p>
+      <div class="chips" id="typeChips"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-h"><h3>찰떡 궁합 공간</h3></div>
+      <p class="space-line" id="spaceLine">—</p>
+      <div class="space-pick" id="spacePick"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-h">
+        <h3>추천 컬러 팔레트</h3>
+        <span class="hint">색을 누르면 HEX 복사</span>
+      </div>
+      <div class="palette" id="palette"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-h"><h3>이 무드에 찰떡인 조명·소품 3</h3></div>
+      <ul class="items" id="items"></ul>
+      <p class="tiny">추천 아이템은 제휴 링크로 연결될 수 있어요.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-h">
+        <h3>결과 카드</h3>
+        <span class="hint">스레드·인스타용</span>
+      </div>
+      <div class="share-box">
+        <div class="card-frame" id="cardFrame">
+          <div class="skeleton" aria-hidden="true"></div>
+          <img id="cardPreview" alt="공간 무드 테스트 결과 카드">
+        </div>
+        <button class="btn soft" id="saveBtn" type="button"><span class="ic">📸</span>결과 카드 저장하기</button>
+        <p class="tiny" style="margin:0;text-align:center;">저장이 안 되면 카드를 길게 눌러 저장해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="copyBtn" type="button"><span class="ic">🔗</span>결과 문구 복사하기</button>
+      <button class="btn ghost" id="retryBtn" type="button"><span class="ic">🔄</span>다시 해보기</button>
+    </div>
+
+    <a class="quote-cta" href="https://designlim.shop/quote/">
+      <span>
+        <span class="cta-main">📐 이 무드로 30초 간이 견적 내보기</span>
+        <span class="cta-sub">면적만 넣으면 예상 공사비가 바로 나와요 · designlim.shop/quote</span>
+      </span>
+      <span class="cta-arrow">→</span>
+    </a>
+
+    <p class="foot"><b>DESIGN LIM</b> · 상업공간 인테리어 · 사인 · 시공</p>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="cardCanvas" width="1080" height="1350" style="display:none"></canvas>
+
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     결과 유형 8종
+     - items[].link 에 쿠팡파트너스 링크를 넣으면 그 카드 전체가
+       링크로 바뀝니다. (예: link:'https://link.coupang.com/a/xxxxx')
+       링크가 없으면 이름·추천 이유만 보여줍니다.
+     ========================================================= */
+  var SPACES = { cafe:'카페·식당', shop:'매장·쇼룸', home:'내 방·주거', studio:'작업실·오피스' };
+
+  var TYPES = [
+    {
+      slug:'wood-minimal',
+      name:'모던 우드 미니멀',
+      line:'따뜻한 참나무, 그리고 비워둔 여백',
+      desc:'군더더기 없이 정돈된 공간에 참나무의 온기가 스며드는 무드예요. 색을 더하기보다 재료의 결을 살리고, 시선이 쉴 수 있는 여백을 남기는 게 핵심이에요.',
+      keywords:['오크','여백','낮은 채도'],
+      spaces:['home','studio'],
+      spaceText:'내 방·주거, 작은 작업실',
+      palette:[
+        {hex:'#F4EFE6', name:'오트 화이트'},
+        {hex:'#D9C3A5', name:'내추럴 오크'},
+        {hex:'#8B7B67', name:'월넛 그레이지'},
+        {hex:'#3D3A34', name:'딥 차콜'}
+      ],
+      items:[
+        {cat:'조명', name:'오크 우드 펜던트', reason:'2700K 낮은 색온도가 원목 결을 부드럽게 감싸줘요.'},
+        {cat:'패브릭', name:'린넨 커튼', reason:'빛을 한 번 걸러내 여백에 질감을 만들어줘요.'},
+        {cat:'가구', name:'낮은 원목 사이드 테이블', reason:'시선을 낮춰 천장을 더 높고 넓게 느끼게 해요.'}
+      ],
+      cardQuote:'비워둘수록 따뜻해지는 공간'
+    },
+    {
+      slug:'cream-french',
+      name:'크림 프렌치 라운지',
+      line:'버터 같은 아이보리, 부드러운 곡선',
+      desc:'둥근 선과 크림빛 톤이 만드는 다정한 무드예요. 각진 것보다 부드러운 것, 차가운 것보다 따뜻한 것을 고르면 공간이 한층 로맨틱해져요.',
+      keywords:['곡선','버터빛','빈티지'],
+      spaces:['cafe','home'],
+      spaceText:'카페·베이커리, 내 방·주거',
+      palette:[
+        {hex:'#FBF3E4', name:'버터 크림'},
+        {hex:'#F0DFC8', name:'아이보리 베이지'},
+        {hex:'#D9B39C', name:'로즈 누드'},
+        {hex:'#A98F7B', name:'모카 토프'}
+      ],
+      items:[
+        {cat:'조명', name:'글라스 버블 펜던트', reason:'둥근 유리구가 부드러운 빛을 흩뿌려 곡선의 분위기를 살려요.'},
+        {cat:'소품', name:'아치형 전신 거울', reason:'아치 라인이 공간의 각을 부드럽게 풀어줘요.'},
+        {cat:'패브릭', name:'벨벳 쿠션·스툴', reason:'보들한 질감 하나로 라운지 느낌이 완성돼요.'}
+      ],
+      cardQuote:'들어서는 순간, 마음이 녹는 공간'
+    },
+    {
+      slug:'dark-industrial',
+      name:'다크 인더스트리얼',
+      line:'노출 콘크리트, 스틸, 그리고 그림자',
+      desc:'거친 재료와 어두운 톤이 만드는 시크한 무드예요. 빛을 많이 더하기보다 한 줄기 조명과 그림자의 대비로 분위기를 만드는 타입이에요.',
+      keywords:['콘크리트','스틸','무드'],
+      spaces:['shop','cafe'],
+      spaceText:'매장·쇼룸, 바가 있는 카페',
+      palette:[
+        {hex:'#3A3A38', name:'차콜 그레이'},
+        {hex:'#78736B', name:'콘크리트'},
+        {hex:'#B7B0A3', name:'웜 그레이'},
+        {hex:'#C98B4B', name:'브론즈 앰버'}
+      ],
+      items:[
+        {cat:'조명', name:'메탈 트랙 조명', reason:'각도를 좁혀 그림자를 만들면 벽면이 전시처럼 보여요.'},
+        {cat:'가구', name:'블랙 스틸 오픈 선반', reason:'가볍게 떠 있는 선반이 거친 벽과 대비를 이뤄요.'},
+        {cat:'가구', name:'메탈 바 스툴', reason:'차가운 소재가 공간의 톤을 또렷하게 잡아줘요.'}
+      ],
+      cardQuote:'어둠이 분위기가 되는 공간'
+    },
+    {
+      slug:'neo-mint',
+      name:'네오 민트 스튜디오',
+      line:'화이트 위에 놓인 민트 한 점',
+      desc:'깨끗한 화이트를 바탕으로 민트와 스틸을 포인트로 쓰는 무드예요. 물건을 줄이고 색을 한두 가지로 제한할수록 공간이 또렷해져요.',
+      keywords:['화이트','민트','미니멀'],
+      spaces:['studio','shop'],
+      spaceText:'작업실·오피스, 쇼룸',
+      palette:[
+        {hex:'#FFFFFF', name:'퓨어 화이트'},
+        {hex:'#E6F5F1', name:'민트 미스트'},
+        {hex:'#00BFA5', name:'네오 민트'},
+        {hex:'#5A6B70', name:'스틸 그레이'}
+      ],
+      items:[
+        {cat:'조명', name:'화이트 펜던트 + 민트 오브제', reason:'빛은 무채색으로 두고 포인트만 민트로 맞춰요.'},
+        {cat:'가구', name:'클리어 아크릴 체어', reason:'투명한 소재가 좁은 공간을 답답하지 않게 해요.'},
+        {cat:'수납', name:'스틸 와이어 선반', reason:'선만 남는 수납이라 화이트 벽이 깔끔하게 유지돼요.'}
+      ],
+      cardQuote:'맑고 또렷한, 일하기 좋은 공간'
+    },
+    {
+      slug:'terracotta-cafe',
+      name:'웜 테라코타 카페 무드',
+      line:'흙빛 벽, 우드, 그리고 주광색 불빛',
+      desc:'테라코타와 카라멜 우드, 따뜻한 불빛이 어우러진 무드예요. 해 질 무렵의 카페처럼 사람을 오래 머물게 하는 공간을 만드는 타입이에요.',
+      keywords:['흙빛','우드','앰버'],
+      spaces:['cafe','shop'],
+      spaceText:'카페·식당, 작은 매장',
+      palette:[
+        {hex:'#F2E3D0', name:'샌드 크림'},
+        {hex:'#CE8A6A', name:'테라코타'},
+        {hex:'#8C5A3C', name:'카라멜 우드'},
+        {hex:'#FFD79A', name:'앰버 라이트'}
+      ],
+      items:[
+        {cat:'조명', name:'앰버 무드등', reason:'주광색에 가까운 따뜻한 빛이 흙빛 벽을 살려요.'},
+        {cat:'소품', name:'테라코타 화분', reason:'벽·바닥과 같은 계열이라 자연스럽게 이어져요.'},
+        {cat:'조명', name:'라탄 펜던트', reason:'갓을 통과한 빛이 테이블 위에 결을 남겨요.'}
+      ],
+      cardQuote:'해 질 무렵의 카페 같은 공간'
+    },
+    {
+      slug:'mono-gallery',
+      name:'모노톤 갤러리',
+      line:'무채색, 직선, 그리고 스포트라이트',
+      desc:'색을 덜어내고 선과 여백으로 말하는 무드예요. 무광 화이트와 그레이, 한 줄기 스포트라이트가 공간을 작품처럼 보이게 해요.',
+      keywords:['무채색','직선','여백'],
+      spaces:['shop','studio'],
+      spaceText:'매장·쇼룸, 작업실·오피스',
+      palette:[
+        {hex:'#F7F7F5', name:'갤러리 화이트'},
+        {hex:'#D5D5D1', name:'라이트 그레이'},
+        {hex:'#8B8B87', name:'미드 그레이'},
+        {hex:'#222222', name:'잉크 블랙'}
+      ],
+      items:[
+        {cat:'조명', name:'레일 스포트라이트', reason:'한 점만 밝혀도 진열과 여백이 동시에 살아나요.'},
+        {cat:'소품', name:'무광 플린스·큐빅', reason:'낮은 받침이 물건을 작품처럼 보이게 해요.'},
+        {cat:'소품', name:'프레임리스 아트 포스터', reason:'테두리 없는 면이 벽과 이어져 선이 깔끔해요.'}
+      ],
+      cardQuote:'색을 덜어낼수록 선명해지는 공간'
+    },
+    {
+      slug:'sunlight-planterior',
+      name:'햇살 플랜테리어',
+      line:'화이트, 라탄, 그리고 큰 식물 하나',
+      desc:'햇살이 잘 드는 화이트 공간에 라탄과 초록을 더한 무드예요. 식물 하나와 자연 소재만으로도 공기의 온도가 달라지는 걸 느낄 수 있어요.',
+      keywords:['라탄','그린','햇살'],
+      spaces:['home','cafe'],
+      spaceText:'내 방·주거, 테라스 있는 카페',
+      palette:[
+        {hex:'#FCFBF7', name:'선라이트 화이트'},
+        {hex:'#E9DFC9', name:'라탄 베이지'},
+        {hex:'#7E9B72', name:'올리브 그린'},
+        {hex:'#2F4A38', name:'딥 포레스트'}
+      ],
+      items:[
+        {cat:'플랜트', name:'대형 화분 (몬스테라·올리브)', reason:'키 큰 식물 하나가 공간의 중심을 잡아줘요.'},
+        {cat:'조명', name:'라탄 펜던트', reason:'자연 소재 갓이 햇살과 같은 결의 빛을 만들어요.'},
+        {cat:'패브릭', name:'워시드 코튼 러그', reason:'바닥의 온도를 올려 맨발이 편한 공간이 돼요.'}
+      ],
+      cardQuote:'숨 쉬는 공간, 햇살 드는 자리'
+    },
+    {
+      slug:'retro-color-pop',
+      name:'레트로 컬러 팝',
+      line:'포인트 컬러, 그리고 개성 있는 소품',
+      desc:'크림 바탕에 오렌지·틸·머스터드 같은 컬러를 과감하게 얹는 무드예요. 작은 소품 하나가 공간의 표정을 바꾸는 게 이 타입의 재미예요.',
+      keywords:['컬러팝','레트로','개성'],
+      spaces:['cafe','home'],
+      spaceText:'카페·식당, 개성 있는 작은 가게',
+      palette:[
+        {hex:'#F6EBDD', name:'크림'},
+        {hex:'#E4572E', name:'레트로 오렌지'},
+        {hex:'#2A9D8F', name:'틸 그린'},
+        {hex:'#F2B705', name:'머스터드'}
+      ],
+      items:[
+        {cat:'조명', name:'컬러 팝 테이블 램프', reason:'작은 조명 하나가 포인트 컬러를 만들기 가장 쉬워요.'},
+        {cat:'패브릭', name:'체크 패브릭 러그', reason:'패턴이 바닥에 리듬을 만들어 공간이 심심하지 않아요.'},
+        {cat:'소품', name:'빈티지 포스터·네온 사인', reason:'벽 한 면이 사진 찍고 싶은 배경이 돼요.'}
+      ],
+      cardQuote:'한 점의 컬러로 표정이 바뀌는 공간'
+    }
+  ];
+
+  /* =========================================================
+     문항 7개 — 선택지마다 유형 점수(s)를 나눠 줍니다.
+     s:{유형번호:점수}. Q5는 컬러 문항이라 두 배 무게.
+     ========================================================= */
+  var QUESTIONS = [
+    {
+      cat:'공간', title:'어떤 공간을 꾸미고 싶나요?',
+      options:[
+        {t:'카페 · 식당', space:'cafe', s:{4:2, 7:1}},
+        {t:'매장 · 쇼룸', space:'shop', s:{5:2, 2:1}},
+        {t:'내 방 · 주거', space:'home', s:{0:2, 1:1}},
+        {t:'작업실 · 오피스', space:'studio', s:{3:2, 6:1}}
+      ]
+    },
+    {
+      cat:'기분', title:'들어섰을 때 가장 먼저 느껴졌으면 하는 기분은?',
+      options:[
+        {t:'포근하고 안심되는, 집 같은 편안함', s:{0:2, 6:1}},
+        {t:'부드럽고 우아한, 살짝 로맨틱한 공기', s:{1:2, 4:1}},
+        {t:'묵직하고 시크한, 분위기 있는 긴장감', s:{2:2, 5:1}},
+        {t:'밝고 산뜻한, 기분 좋은 에너지', s:{7:3, 3:1}}
+      ]
+    },
+    {
+      cat:'질감', title:'바닥·벽에 더 끌리는 질감은?',
+      options:[
+        {t:'참나무·오크 원목의 결이 살아있는 질감', s:{0:2, 6:1}},
+        {t:'매트한 페인트와 곡선 몰딩', s:{1:2, 4:1}},
+        {t:'노출 콘크리트, 거친 미장', s:{2:3, 3:1}},
+        {t:'무광 화이트 타일, 깔끔한 마감', s:{5:2, 3:1}}
+      ]
+    },
+    {
+      cat:'조명', title:'조명은 어떤 느낌을 좋아하나요?',
+      options:[
+        {t:'은은한 간접등, 낮은 색온도의 빛', s:{4:2, 0:1}},
+        {t:'샹들리에·펜던트의 우아한 빛', s:{1:2, 5:1}},
+        {t:'스포트·트랙 조명의 드라마틱한 빛', s:{2:2, 7:1}},
+        {t:'화사한 주광, 자연광 같은 밝음', s:{3:2, 6:1}}
+      ]
+    },
+    {
+      cat:'컬러', title:'가장 손이 자주 가는 컬러 톤은?',
+      options:[
+        {t:'베이지 · 오트밀 · 우드 톤', s:{4:4, 0:2}},
+        {t:'버터 · 아이보리 · 로즈', s:{1:4, 7:2}},
+        {t:'블랙 · 그레이 · 스틸', s:{5:4, 2:2}},
+        {t:'화이트 · 민트 · 올리브 그린', s:{6:4, 3:2}}
+      ]
+    },
+    {
+      cat:'오브제', title:'공간에 꼭 하나 두고 싶은 포인트는?',
+      options:[
+        {t:'원목 가구와 린넨 텍스처', s:{0:2, 6:1}},
+        {t:'아치 거울과 곡선 오브제', s:{1:2, 5:1}},
+        {t:'스틸 선반, 빈티지 사인', s:{7:3, 2:1}},
+        {t:'대형 화분과 라탄 소품', s:{6:2, 3:1}}
+      ]
+    },
+    {
+      cat:'투자', title:'예산이 같다면 어디에 제일 먼저 투자할래요?',
+      options:[
+        {t:'바닥·벽 같은 기본 마감', s:{5:2, 3:1}},
+        {t:'조명과 조도', s:{4:2, 2:1}},
+        {t:'가구·수납 같은 큰 가구', s:{3:2, 0:1}},
+        {t:'소품·패브릭·컬러 포인트', s:{7:3, 1:1}}
+      ]
+    }
+  ];
+
+  /* ---------- elements ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { intro:$('introScreen'), quiz:$('quizScreen'), result:$('resultScreen') };
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var step = 0;
+  var locked = false;
+  var currentType = -1;
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){
+      screens[k].classList.toggle('active', k === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuestion(i){
+    step = i;
+    var q = QUESTIONS[i];
+
+    $('qCat').textContent = 'Q' + (i + 1) + ' · ' + q.cat;
+    $('qTitle').textContent = q.title;
+    $('stepLabel').textContent = (i + 1) + ' / ' + QUESTIONS.length;
+    $('barFill').style.width = (i / QUESTIONS.length * 100) + '%';
+    $('backBtn').disabled = (i === 0);
+
+    var box = $('options');
+    box.innerHTML = '';
+
+    q.options.forEach(function(opt, oi){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (answers[i] === oi ? ' picked' : '');
+      b.setAttribute('aria-pressed', answers[i] === oi ? 'true' : 'false');
+
+      var key = document.createElement('span');
+      key.className = 'key';
+      key.textContent = 'ABCD'.charAt(oi);
+
+      var txt = document.createElement('span');
+      txt.className = 'opt-t';
+      txt.textContent = opt.t;
+
+      var chk = document.createElement('span');
+      chk.className = 'check';
+      chk.setAttribute('aria-hidden', 'true');
+      chk.textContent = '✓';
+
+      b.appendChild(key); b.appendChild(txt); b.appendChild(chk);
+      b.addEventListener('click', function(){ choose(i, oi); });
+      box.appendChild(b);
+    });
+
+    var body = $('quizBody');
+    body.classList.remove('q-in');
+    void body.offsetWidth;
+    body.classList.add('q-in');
+  }
+
+  function choose(i, oi){
+    if (locked) return;
+    locked = true;
+    answers[i] = oi;
+
+    var btns = $('options').querySelectorAll('.opt');
+    for (var k = 0; k < btns.length; k++){
+      var on = (k === oi);
+      btns[k].classList.toggle('picked', on);
+      btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    $('barFill').style.width = ((i + 1) / QUESTIONS.length * 100) + '%';
+
+    setTimeout(function(){
+      locked = false;
+      if (i === QUESTIONS.length - 1){ finish(); }
+      else { renderQuestion(i + 1); }
+    }, 270);
+  }
+
+  function back(){
+    if (locked) return;
+    if (step === 0) return;
+    renderQuestion(step - 1);
+  }
+
+  /* ---------- scoring ---------- */
+  function computeType(){
+    var score = [0,0,0,0,0,0,0,0];
+    var primary = [0,0,0,0,0,0,0,0];
+    var lastHit = [-1,-1,-1,-1,-1,-1,-1,-1];
+
+    QUESTIONS.forEach(function(q, qi){
+      var oi = answers[qi];
+      if (oi === null || oi === undefined) return;
+      var s = q.options[oi].s;
+      var best = -1, bestW = -1;
+      Object.keys(s).forEach(function(k){
+        var t = parseInt(k, 10);
+        score[t] += s[k];
+        lastHit[t] = qi;
+        if (s[k] > bestW){ bestW = s[k]; best = t; }
+      });
+      if (best >= 0) primary[best] += 1;
+    });
+
+    var winner = 0;
+    for (var t = 1; t < 8; t++){
+      if (score[t] > score[winner]){ winner = t; }
+      else if (score[t] === score[winner]){
+        if (primary[t] > primary[winner]){ winner = t; }
+        else if (primary[t] === primary[winner] && lastHit[t] > lastHit[winner]){ winner = t; }
+      }
+    }
+    return winner;
+  }
+
+  /* ---------- result ---------- */
+  function finish(){
+    currentType = computeType();
+    var t = TYPES[currentType];
+    var chosenSpace = QUESTIONS[0].options[answers[0]].space;
+    var isMatch = t.spaces.indexOf(chosenSpace) !== -1;
+
+    $('typeNo').textContent = 'TYPE ' + String(currentType + 1).padStart(2, '0');
+    $('typeName').textContent = t.name;
+    $('typeLine').textContent = t.line;
+    $('typeDesc').textContent = t.desc;
+
+    $('typeChips').innerHTML = t.keywords.map(function(k){
+      return '<span>' + k + '</span>';
+    }).join('');
+
+    $('spaceLine').textContent = t.spaceText;
+    $('spacePick').innerHTML =
+      '<span class="pick">고르신 공간 · ' + SPACES[chosenSpace] + '</span>' +
+      (isMatch ? '<span class="ok">✦ 찰떡 궁합</span>' : '<span style="font-size:11.5px;color:var(--muted);">이 팔레트를 그대로 옮겨보세요</span>');
+
+    $('palette').innerHTML = t.palette.map(function(c){
+      return '<button class="sw" type="button" data-hex="' + c.hex + '" aria-label="' + c.name + ' ' + c.hex + ' 복사">' +
+        '<span class="chip" style="background:' + c.hex + '"></span>' +
+        '<span class="cname">' + c.name + '</span>' +
+        '<span class="chex">' + c.hex + '</span>' +
+      '</button>';
+    }).join('');
+
+    $('items').innerHTML = t.items.map(function(it){
+      var inner =
+        '<span class="item-cat">' + it.cat + '</span>' +
+        '<span><span class="item-name" style="display:block">' + it.name + '</span>' +
+        '<span class="item-why" style="display:block">' + it.reason + '</span></span>' +
+        (it.link ? '<span class="item-go">→</span>' : '');
+      if (it.link){
+        return '<li><a class="item" href="' + it.link + '" target="_blank" rel="noopener sponsored">' + inner + '</a></li>';
+      }
+      return '<li><div class="item">' + inner + '</div></li>';
+    }).join('');
+
+    // 결과 카드 (미리보기 이미지 + 저장용)
+    var frame = $('cardFrame');
+    frame.classList.remove('done');
+    $('cardPreview').classList.remove('ready');
+
+    drawCard(t, currentType).then(function(dataUrl){
+      var img = $('cardPreview');
+      img.src = dataUrl;
+      img.onload = function(){
+        img.classList.add('ready');
+        frame.classList.add('done');
+      };
+    });
+
+    show('result');
+  }
+
+  /* ---------- clipboard ---------- */
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : '복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+    }
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- canvas result card ---------- */
+  function roundRect(ctx, x, y, w, h, r){
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function setFont(ctx, size, weight, ls){
+    ctx.font = weight + ' ' + size + 'px "Pretendard Variable", Pretendard, -apple-system, sans-serif';
+    if ('letterSpacing' in ctx){ ctx.letterSpacing = (ls || 0) + 'px'; }
+  }
+
+  function fitText(ctx, text, maxW){
+    if (ctx.measureText(text).width <= maxW) return text;
+    var out = text;
+    while (out.length > 1 && ctx.measureText(out + '…').width > maxW){
+      out = out.slice(0, -1);
+    }
+    return out + '…';
+  }
+
+  async function drawCard(t, idx){
+    var canvas = $('cardCanvas');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+
+    try {
+      if (document.fonts && document.fonts.ready){ await document.fonts.ready; }
+    } catch(e){ /* 폰트 로딩 실패 시 기본 폰트로 그립니다 */ }
+
+    // 배경
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#FAF8F2';
+    ctx.fillRect(0, 0, W, H);
+
+    // 부드러운 색 번짐
+    var g1 = ctx.createRadialGradient(1000, 90, 20, 1000, 90, 420);
+    g1.addColorStop(0, 'rgba(0,191,165,0.13)');
+    g1.addColorStop(1, 'rgba(0,191,165,0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, 620);
+
+    var g2 = ctx.createRadialGradient(60, 1290, 20, 60, 1290, 380);
+    g2.addColorStop(0, 'rgba(198,161,91,0.18)');
+    g2.addColorStop(1, 'rgba(198,161,91,0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 880, 700, 470);
+
+    // 얇은 프레임
+    roundRect(ctx, 40, 40, W - 80, H - 80, 30);
+    ctx.strokeStyle = 'rgba(38,37,31,0.10)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 헤더
+    ctx.fillStyle = '#00BFA5';
+    roundRect(ctx, 84, 88, 10, 10, 2);
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    setFont(ctx, 25, 800, 5);
+    ctx.fillStyle = '#26251F';
+    ctx.fillText('DESIGN LIM', 108, 100);
+
+    setFont(ctx, 17, 700, 4);
+    ctx.fillStyle = '#8B867A';
+    ctx.textAlign = 'right';
+    ctx.fillText('SPACE MOOD TEST', 996, 100);
+
+    ctx.strokeStyle = 'rgba(38,37,31,0.12)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(84, 152);
+    ctx.lineTo(996, 152);
+    ctx.stroke();
+
+    // TYPE 배지
+    ctx.textAlign = 'left';
+    setFont(ctx, 19, 800, 3);
+    var badgeTxt = 'TYPE ' + String(idx + 1).padStart(2, '0');
+    var badgeW = ctx.measureText(badgeTxt).width + 44;
+    roundRect(ctx, 84, 196, badgeW, 46, 23);
+    ctx.fillStyle = 'rgba(198,161,91,0.15)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(198,161,91,0.30)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#8E6E2E';
+    ctx.fillText(badgeTxt, 106, 227);
+
+    // 유형명
+    setFont(ctx, 76, 800, -2);
+    ctx.fillStyle = '#26251F';
+    ctx.fillText(fitText(ctx, t.name, 912), 84, 322);
+
+    // 한 줄 감성
+    setFont(ctx, 31, 600, -0.5);
+    ctx.fillStyle = '#6F6A5D';
+    ctx.fillText(fitText(ctx, t.line, 912), 84, 384);
+
+    // 팔레트 라벨
+    setFont(ctx, 17, 700, 4);
+    ctx.fillStyle = '#9A9587';
+    ctx.fillText('RECOMMENDED PALETTE', 84, 456);
+
+    // 스와치 4개
+    var sx = 84, sy = 484, sw = 210, gap = 24;
+    t.palette.forEach(function(c, i){
+      var x = sx + i * (sw + gap);
+      roundRect(ctx, x, sy, sw, 200, 22);
+      ctx.fillStyle = c.hex;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(38,37,31,0.08)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      setFont(ctx, 19, 600, 0);
+      ctx.fillStyle = '#8B867A';
+      ctx.fillText(fitText(ctx, c.name, sw), x + 2, 724);
+
+      setFont(ctx, 21, 800, 0.5);
+      ctx.fillStyle = '#26251F';
+      ctx.fillText(c.hex, x + 2, 758);
+    });
+
+    // 감성 문구
+    setFont(ctx, 42, 800, -1.5);
+    ctx.fillStyle = '#26251F';
+    ctx.fillText(fitText(ctx, t.cardQuote, 912), 84, 862);
+
+    // 키워드 칩
+    var cx = 84, cy = 900, chh = 44;
+    setFont(ctx, 20, 700, 0.5);
+    t.keywords.forEach(function(k){
+      var w = ctx.measureText(k).width + 38;
+      roundRect(ctx, cx, cy, w, chh, 22);
+      ctx.fillStyle = 'rgba(0,191,165,0.10)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,191,165,0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#0F7C6E';
+      ctx.fillText(k, cx + 19, cy + 29);
+      cx += w + 12;
+    });
+
+    // 함께 두면 좋은 것
+    setFont(ctx, 23, 600, 0);
+    ctx.fillStyle = '#8B867A';
+    var pickNames = t.items.slice(0, 2).map(function(it){ return it.name; }).join('  ·  ');
+    ctx.fillText(fitText(ctx, '함께 두면 좋은 것  ' + pickNames, 912), 84, 1010);
+
+    // 하단 CTA 밴드
+    roundRect(ctx, 84, 1092, 912, 168, 26);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(38,37,31,0.08)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    setFont(ctx, 21, 600, 0.5);
+    ctx.fillStyle = '#8B867A';
+    ctx.fillText('30초 공간 무드 테스트 · 나도 해보기', 122, 1146);
+
+    setFont(ctx, 34, 800, -0.5);
+    ctx.fillStyle = '#00897B';
+    ctx.fillText('designlim.shop/mood', 120, 1200);
+
+    // 화살표 원
+    ctx.beginPath();
+    ctx.arc(944, 1176, 27, 0, Math.PI * 2);
+    ctx.fillStyle = '#00BFA5';
+    ctx.fill();
+    ctx.fillStyle = '#06302B';
+    setFont(ctx, 24, 800, 0);
+    ctx.textAlign = 'center';
+    ctx.fillText('→', 944, 1185);
+    ctx.textAlign = 'left';
+
+    // 하단 브랜드
+    setFont(ctx, 16, 600, 4);
+    ctx.fillStyle = '#A29C8F';
+    ctx.textAlign = 'center';
+    ctx.fillText('DESIGN LIM · 디자인림', W / 2, 1310);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function saveCard(){
+    if (currentType < 0) return;
+    var img = $('cardPreview');
+    var t = TYPES[currentType];
+    if (!img.src){ toast('카드를 만드는 중이에요. 잠시만 기다려 주세요.'); return; }
+
+    var a = document.createElement('a');
+    a.href = img.src;
+    a.download = 'designlim-mood-' + t.slug + '.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    toast('결과 카드를 저장했어요 · 안 되면 카드를 길게 눌러 주세요');
+  }
+
+  /* ---------- events ---------- */
+  $('startBtn').addEventListener('click', function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    show('quiz');
+    renderQuestion(0);
+  });
+
+  $('backBtn').addEventListener('click', back);
+
+  $('palette').addEventListener('click', function(e){
+    var btn = e.target.closest('.sw');
+    if (!btn) return;
+    copyText(btn.getAttribute('data-hex'), btn.getAttribute('data-hex') + ' 복사했어요');
+  });
+
+  $('saveBtn').addEventListener('click', saveCard);
+
+  $('copyBtn').addEventListener('click', function(){
+    if (currentType < 0) return;
+    var t = TYPES[currentType];
+    var text = '내 공간 무드 테스트 결과: [' + t.name + '] ✨\n' +
+               t.line + '\n' +
+               '나도 해보기 👉 https://designlim.shop/mood/';
+    copyText(text, '결과 문구를 복사했어요 · 스레드에 붙여넣어 보세요');
+  });
+
+  $('retryBtn').addEventListener('click', function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    show('quiz');
+    renderQuestion(0);
+  });
+
+  // 키보드: 1~4로 선택, ← 이전
+  document.addEventListener('keydown', function(e){
+    if (!screens.quiz.classList.contains('active') || locked) return;
+    if (e.key >= '1' && e.key <= '4'){
+      var oi = parseInt(e.key, 10) - 1;
+      choose(step, oi);
+    } else if (e.key === 'ArrowLeft'){
+      back();
+    }
+  });
+})();
+</script>
+</body>
+</html>
