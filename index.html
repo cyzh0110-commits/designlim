@@ -180,22 +180,27 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 .studio{position:relative;border-radius:28px;overflow:hidden;background:#E8E2D5;box-shadow:var(--shadow-lg);
   transform:translateZ(0);}
 .studio img{width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:1672/941;transition:transform 1.2s var(--ease);}
-.hero-visual:hover .studio img{transform:scale(1.03);}
-.studio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,20,18,.42));}
-.studio-cap{position:absolute;left:22px;bottom:20px;right:22px;z-index:2;color:#fff;font-size:13px;font-weight:600;
-  letter-spacing:.02em;text-shadow:0 1px 8px rgba(0,0,0,.45);text-align:right;}
-.float{position:absolute;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-radius:16px;
-  box-shadow:var(--shadow);padding:12px 16px;border:1px solid rgba(255,255,255,.7);}
+.hero-visual:hover .studio img{transform:scale(1.014);}
+.studio::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 66%,rgba(20,20,18,.30));}
+.studio-cap{position:absolute;right:14px;bottom:12px;z-index:2;max-width:min(240px,calc(100% - 200px));
+  padding:7px 12px;border-radius:14px;background:rgba(16,18,16,.42);backdrop-filter:blur(8px);
+  color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.005em;line-height:1.42;text-align:right;}
+.studio-cap b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;}
+.float{position:absolute;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-radius:15px;
+  box-shadow:var(--shadow);padding:11px 14px;border:1px solid rgba(255,255,255,.7);}
 .float .k{font-size:11px;font-weight:700;color:var(--mint-dark);letter-spacing:.1em;}
 .float .v{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;margin-top:2px;}
 .float small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px;}
-.f1{left:-26px;bottom:-26px;animation:floaty 6s ease-in-out infinite;}
-.f2{right:-18px;top:34px;text-align:center;animation:floaty 6s ease-in-out .8s infinite;}
+.f1{left:-22px;bottom:-22px;animation:floaty 6s ease-in-out infinite;}
+.f2{right:-16px;top:-16px;text-align:center;animation:floaty 6s ease-in-out .8s infinite;}
 a.f-tel{display:block;color:inherit;text-decoration:none;cursor:pointer;
   transition:box-shadow .3s var(--ease),border-color .3s;}
 a.f-tel:hover{box-shadow:0 18px 36px rgba(30,30,28,.17);border-color:rgba(89,192,192,.55);}
-.f-hint{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:3px 9px;border-radius:999px;
+.f-hint{position:absolute;left:12px;top:calc(100% + 5px);display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;white-space:nowrap;
   background:var(--mint-soft);color:var(--mint-dark);font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 8px 18px rgba(30,30,28,.12);
   opacity:0;transform:translateY(3px);transition:opacity .25s,transform .3s var(--ease);}
 a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
@@ -673,8 +678,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .yg-bubble{max-width:190px;font-size:11.5px;}
   .hero-grid{grid-template-columns:1fr;gap:34px;}
   .hero-visual{order:2;max-width:620px;}
-  .float.f1{left:auto;right:14px;bottom:-18px;}
-  .float.f2{right:auto;left:12px;top:auto;bottom:-18px;}
+  .float.f1{left:-20px;bottom:-30px;}
+  .float.f2{right:-14px;top:-16px;}
   .svc-grid{grid-template-columns:repeat(2,1fr);}
   .pages, .pages.ready .portfolio-page{grid-template-columns:repeat(2,1fr);gap:16px;}
   .cbtn-prev{left:-8px;}
@@ -709,6 +714,9 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .quickbar{display:flex;}
   .hero h1{font-size:clamp(30px,8.6vw,38px);}
   .studio-cap{display:none;}
+  .hero-visual{display:flex;flex-wrap:wrap;gap:8px;}
+  .hero-visual .studio{flex:1 1 100%;width:100%;}
+  .hero-visual .float{position:static;flex:1 1 0;min-width:0;animation:none;box-shadow:0 6px 16px rgba(30,30,28,.10);}
   .btn-quote .bq-long{display:none;}
   .btn-quote .bq-short{display:inline;}
   .btn-quote{font-size:12.5px;padding:9px 12px;gap:5px;}
@@ -885,8 +893,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
       <div class="hero-visual">
         <div class="studio">
-          <img src="quote/studio-bg.jpg" alt="디자인림 스튜디오에서 도면과 자재를 검토하는 모습" fetchpriority="high">
-          <div class="studio-cap">디자인림 스튜디오 · 도면과 자재를 함께 보는 자리</div>
+          <img src="assets/hero-4stage-yomi.jpg" alt="상담·도면·공사·마감 — 디자인림의 네 단계를 함께하는 현장" fetchpriority="high">
+          <div class="studio-cap"><b>디자인림 스튜디오</b>상담·도면·공사·마감까지 함께하는 공간</div>
         </div>
         <a href="tel:010-3033-0629" class="float f1 f-tel" aria-label="담당 박태민 부장에게 전화 연결 010-3033-0629">
           <div class="k">담당</div>
