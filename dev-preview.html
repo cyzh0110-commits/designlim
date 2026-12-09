@@ -3,11 +3,16 @@
 <meta name="robots" content="noindex,nofollow">
 <title>preview</title>
 <style>html,body{margin:0;background:#1b1b1b}
-.frame{background:#fff;display:block;border:0}
-#a{width:1280px;height:860px}
-#b{width:390px;height:1700px;margin-top:20px}
+iframe{display:block;border:0;background:#fff}
+#m{width:390px;height:844px}
+#d{margin-top:16px;width:1280px;height:860px}
 </style></head>
 <body>
-<iframe id="a" class="frame" src="/?pv=a" title="desktop 1280"></iframe>
-<iframe id="b" class="frame" src="/?pv=b" title="mobile 390"></iframe>
+<iframe id="m" src="/?pv=m" aria-hidden="true" tabindex="-1" title="mobile 390"></iframe>
+<iframe id="d" src="/?pv=d" aria-hidden="true" tabindex="-1" title="desktop 1280"></iframe>
+<script>
+var sy = +new URLSearchParams(location.search).get('sy')||0;
+var m = document.getElementById('m');
+m.addEventListener('load', function(){ try{ m.contentWindow.scrollTo(0, sy); }catch(e){} });
+</script>
 </body></html>
