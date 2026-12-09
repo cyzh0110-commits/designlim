@@ -441,7 +441,7 @@
     gap: 8px;
   }
   .sum-row .lbl { color: var(--ink-muted); white-space: nowrap; }
-  .sum-row .val { font-weight: 700; text-align: right; }
+  .sum-row .val { font-weight: 700; text-align: right; word-break: keep-all; }
 
   /* Breakdown Bars */
   .bars {
@@ -603,11 +603,13 @@
   .thanks-overlay.show .thanks-card {
     transform: scale(1) translateY(0);
   }
-  .thanks-logo {
-    width: 34px;
-    height: 34px;
-    margin: 0 auto 6px;
+  .thanks-logo-wide {
+    width: 220px;
+    max-width: 82%;
+    height: auto;
+    margin: 0 auto 10px;
     display: block;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.08));
   }
   .thanks-yomi {
     width: 112px;
@@ -710,14 +712,14 @@
         <span class="sec-title">3. 현장 상태 및 마감 등급</span>
       </div>
       <div class="grid-3" id="demoGrid" style="margin-bottom:10px;">
-        <button class="chip-btn" data-demo="none"><span>신축 · 공실</span><span class="sub">철거 없음</span></button>
-        <button class="chip-btn" data-demo="part"><span>부분 철거</span><span class="sub">칸막이·바닥</span></button>
+        <button class="chip-btn" data-demo="none"><span>신축 · 무철거</span><span class="sub">집기 없을 때</span></button>
+        <button class="chip-btn" data-demo="part"><span>부분 철거</span><span class="sub">칸막이·집기철거</span></button>
         <button class="chip-btn" data-demo="full"><span>전체 철거</span><span class="sub">올철거·폐기물</span></button>
       </div>
       <div class="grid-3" id="gradeGrid">
-        <button class="chip-btn" data-grade="value"><span>실속형</span><span class="sub">가성비 마감</span></button>
-        <button class="chip-btn" data-grade="std"><span>표준형</span><span class="sub">디자인림 기본</span></button>
-        <button class="chip-btn" data-grade="high"><span>하이엔드</span><span class="sub">맞춤 집기·간접</span></button>
+        <button class="chip-btn" data-grade="value"><span>실속형</span><span class="sub">필름·도배·데코타일</span></button>
+        <button class="chip-btn" data-grade="std"><span>표준형</span><span class="sub">도장·타일·기본집기</span></button>
+        <button class="chip-btn" data-grade="high"><span>하이엔드</span><span class="sub">특수마감·맞춤집기</span></button>
       </div>
     </div>
 
@@ -748,13 +750,53 @@
             <span class="toggle-pill"></span>
           </div>
         </button>
-        <button class="opt-item" data-opt="door">
+        <button class="opt-item" data-opt="glassdoor">
           <div class="opt-left">
-            <span class="opt-name">🪟 폴딩도어 · 외부 강화창호</span>
-            <span class="opt-desc">폴딩도어 신설 150만 / 강화도어 110만 기준</span>
+            <span class="opt-name">🚪 외부 강화도어 신설</span>
+            <span class="opt-desc">강화유리 도어 및 프레임·하드웨어 신설</span>
           </div>
           <div class="opt-right">
-            <span class="opt-price num">+150만~</span>
+            <span class="opt-price num">+110만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="folding">
+          <div class="opt-left">
+            <span class="opt-name">🪟 전면 폴딩도어 신설</span>
+            <span class="opt-desc">상가 전면 개방형 폴딩도어 (재설치 100만 별도)</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+220만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="leveling">
+          <div class="opt-left">
+            <span class="opt-name">🧱 바닥 수평몰탈 · 바탕보수</span>
+            <span class="opt-desc">데코타일·마루 시공 전 바닥 평탄화 보수</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+90만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="facade">
+          <div class="opt-left">
+            <span class="opt-name">⛺ 외부 파사드 · 어닝 시공</span>
+            <span class="opt-desc">매장 전면 외관 구조물·어닝·외부 마감</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+300만~</span>
+            <span class="toggle-pill"></span>
+          </div>
+        </button>
+        <button class="opt-item" data-opt="kitchen">
+          <div class="opt-left">
+            <span class="opt-name">🍳 식당 주방 설비 (트렌치·방수)</span>
+            <span class="opt-desc">주방 바닥방수, 배수 트렌치, 그리스트랩</span>
+          </div>
+          <div class="opt-right">
+            <span class="opt-price num">+400만~</span>
             <span class="toggle-pill"></span>
           </div>
         </button>
@@ -876,7 +918,7 @@
       </div>
 
       <p class="notice">
-        ※ 본 계산기는 실측 전 예비 예산 파악용 기준입니다. 천장고, 전기 증설, 기존 설비 상태 및 현장 양중 여건에 따라 실측 후 정밀 견적이 확정됩니다.<br>
+        ※ 본 계산기는 실측 전 예비 예산 파악용 기준입니다. 인허가·소방필증(완비증명)·용도변경 대행비, 한전 승압(kW당 약 12~13만 원), 집기·폐기물 초과 차수(1차당 33만 원)는 현장 여건에 따라 별도입니다.<br>
         ※ 디자인림 (경기 광주시 곤지암읍 광여로 748-16 · 담당 박태민 부장 010-3033-0629)
       </p>
     </div>
@@ -887,11 +929,7 @@
 
 <div class="thanks-overlay" id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
   <div class="thanks-card">
-    <svg class="thanks-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <polygon points="18,4 32,30 4,30" fill="#59C0C0"/>
-      <polygon points="18,4 32,30 22,30" fill="#FFDB15"/>
-    </svg>
-    <div class="thanks-brand">DESIGN LIM</div>
+    <img class="thanks-logo-wide" src="designlim-logo.png" alt="DESIGN LIM">
     <img class="thanks-yomi" src="yomi-thanks.jpg" alt="디자인림 감사 인사">
     <div class="thanks-title" id="thanksTitle">감사합니다!</div>
     <div class="thanks-desc" id="thanksDesc">남겨주신 조건 확인 후<br>담당자(박태민 부장)가 곧 연락드리겠습니다.</div>
@@ -926,7 +964,11 @@
   const OPT_DATA = {
     bath:      { label: '화장실·급배수',    calc: (p) => (p >= 20 ? 4200000 : 3000000) },
     hood:      { label: '주방 후드·덕트',   calc: (p) => (p >= 20 ? 2200000 : 1500000) },
-    door:      { label: '폴딩·강화도어',    calc: () => 1500000 },
+    glassdoor: { label: '외부 강화도어',    calc: () => 1100000 },
+    folding:   { label: '전면 폴딩도어',    calc: () => 2200000 },
+    leveling:  { label: '바닥 수평몰탈',    calc: (p) => (p >= 15 ? 1200000 : 900000) },
+    facade:    { label: '외부 파사드·어닝', calc: (p) => (p >= 20 ? 4500000 : 3000000) },
+    kitchen:   { label: '식당 주방설비',    calc: (p) => (p >= 20 ? 6000000 : 4000000) },
     sign:      { label: '외부 간판·사인',   calc: (p) => (p >= 25 ? 3200000 : 2700000), isSalePrice: true },
     hvac:      { label: '천장형 냉난방기',  calc: (p) => (p >= 22 ? 4200000 : 2500000) },
     panel:     { label: '분전반 신설(승압 별도)', calc: (p) => (p >= 20 ? 1200000 : 800000) },
@@ -943,7 +985,11 @@
     grade: 'dl_quote_grade',
     opt_bath: 'dl_quote_opt_bath',
     opt_hood: 'dl_quote_opt_hood',
-    opt_door: 'dl_quote_opt_door',
+    opt_glassdoor: 'dl_quote_opt_glassdoor',
+    opt_folding: 'dl_quote_opt_folding',
+    opt_leveling: 'dl_quote_opt_leveling',
+    opt_facade: 'dl_quote_opt_facade',
+    opt_kitchen: 'dl_quote_opt_kitchen',
     opt_sign: 'dl_quote_opt_sign',
     opt_hvac: 'dl_quote_opt_hvac',
     opt_panel: 'dl_quote_opt_panel',
@@ -962,7 +1008,11 @@
     opts: {
       bath: localStorage.getItem(KEYS.opt_bath) === '1',
       hood: localStorage.getItem(KEYS.opt_hood) === '1',
-      door: localStorage.getItem(KEYS.opt_door) === '1',
+      glassdoor: localStorage.getItem(KEYS.opt_glassdoor) === '1',
+      folding: localStorage.getItem(KEYS.opt_folding) === '1',
+      leveling: localStorage.getItem(KEYS.opt_leveling) === '1',
+      facade: localStorage.getItem(KEYS.opt_facade) === '1',
+      kitchen: localStorage.getItem(KEYS.opt_kitchen) === '1',
       sign: localStorage.getItem(KEYS.opt_sign) ? localStorage.getItem(KEYS.opt_sign) === '1' : true,
       hvac: localStorage.getItem(KEYS.opt_hvac) === '1',
       panel: localStorage.getItem(KEYS.opt_panel) === '1',
@@ -1033,7 +1083,7 @@
     const supplyAmt = interiorSupply + signSupply;
     const vatAmt = Math.round(supplyAmt * 0.1);
 
-    const lowAmt = supplyAmt * 0.88;
+    const lowAmt = supplyAmt * 0.92;
     const highAmt = supplyAmt * 1.25;
 
     $('heroSummaryTag').textContent = `${biz.name} · ${p}평`;
@@ -1059,11 +1109,11 @@
     const multInt = 1 + expRate + profRate;
     const catTotals = [
       { label: '가설 · 철거 · 보양', val: (demoDirect + baseDirect * biz.weights.etc + (state.opts.protect ? OPT_DATA.protect.calc(p) : 0)) * multInt },
-      { label: '목공 · 가벽 · 방음',   val: (baseDirect * biz.weights.wood + (state.opts.door ? OPT_DATA.door.calc(p) : 0) + (state.opts.sound ? OPT_DATA.sound.calc(p) : 0)) * multInt },
+      { label: '목공 · 창호 · 방음',   val: (baseDirect * biz.weights.wood + (state.opts.glassdoor ? OPT_DATA.glassdoor.calc(p) : 0) + (state.opts.folding ? OPT_DATA.folding.calc(p) : 0) + (state.opts.facade ? OPT_DATA.facade.calc(p) : 0) + (state.opts.sound ? OPT_DATA.sound.calc(p) : 0)) * multInt },
       { label: '도장 · 필름 · 마감',   val: (baseDirect * biz.weights.paint) * multInt },
-      { label: '바닥 · 타일',          val: (baseDirect * biz.weights.floor) * multInt },
+      { label: '바닥 · 타일 · 보수',   val: (baseDirect * biz.weights.floor + (state.opts.leveling ? OPT_DATA.leveling.calc(p) : 0)) * multInt },
       { label: '전기 · 분전반 · 냉난방', val: (baseDirect * biz.weights.elec + (state.opts.hvac ? OPT_DATA.hvac.calc(p) : 0) + (state.opts.panel ? OPT_DATA.panel.calc(p) : 0)) * multInt },
-      { label: '설비 · 소방 · 간판',   val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0) + (state.opts.sprinkler ? OPT_DATA.sprinkler.calc(p) : 0) + (state.opts.gas ? OPT_DATA.gas.calc(p) : 0)) * multInt + signSupply }
+      { label: '설비 · 주방 · 소방 · 간판', val: (baseDirect * biz.weights.plmb + (state.opts.bath ? OPT_DATA.bath.calc(p) : 0) + (state.opts.hood ? OPT_DATA.hood.calc(p) : 0) + (state.opts.kitchen ? OPT_DATA.kitchen.calc(p) : 0) + (state.opts.sprinkler ? OPT_DATA.sprinkler.calc(p) : 0) + (state.opts.gas ? OPT_DATA.gas.calc(p) : 0)) * multInt + signSupply }
     ];
     const sumCat = catTotals.reduce((a, b) => a + b.val, 0) || 1;
     $('barsWrap').innerHTML = catTotals.map(c => {
@@ -1087,6 +1137,10 @@
     if (!btn) return;
     state.biz = btn.dataset.biz;
     localStorage.setItem(KEYS.biz, state.biz);
+    if (state.biz === 'cafe' || state.biz === 'food') {
+      state.opts.bath = true;
+      localStorage.setItem(KEYS.opt_bath, '1');
+    }
     render();
   });
 
