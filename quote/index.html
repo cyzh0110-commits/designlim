@@ -54,6 +54,39 @@
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.45;
     overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Studio Blurred Backdrop (fills wide screens softly) */
+  .studio-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .studio-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background: url('studio-bg.jpg') center center / cover no-repeat;
+    filter: blur(5px) saturate(0.95);
+    transform: scale(1.03);
+  }
+  .studio-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(250, 248, 242, 0.56);
+  }
+  @media (prefers-color-scheme: dark) {
+    .studio-backdrop::after {
+      background: rgba(20, 20, 19, 0.72);
+    }
+  }
+  .topbar, .wrap {
+    position: relative;
+    z-index: 1;
   }
 
   .num {
@@ -407,8 +440,8 @@
     font-size: 13px;
     gap: 8px;
   }
-  .sum-row .lbl { color: var(--ink-muted); }
-  .sum-row .val { font-weight: 700; }
+  .sum-row .lbl { color: var(--ink-muted); white-space: nowrap; }
+  .sum-row .val { font-weight: 700; text-align: right; }
 
   /* Breakdown Bars */
   .bars {
@@ -536,6 +569,8 @@
 </style>
 </head>
 <body>
+
+<div class="studio-backdrop" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -728,7 +763,7 @@
           <span class="num" id="heroSummaryTag">기본 상가·매장 · 12평</span>
         </div>
         <div class="quote-hero-amount num" id="heroAmount">2,640만 ~ 3,040만 원</div>
-        <div class="quote-hero-sub num" id="heroSub">공급가 약 2,582만 원 · 부가세 약 258만 원</div>
+        <div class="quote-hero-sub num" id="heroSub">부가세 별도 · 실측 및 마감 선택에 따라 변동</div>
       </div>
 
       <div class="summary-rows">
