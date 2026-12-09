@@ -303,7 +303,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   transition:transform .34s var(--ease),box-shadow .34s var(--ease),border-color .25s;}
 .pcard:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(30,30,28,.13);border-color:#DBE9E6;}
 .pcard-img{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--surface-sub);}
-.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s;}
+.pcard-img img{-webkit-user-drag:none;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s;}
 .pcard:hover .pcard-img img{transform:scale(1.055);}
 .pcard-cat{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
   color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.02em;padding:5px 11px;border-radius:999px;
@@ -444,7 +444,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .lb-img{background:#EFEAE0;position:relative;min-height:0;display:flex;align-items:stretch;justify-content:center;}
 .lb-shot{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
   overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;}
-.lb-shot img{width:100%;height:100%;object-fit:cover;max-height:92vh;opacity:1;transition:opacity .2s;cursor:zoom-in;}
+.lb-shot img{-webkit-user-drag:none;user-select:none;width:100%;height:100%;object-fit:cover;max-height:92vh;opacity:1;transition:opacity .2s;cursor:zoom-in;}
 .lb-shot.fit img{object-fit:contain;background:#EFEAE0;cursor:zoom-out;}
 .lb-fit{position:absolute;right:12px;bottom:12px;z-index:6;width:34px;height:34px;border-radius:50%;
   background:rgba(24,24,22,.5);color:#fff;border:0;display:flex;align-items:center;justify-content:center;
@@ -798,7 +798,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/oasis-hair-1.jpg|assets/portfolio/cuts/oasis-hair-2.jpg|assets/portfolio/cuts/oasis-hair-3.jpg|assets/portfolio/cuts/oasis-hair-4.jpg"
         data-points="외관 간판·블랙 프레임 파사드|미러 스테이션과 시술 동선 정리|화이트·우드 톤 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/oasis-hair.jpg" alt="오아시스 헤어살롱 외관과 시술 공간" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/oasis-hair.jpg" alt="오아시스 헤어살롱 외관과 시술 공간" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -816,7 +816,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/mia-hair-1.jpg|assets/portfolio/cuts/mia-hair-2.jpg|assets/portfolio/cuts/mia-hair-3.jpg|assets/portfolio/cuts/mia-hair-4.jpg"
         data-points="노후 상가 전면 리모델링|영문 간판과 유리 파사드|철거부터 마감까지 원스톱">
         <div class="pcard-img">
-          <img src="assets/portfolio/mia-hair.jpg" alt="미아 헤어 외관 간판과 전면 리모델링" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/mia-hair.jpg" alt="미아 헤어 외관 간판과 전면 리모델링" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -834,7 +834,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/pureumi-dog-1.jpg|assets/portfolio/cuts/pureumi-dog-2.jpg|assets/portfolio/cuts/pureumi-dog-3.jpg|assets/portfolio/cuts/pureumi-dog-4.jpg"
         data-points="아치 파티션과 간접조명|핑크 미장 마감|도어 그래픽과 사인">
         <div class="pcard-img">
-          <img src="assets/portfolio/pureumi-dog.jpg" alt="푸르미도그 반려견 미용실 간판과 내부" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/pureumi-dog.jpg" alt="푸르미도그 반려견 미용실 간판과 내부" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -852,7 +852,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/barobaro-meat-1.jpg|assets/portfolio/cuts/barobaro-meat-2.jpg|assets/portfolio/cuts/barobaro-meat-3.jpg|assets/portfolio/cuts/barobaro-meat-4.jpg"
         data-points="대형 외관 간판|쇼케이스·냉장 진열 배치|매장 조명과 바닥 정비">
         <div class="pcard-img">
-          <img src="assets/portfolio/barobaro-meat.jpg" alt="바로바로정육점 외관 간판과 진열장" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/barobaro-meat.jpg" alt="바로바로정육점 외관 간판과 진열장" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">식당·주점</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -870,7 +870,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/cilia-aesthetics-1.jpg|assets/portfolio/cuts/cilia-aesthetics-2.jpg|assets/portfolio/cuts/cilia-aesthetics-3.jpg|assets/portfolio/cuts/cilia-aesthetics-4.jpg"
         data-points="아치형 커튼 시술실|화이트·베이지 톤|조명과 거울 포인트">
         <div class="pcard-img">
-          <img src="assets/portfolio/cilia-aesthetics.jpg" alt="실리아 에스테틱 아치 파티션과 시술실" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/cilia-aesthetics.jpg" alt="실리아 에스테틱 아치 파티션과 시술실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -888,7 +888,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/butter-gramme-1.jpg|assets/portfolio/cuts/butter-gramme-2.jpg|assets/portfolio/cuts/butter-gramme-3.jpg|assets/portfolio/cuts/butter-gramme-4.jpg"
         data-points="콘크리트 질감 바닥|화이트 마감과 조명|오픈형 매장 전면">
         <div class="pcard-img">
-          <img src="assets/portfolio/butter-gramme.jpg" alt="버터그램 매장 내부와 전면 유리" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/butter-gramme.jpg" alt="버터그램 매장 내부와 전면 유리" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -906,7 +906,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/godeungeo-iseop-1.jpg|assets/portfolio/cuts/godeungeo-iseop-2.jpg|assets/portfolio/cuts/godeungeo-iseop-3.jpg|assets/portfolio/cuts/godeungeo-iseop-4.jpg"
         data-points="목재 파사드와 한식당 간판|메뉴 사인과 조명|홀·주방 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/godeungeo-iseop.jpg" alt="고등어 이섭 외관 목재 파사드와 간판" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/godeungeo-iseop.jpg" alt="고등어 이섭 외관 목재 파사드와 간판" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">식당·주점</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -924,7 +924,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/ts-engineering-1.jpg|assets/portfolio/cuts/ts-engineering-2.jpg|assets/portfolio/cuts/ts-engineering-3.jpg|assets/portfolio/cuts/ts-engineering-4.jpg"
         data-points="유리 파티션에 로고 시트 시공|회의실·대표실 도어와 문틀 교체|화이트 벽체와 걸레받이 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/ts-engineering.jpg" alt="티에스엔지니어링 사무실 유리 파티션과 대표실" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/ts-engineering.jpg" alt="티에스엔지니어링 사무실 유리 파티션과 대표실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -942,7 +942,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/club-de-dangdang-1.jpg|assets/portfolio/cuts/club-de-dangdang-2.jpg|assets/portfolio/cuts/club-de-dangdang-3.jpg|assets/portfolio/cuts/club-de-dangdang-4.jpg"
         data-points="반려견 놀이방·카페|유리 파티션으로 공간 분리|로고 사인과 안전 바닥">
         <div class="pcard-img">
-          <img src="assets/portfolio/club-de-dangdang.jpg" alt="클럽 드 댕댕 반려견 놀이방 내부" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/club-de-dangdang.jpg" alt="클럽 드 댕댕 반려견 놀이방 내부" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -960,7 +960,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/ssangdungi-realty-1.jpg|assets/portfolio/cuts/ssangdungi-realty-2.jpg|assets/portfolio/cuts/ssangdungi-realty-3.jpg|assets/portfolio/cuts/ssangdungi-realty-4.jpg"
         data-points="아치형 개구부로 상담 공간 분리|우드 루버 벽과 LED 간접조명 선반|카펫 마감과 외부 간판 시공">
         <div class="pcard-img">
-          <img src="assets/portfolio/ssangdungi-realty.jpg" alt="쌍둥이부동산 매장 아치 개구부와 우드 루버 벽" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/ssangdungi-realty.jpg" alt="쌍둥이부동산 매장 아치 개구부와 우드 루버 벽" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -978,7 +978,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/green-hour-1.jpg|assets/portfolio/cuts/green-hour-2.jpg|assets/portfolio/cuts/green-hour-3.jpg|assets/portfolio/cuts/green-hour-4.jpg"
         data-points="산·강아지 그래픽 외벽 사인|민트 프레임 라인과 아치 입구|썬더 사인·입간판 제작">
         <div class="pcard-img">
-          <img src="assets/portfolio/green-hour.jpg" alt="그린아워 반려견 시설 외벽 사인과 입구" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/green-hour.jpg" alt="그린아워 반려견 시설 외벽 사인과 입구" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -996,7 +996,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/samwon-expo-apt-1.jpg|assets/portfolio/cuts/samwon-expo-apt-2.jpg|assets/portfolio/cuts/samwon-expo-apt-3.jpg|assets/portfolio/cuts/samwon-expo-apt-4.jpg"
         data-points="아파트 전체 리모델링|주방·욕실 교체|바닥·도배 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/samwon-expo-apt.jpg" alt="삼원 엑스포 아파트 주방과 욕실 리모델링" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/samwon-expo-apt.jpg" alt="삼원 엑스포 아파트 주방과 욕실 리모델링" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">주거·기타</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1014,7 +1014,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/igong-math-academy-1.jpg|assets/portfolio/cuts/igong-math-academy-2.jpg|assets/portfolio/cuts/igong-math-academy-3.jpg|assets/portfolio/cuts/igong-math-academy-4.jpg"
         data-points="외벽 [이공]수학전문학원 채널 간판|강의실·자습실 도어와 마감|우드 루버 유리 파티션 시공">
         <div class="pcard-img">
-          <img src="assets/portfolio/igong-math-academy.jpg" alt="이공수학학원 외벽 채널 간판과 강의실" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/igong-math-academy.jpg" alt="이공수학학원 외벽 채널 간판과 강의실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">주거·기타</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1032,7 +1032,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/cafe-four-season-1.jpg|assets/portfolio/cuts/cafe-four-season-2.jpg|assets/portfolio/cuts/cafe-four-season-3.jpg|assets/portfolio/cuts/cafe-four-season-4.jpg"
         data-points="홀 좌석 배치|조명과 가구 톤|카운터 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/cafe-four-season.jpg" alt="카페 네계절 홀 좌석과 조명" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/cafe-four-season.jpg" alt="카페 네계절 홀 좌석과 조명" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1050,7 +1050,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/the-oreun-coffee-1.jpg|assets/portfolio/cuts/the-oreun-coffee-2.jpg|assets/portfolio/cuts/the-oreun-coffee-3.jpg|assets/portfolio/cuts/the-oreun-coffee-4.jpg"
         data-points="외관 간판과 테이크아웃 창구|카운터·진열 구성|따뜻한 우드 톤">
         <div class="pcard-img">
-          <img src="assets/portfolio/the-oreun-coffee.jpg" alt="더:옳은 커피 외관 간판과 카운터" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/the-oreun-coffee.jpg" alt="더:옳은 커피 외관 간판과 카운터" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">카페·디저트</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1068,7 +1068,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/corix-lost-ball-1.jpg|assets/portfolio/cuts/corix-lost-ball-2.jpg|assets/portfolio/cuts/corix-lost-ball-3.jpg|assets/portfolio/cuts/corix-lost-ball-4.jpg"
         data-points="우드 루버 월과 메탈 로고 사인|트랙 조명과 진열 수납 정리|헤링본 우드 바닥 마감">
         <div class="pcard-img">
-          <img src="assets/portfolio/corix-lost-ball.jpg" alt="코릭스 로스트볼 매장 우드 루버 월과 로고" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/corix-lost-ball.jpg" alt="코릭스 로스트볼 매장 우드 루버 월과 로고" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1086,7 +1086,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/bistos-yongin-1.jpg|assets/portfolio/cuts/bistos-yongin-2.jpg|assets/portfolio/cuts/bistos-yongin-3.jpg|assets/portfolio/cuts/bistos-yongin-4.jpg"
         data-points="경량 판넬 파티션으로 공간 분리|문틀·도어 교체와 마감|바닥·전기 마감 정리">
         <div class="pcard-img">
-          <img src="assets/portfolio/bistos-yongin.jpg" alt="비스토스 용인 판넬 파티션과 도어" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/bistos-yongin.jpg" alt="비스토스 용인 판넬 파티션과 도어" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1104,7 +1104,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/opo-screen-golf-1.jpg|assets/portfolio/cuts/opo-screen-golf-2.jpg|assets/portfolio/cuts/opo-screen-golf-3.jpg|assets/portfolio/cuts/opo-screen-golf-4.jpg"
         data-points="타석 인조잔디와 단차 마감|방음 패널과 마감재 시공|타석 조명·동선 정리">
         <div class="pcard-img">
-          <img src="assets/portfolio/opo-screen-golf.jpg" alt="오포 스크린골프 타석 인조잔디와 스크린" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/opo-screen-golf.jpg" alt="오포 스크린골프 타석 인조잔디와 스크린" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">뷰티·상업</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1122,7 +1122,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/hanwoori-wirye-1.jpg|assets/portfolio/cuts/hanwoori-wirye-2.jpg|assets/portfolio/cuts/hanwoori-wirye-3.jpg|assets/portfolio/cuts/hanwoori-wirye-4.jpg"
         data-points="학원 외관 간판 교체|세로 사인과 출입구 정비|창호·외벽 정리">
         <div class="pcard-img">
-          <img src="assets/portfolio/hanwoori-wirye.jpg" alt="한우리 독서토론논술 외관 간판" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/hanwoori-wirye.jpg" alt="한우리 독서토론논술 외관 간판" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">주거·기타</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1140,7 +1140,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         data-cuts="assets/portfolio/cuts/daewon-saeseolbong-apt-1.jpg|assets/portfolio/cuts/daewon-saeseolbong-apt-2.jpg|assets/portfolio/cuts/daewon-saeseolbong-apt-3.jpg|assets/portfolio/cuts/daewon-saeseolbong-apt-4.jpg"
         data-points="놀이터 우레탄 바닥 시공|목재 놀이시설 보수·정비|안전 펜스와 주변 정리">
         <div class="pcard-img">
-          <img src="assets/portfolio/daewon-saeseolbong-apt.jpg" alt="대원 새설봉 아파트 놀이터 바닥과 놀이시설" loading="lazy" decoding="async" width="999" height="758">
+          <img src="assets/portfolio/daewon-saeseolbong-apt.jpg" alt="대원 새설봉 아파트 놀이터 바닥과 놀이시설" loading="lazy" decoding="async" width="999" height="758" draggable="false">
           <span class="pcard-cat">주거·기타</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
@@ -1320,7 +1320,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   <div class="lb-card">
     <div class="lb-img">
       <div class="lb-shot" id="lbShot">
-        <img id="lbImg" src="" alt="">
+        <img id="lbImg" src="" alt="" draggable="false">
         <button class="lb-arrow lb-arrow-prev" id="lbShotPrev" type="button" aria-label="이전 사진">‹</button>
         <button class="lb-arrow lb-arrow-next" id="lbShotNext" type="button" aria-label="다음 사진">›</button>
         <div class="lb-shotnum" id="lbShotNum">1 / 4</div>
