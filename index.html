@@ -1204,17 +1204,7 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
   $('#pNext').addEventListener('click', function(){ slide(1); });
 
   var drag = {down:false, moved:false, x:0, sl:0};
-  grid.addEventListener('pointerdown', function(e){
-    if(e.pointerType !== 'mouse' || e.button !== 0) return;
-    drag.down = true; drag.moved = false; drag.x = e.clientX; drag.sl = grid.scrollLeft;
-  });
-  window.addEventListener('pointermove', function(e){
-    if(!drag.down) return;
-    var dx = e.clientX - drag.x;
-    if(!drag.moved && Math.abs(dx) > 5){ drag.moved = true; grid.classList.add('dragging'); }
-    if(drag.moved) grid.scrollLeft = drag.sl - dx;
-  });
-  window.addEventListener('pointerup', function(){
+  function endDrag(){
     if(!drag.down) return;
     drag.down = false;
     if(!drag.moved) return;
@@ -1222,7 +1212,21 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
     var step = cardStep();
     var idx = Math.round(grid.scrollLeft / step);
     grid.scrollTo({left: Math.min(maxScroll(), Math.max(0, idx * step)), behavior:'smooth'});
+  }
+  grid.addEventListener('pointerdown', function(e){
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag.down = true; drag.moved = false; drag.x = e.clientX; drag.sl = grid.scrollLeft;
   });
+  window.addEventListener('pointermove', function(e){
+    if(!drag.down) return;
+    if(e.buttons === 0){ endDrag(); return; }
+    var dx = e.clientX - drag.x;
+    if(!drag.moved && Math.abs(dx) > 5){ drag.moved = true; grid.classList.add('dragging'); }
+    if(drag.moved) grid.scrollLeft = drag.sl - dx;
+  });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', endDrag);
   grid.addEventListener('click', function(e){
     if(drag.moved){ e.preventDefault(); e.stopPropagation(); }
   }, true);
