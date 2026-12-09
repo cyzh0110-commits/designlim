@@ -592,35 +592,49 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .map-svg .mm-lbl{paint-order:stroke fill;stroke:#F3F7E8;stroke-width:3px;stroke-linejoin:round;}
 .mm-route{stroke-dasharray:12 9;animation:mmDash 4.6s linear infinite;}
 @keyframes mmDash{to{stroke-dashoffset:-168}}
-.mm-yomi{position:absolute;width:clamp(40px,6.4vw,64px);left:23%;top:27%;transform:translate(-50%,-96%);
-  cursor:pointer;z-index:4;transition:opacity .3s;will-change:left,top;}
+/* 요미: 스튜디오 깃발·안내 포인트 옆에 서서 지휘봉으로 길을 가리킨다 */
+.mm-yomi{position:absolute;width:clamp(40px,5.9vw,58px);left:87.5%;top:89.7%;transform:translate(-50%,-96%);
+  cursor:pointer;z-index:4;transition:opacity .3s;}
 .mm-yomi.fade{opacity:0;}
 .mm-body{transform-origin:50% 100%;}
 .mm-flip{transform-origin:50% 100%;}
 .mm-flip img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));}
-.mm-yomi.walking .mm-flip{animation:mmWalk .48s ease-in-out infinite;}
-@keyframes mmWalk{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-3px) rotate(1.5deg)}
-  50%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(-2px) rotate(-1deg)}}
-.mm-yomi.jump .mm-flip{animation:mmJump .78s var(--ease);}
+.mm-yomi.guide .mm-body{animation:mmBounce 1.7s ease-in-out infinite;}
+@keyframes mmBounce{0%,100%{transform:translateY(0)}34%{transform:translateY(-3.6px)}70%{transform:translateY(-.7px)}}
+.mm-yomi.guide .mm-flip{animation:mmPoint 3.2s ease-in-out infinite;}
+@keyframes mmPoint{
+  0%{transform:scaleX(-1) rotate(-2deg)}
+  14%{transform:scaleX(-1) rotate(-8.5deg)}
+  32%{transform:scaleX(-1) rotate(-2.5deg)}
+  50%{transform:scaleX(-1) rotate(-7deg)}
+  66%{transform:scaleX(-1) rotate(-2deg)}
+  100%{transform:scaleX(-1) rotate(-2deg)}}
+.mm-yomi.jump .mm-body{animation:mmJump .78s var(--ease);}
 @keyframes mmJump{0%{transform:translateY(0) scale(1)}28%{transform:translateY(-18px) scale(1.06) rotate(-4deg)}
   58%{transform:translateY(0) scaleY(.92)}78%{transform:translateY(-6px)}100%{transform:none}}
-.mm-bubble{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;
+.mm-bubble{position:absolute;right:-8%;bottom:calc(100% + 2px);white-space:nowrap;
   background:#fff;color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.02em;padding:6px 11px;border-radius:999px;
   box-shadow:0 8px 18px rgba(0,0,0,.22);opacity:0;transition:opacity .25s;pointer-events:none;}
 .mm-bubble.on{opacity:1;}
-.mm-bubble::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#fff;
-  transform:translateX(-50%) rotate(45deg);border-radius:1px;}
-.mm-ev5{position:absolute;width:clamp(52px,7.2vw,92px);left:90.9%;top:85.9%;transform:translate(-50%,-50%);
-  cursor:pointer;z-index:3;}
+.mm-bubble::after{content:"";position:absolute;right:24%;bottom:-4px;width:8px;height:8px;background:#fff;
+  transform:rotate(45deg);border-radius:1px;}
+.mm-ev5{position:absolute;width:clamp(46px,6.6vw,80px);left:23.4%;top:29.4%;transform:translate(-50%,-50%);
+  cursor:pointer;z-index:5;transition:opacity .35s;will-change:left,top;}
+.mm-ev5.fade{opacity:0;}
+.mm-ev5-body{position:relative;transform-origin:50% 62%;will-change:transform;}
 .mm-ev5 img{width:100%;height:auto;display:block;animation:evBob 2.8s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.26));}
+.mm-ev5.driving img{animation:evVibe .24s linear infinite;}
 @keyframes evBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-.mm-ev5::after{content:"";position:absolute;right:0;top:46%;width:30%;height:18%;border-radius:50%;pointer-events:none;
+@keyframes evVibe{0%{transform:translate(0,0) rotate(0)}22%{transform:translate(.6px,-.8px) rotate(-.55deg)}
+  48%{transform:translate(0,.45px) rotate(.2deg)}74%{transform:translate(-.5px,-.7px) rotate(.5deg)}100%{transform:translate(0,0)}}
+.mm-ev5-body::after{content:"";position:absolute;left:-4%;bottom:11%;width:36%;height:22%;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(255,246,190,.95),rgba(255,246,190,0) 72%);animation:evLight 3.6s ease-in-out infinite;}
 @keyframes evLight{0%,100%{opacity:.32}45%{opacity:1}58%{opacity:.45}}
 .mm-ev5-bubble{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;
   background:var(--ink);color:#fff;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;
   box-shadow:0 8px 18px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;pointer-events:none;}
 .mm-ev5-bubble.on{opacity:1;}
+.mm-ev5.parked .mm-ev5-bubble{left:auto;right:calc(100% - 4px);transform:none;}
 .map-route{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:#fff;
   border:1px dashed #DED7C7;border-radius:12px;padding:10px 14px;font-weight:600;}
 .map-route b{color:var(--mint-dark);font-weight:800;}
@@ -631,8 +645,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .map-acts .mp-primary{background:var(--mint);border-color:var(--mint);color:#0D2B2B;box-shadow:0 8px 20px rgba(89,192,192,.32);}
 .map-acts .mp-primary:hover{background:#4FB6B6;color:#0D2B2B;}
 @media (prefers-reduced-motion:reduce){
-  .mm-yomi.walking .mm-flip,.mm-yomi.jump .mm-flip{animation:none;}
-  .mm-ev5 img,.mm-ev5::after{animation:none;}
+  .mm-yomi.guide .mm-body,.mm-yomi.guide .mm-flip,.mm-yomi.jump .mm-body{animation:none;}
+  .mm-ev5 img,.mm-ev5.driving img,.mm-ev5-body::after{animation:none;}
 }
 
 /* ---------- responsive ---------- */
@@ -765,7 +779,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .map-acts{grid-template-columns:1fr 1fr;gap:7px;}
   .map-acts .mp-primary{grid-column:1/-1;}
   .map-acts a,.map-acts button{font-size:12.5px;padding:11px 6px;}
-  .mm-bubble{font-size:10px;padding:5px 8px;}
+  .mm-bubble{font-size:9.5px;padding:5px 8px;right:-4%;}
   .mm-ev5-bubble{font-size:9.5px;padding:5px 8px;}
   .svc-pop-img{width:min(228px,58vw);}
   .svc-pop-line{font-size:14px;padding:10px 16px;}
@@ -938,7 +952,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       <button class="fbtn" data-filter="cafe" role="tab" aria-selected="false">카페·디저트 <span class="cnt">4</span></button>
       <button class="fbtn" data-filter="food" role="tab" aria-selected="false">식당·주점 <span class="cnt">2</span></button>
       <button class="fbtn" data-filter="beauty" role="tab" aria-selected="false">뷰티·상업 <span class="cnt">10</span></button>
-      <button class="fbtn" data-filter="home" role="tab" aria-selected="false">주거·기타 <span class="cnt">4</span></button>
+      <button class="fbtn" data-filter="edu" role="tab" aria-selected="false">교육 <span class="cnt">2</span></button>
+      <button class="fbtn" data-filter="home" role="tab" aria-selected="false">주거·기타 <span class="cnt">2</span></button>
     </div>
 
     <div class="carousel reveal" id="carousel">
@@ -1163,14 +1178,14 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </article>
 
       <article class="pcard" tabindex="0" role="button"
-        data-cat="home" data-cat-label="주거·기타"
+        data-cat="edu" data-cat-label="교육"
         data-name="이공수학학원" data-en="IGONG MATH ACADEMY"
         data-img="assets/portfolio/igong-math-academy.jpg"
         data-gallery="assets/portfolio/all/13" data-shots="18"
         data-points="외벽 [이공]수학전문학원 채널 간판|강의실·자습실 도어와 마감|우드 루버 유리 파티션 시공">
         <div class="pcard-img">
           <img src="assets/portfolio/igong-math-academy.jpg" alt="이공수학학원 외벽 채널 간판과 강의실" loading="lazy" decoding="async" width="999" height="758" draggable="false">
-          <span class="pcard-cat">주거·기타</span>
+          <span class="pcard-cat">교육</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
         <div class="pcard-body">
@@ -1271,14 +1286,14 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </article>
 
       <article class="pcard" tabindex="0" role="button"
-        data-cat="home" data-cat-label="주거·기타"
+        data-cat="edu" data-cat-label="교육"
         data-name="한우리 독서토론논술" data-en="HANWOORI WIRYE"
         data-img="assets/portfolio/hanwoori-wirye.jpg"
         data-gallery="assets/portfolio/all/19" data-shots="16"
         data-points="학원 외관 간판 교체|세로 사인과 출입구 정비|창호·외벽 정리">
         <div class="pcard-img">
           <img src="assets/portfolio/hanwoori-wirye.jpg" alt="한우리 독서토론논술 외관 간판" loading="lazy" decoding="async" width="999" height="758" draggable="false">
-          <span class="pcard-cat">주거·기타</span>
+          <span class="pcard-cat">교육</span>
           <span class="pcard-zoom" aria-hidden="true">⤢</span>
         </div>
         <div class="pcard-body">
@@ -1642,14 +1657,14 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <text class="mm-lbl" x="438" y="318" text-anchor="middle" fill="#6E6A60" font-size="11.5" font-weight="700">광여로 748-16 1동</text>
       </svg>
 
-      <div class="mm-ev5" id="mmEv5" role="button" tabindex="0" aria-label="디자인림 출동 차량 EV5">
+      <div class="mm-ev5 driving" id="mmEv5" role="button" tabindex="0" aria-label="디자인림 출동 차량 EV5">
         <span class="mm-ev5-bubble" id="mmEv5Bubble">디자인림 출동 차량 EV5 🚙</span>
-        <img src="assets/ev5-sd.png" alt="디자인림 로고가 들어간 EV5">
+        <div class="mm-ev5-body" id="mmEv5Body"><img src="assets/ev5-sd.png" alt="디자인림 로고가 들어간 EV5"></div>
       </div>
 
-      <div class="mm-yomi walking" id="mmYomi" role="button" tabindex="0" aria-label="길을 안내하는 디자인림 요미">
+      <div class="mm-yomi guide" id="mmYomi" role="button" tabindex="0" aria-label="지휘봉으로 길을 안내하는 디자인림 요미">
         <div class="mm-body" id="mmBody"><div class="mm-flip"><img src="assets/yomi-chibi.png" alt="지휘봉을 든 디자인림 요미"></div></div>
-        <div class="mm-bubble on" id="mmBubble">동곤지암IC에서 출발! 🚗</div>
+        <div class="mm-bubble on" id="mmBubble">동곤지암IC에서 이 길로 쭉! ✨</div>
       </div>
     </div>
 
@@ -2238,59 +2253,120 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
   /* ---------- 오시는 길 미니맵 ---------- */
   var mapModal = $('#mapModal'), mapBtn = $('#mapBtn'), mapBtn2 = $('#mapBtn2'), mapCard = $('#mapCard');
-  var mmPath = $('#mmPath'), mmStage = $('#mapStage'), mmYomi = $('#mmYomi'), mmBody = $('#mmBody'),
-      mmBubble = $('#mmBubble'), mmEv5 = $('#mmEv5'), mmEv5Bubble = $('#mmEv5Bubble');
+  var mmPath = $('#mmPath'), mmStage = $('#mapStage'), mmYomi = $('#mmYomi'), mmBubble = $('#mmBubble'),
+      mmEv5 = $('#mmEv5'), mmEv5Body = $('#mmEv5Body'), mmEv5Bubble = $('#mmEv5Bubble');
   var MM_W = 640, MM_H = 340;
-  var MM_MSG = [[0, '동곤지암IC에서 출발! 🚗'], [0.33, '경충대로 → 광여로 직진~'], [0.68, '여기가 디자인림 스튜디오! 🚩']];
-  var mmLen = 0, mmRAF = 0, mmRunning = false, mmT0 = 0, mmPhase = 'walk', mmWalkMs = 8200, mmLastMsg = '';
+  /* EV5 주행 중 경로 진행률 구간별 말풍선 */
+  var MM_DRIVE = [[0, '동곤지암IC 진출! 🚙'], [0.32, '광여로 직진~'], [0.72, '곤지암사거리 지나 쭉~']];
+  var MM_ARRIVE = '스튜디오 주차 완료! 🚩';
+  /* 지휘봉을 든 요미의 길안내 멘트 (번갈아) */
+  var MM_GUIDE = ['동곤지암IC에서 이 길로 쭉! ✨', '광여로 따라오면 바로예요~ 🚙', '여기가 디자인림 스튜디오! 🚩'];
+  var mmLen = 0, mmRAF = 0, mmRunning = false, mmT0 = 0, mmPhase = 'drive', mmDriveMs = 7600, mmT = 0,
+      mmDir = 1, mmEvMsg = '', mmEvHold = 0, mmGuideIdx = 0, mmGuideTimer = 0, mmYomiHold = 0;
 
-  function mmSetBubble(t){ if(t === mmLastMsg) return; mmLastMsg = t; mmBubble.textContent = t; mmBubble.classList.add('on'); }
+  function mmBubbleSet(txt, force){
+    if(!force && Date.now() < mmYomiHold) return;
+    if(txt !== mmBubble.textContent) mmBubble.textContent = txt;
+    mmBubble.classList.add('on');
+  }
+  function mmEvSet(txt, force){
+    if(!force && Date.now() < mmEvHold) return;
+    if(txt !== mmEvMsg){ mmEvMsg = txt; mmEv5Bubble.textContent = txt; }
+    mmEv5Bubble.classList.add('on');
+  }
+  function mmEvHide(){ mmEvMsg = ''; mmEv5Bubble.classList.remove('on'); }
+  function mmDriveMsg(t){
+    var m = MM_DRIVE[0][1];
+    for(var i = 0; i < MM_DRIVE.length; i++){ if(t >= MM_DRIVE[i][0]) m = MM_DRIVE[i][1]; }
+    return m;
+  }
+  /* EV5를 경로 위로 이동: 진행 방향으로 좌우 반전 + 진행 기울기 */
   function mmPlace(t){
     if(!mmLen) return;
-    var len = Math.max(0, Math.min(1, t)) * mmLen;
+    mmT = Math.max(0, Math.min(1, t));
+    var len = mmT * mmLen;
     var p = mmPath.getPointAtLength(len);
-    var a = mmPath.getPointAtLength(Math.max(0, len - 5));
-    var b = mmPath.getPointAtLength(Math.min(mmLen, len + 5));
-    mmYomi.style.left = (p.x / MM_W * 100).toFixed(3) + '%';
-    mmYomi.style.top = (p.y / MM_H * 100).toFixed(3) + '%';
-    mmBody.style.transform = 'scaleX(' + ((b.x - a.x) < -0.6 ? -1 : 1) + ')';
+    var a = mmPath.getPointAtLength(Math.max(0, len - 9));
+    var b = mmPath.getPointAtLength(Math.min(mmLen, len + 9));
+    mmEv5.style.left = (p.x / MM_W * 100).toFixed(3) + '%';
+    mmEv5.style.top = (p.y / MM_H * 100).toFixed(3) + '%';
+    var dx = b.x - a.x, dy = b.y - a.y;
+    if(dx > 1.4) mmDir = 1; else if(dx < -1.4) mmDir = -1;   /* 좌우 반전은 히스테리시스로 떨림 방지 */
+    var slope = Math.atan2(dy, Math.abs(dx) || .001) * 180 / Math.PI;
+    var tilt = Math.max(-15, Math.min(15, slope * 0.45));
+    var flip = mmDir > 0 ? -1 : 1;   /* 스프라이트 앞머리가 왼쪽 아래를 향함 → 오른쪽 진행 시 반전 */
+    mmEv5Body.style.transform = 'scaleX(' + flip + ') rotate(' + (flip < 0 ? -tilt : tilt).toFixed(2) + 'deg)';
   }
-  function mmJump(){
+  function mmYomiJump(){
     mmYomi.classList.remove('jump');
     void mmYomi.offsetWidth;
     mmYomi.classList.add('jump');
-    setTimeout(function(){ mmYomi.classList.remove('jump'); }, 800);
+    clearTimeout(mmYomiJump._t);
+    mmYomiJump._t = setTimeout(function(){ mmYomi.classList.remove('jump'); }, 820);
+  }
+  function mmGuideTalk(){
+    if(!mmRunning) return;
+    if(Date.now() >= mmYomiHold) mmBubbleSet(MM_GUIDE[mmGuideIdx % MM_GUIDE.length], true);
+    mmGuideIdx++;
+    clearTimeout(mmGuideTimer);
+    mmGuideTimer = setTimeout(mmGuideTalk, 4400);
   }
   function mmLoop(ts){
     if(!mmRunning) return;
     if(!mmT0) mmT0 = ts;
     var el = ts - mmT0;
-    if(mmPhase === 'walk'){
-      var t = Math.min(1, el / mmWalkMs);
+    if(mmPhase === 'drive'){
+      var t = Math.min(1, el / mmDriveMs);
       mmPlace(t);
-      var msg = MM_MSG[0][1];
-      for(var i = 0; i < MM_MSG.length; i++){ if(t >= MM_MSG[i][0]) msg = MM_MSG[i][1]; }
-      mmSetBubble(msg);
+      mmEvSet(mmDriveMsg(t));
       if(t >= 1){
-        mmPhase = 'arrive'; mmT0 = ts;
-        mmYomi.classList.remove('walking');
-        mmJump();
-        mmSetBubble('주차 편해요! 🚗');
+        mmPhase = 'parked'; mmT0 = ts;
+        mmEv5.classList.remove('driving');
+        mmEv5.classList.add('parked');
+        mmEvSet(MM_ARRIVE, true);
+        mmYomiHold = Date.now() + 2600;
+        mmBubbleSet('여기가 디자인림 스튜디오! 🚩', true);
+        mmYomiJump();
       }
-    } else if(mmPhase === 'arrive'){
-      if(el > 2100){ mmPhase = 'reset'; mmT0 = ts; mmYomi.classList.add('fade'); }
-    } else {
-      if(el > 500){
-        mmYomi.classList.remove('fade');
-        mmPlace(0); mmYomi.classList.add('walking');
-        mmSetBubble(MM_MSG[0][1]);
-        mmPhase = 'walk'; mmT0 = ts;
-      }
+    } else if(mmPhase === 'parked'){
+      if(el > 2400){ mmPhase = 'reset'; mmT0 = ts; mmEv5.classList.add('fade'); mmEvHide(); }
+    } else if(el > 700){
+      mmEv5.classList.remove('fade');
+      mmEvMsg = '';
+      mmPlace(0);
+      mmEv5.classList.remove('parked');
+      mmEv5.classList.add('driving');
+      mmEvSet(MM_DRIVE[0][1], true);
+      mmPhase = 'drive'; mmT0 = ts;
     }
     mmRAF = requestAnimationFrame(mmLoop);
   }
-  function mmStart(){ if(mmRunning) return; mmRunning = true; mmT0 = 0; mmPhase = 'walk'; mmLastMsg = ''; mmYomi.classList.add('walking'); mmPlace(0); if(reduceMotion){ mmPlace(1); mmSetBubble('여기가 디자인림 스튜디오! 🚩'); return; } requestAnimationFrame(mmLoop); }
-  function mmStop(){ mmRunning = false; if(mmRAF) cancelAnimationFrame(mmRAF); mmRAF = 0; }
+  function mmStart(){
+    if(mmRunning) return;
+    mmRunning = true; mmT0 = 0; mmPhase = 'drive'; mmEvMsg = '';
+    mmEv5.classList.add('driving');
+    mmEv5.classList.remove('parked');
+    mmPlace(0);
+    mmBubbleSet(MM_GUIDE[0], true); mmGuideIdx = 1;
+    mmEvSet(MM_DRIVE[0][1], true);
+    if(reduceMotion){
+      mmEv5.classList.remove('driving');
+      mmEv5.classList.add('parked');
+      mmPlace(1);
+      mmEvSet(MM_ARRIVE, true);
+      mmBubbleSet('여기가 디자인림 스튜디오! 🚩', true);
+      return;
+    }
+    clearTimeout(mmGuideTimer);
+    mmGuideTimer = setTimeout(mmGuideTalk, 4400);
+    requestAnimationFrame(mmLoop);
+  }
+  function mmStop(){
+    mmRunning = false;
+    if(mmRAF) cancelAnimationFrame(mmRAF);
+    mmRAF = 0;
+    clearTimeout(mmGuideTimer);
+  }
 
   function openMap(){
     mapModal.classList.add('on');
@@ -2306,15 +2382,16 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   mapModal.addEventListener('click', function(e){ if(e.target === mapModal) closeMap(); });
 
   mmYomi.addEventListener('click', function(){
-    mmJump();
-    mmSetBubble('어서 오세요! 여기가 디자인림이에요 🙌');
+    mmYomiJump();
+    mmYomiHold = Date.now() + 3200;
+    mmBubbleSet('어서 오세요! 여기가 디자인림이에요 🙌', true);
   });
-  mmYomi.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mmJump(); mmSetBubble('어서 오세요! 🙌'); } });
+  mmYomi.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mmYomiHold = Date.now() + 3200; mmBubbleSet('어서 오세요! 🙌', true); mmYomiJump(); }
+  });
   function ev5Hello(){
-    mmEv5Bubble.textContent = '디자인림 출동 차량 EV5 🚙';
-    mmEv5Bubble.classList.add('on');
-    clearTimeout(ev5Hello._t);
-    ev5Hello._t = setTimeout(function(){ mmEv5Bubble.classList.remove('on'); }, 2800);
+    mmEvHold = Date.now() + 2800;
+    mmEvSet('디자인림 출동 차량 EV5 🚙', true);
   }
   mmEv5.addEventListener('click', ev5Hello);
   mmEv5.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ev5Hello(); } });
@@ -2335,7 +2412,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       navigator.clipboard.writeText(addr).then(done).catch(fallback);
     } else fallback();
   });
-  window.addEventListener('resize', function(){ if(mapModal.classList.contains('on')) mmPlace(0); });
+  window.addEventListener('resize', function(){ if(mapModal.classList.contains('on')) mmPlace(mmRunning ? mmT : 1); });
 
   /* ---------- hero greeting (scroll-reactive) ---------- */
   var greet = $('#yomiGreet'), greetAvatar = $('#ygAvatar'), greetBubble = $('#ygBubble');
