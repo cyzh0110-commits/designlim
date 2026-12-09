@@ -190,6 +190,42 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 .float small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px;}
 .f1{left:-26px;bottom:38px;animation:floaty 6s ease-in-out infinite;}
 .f2{right:-18px;top:34px;text-align:center;animation:floaty 6s ease-in-out .8s infinite;}
+a.f-tel{display:block;color:inherit;text-decoration:none;cursor:pointer;
+  transition:box-shadow .3s var(--ease),border-color .3s;}
+a.f-tel:hover{box-shadow:0 18px 36px rgba(30,30,28,.17);border-color:rgba(89,192,192,.55);}
+.f-hint{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:3px 9px;border-radius:999px;
+  background:var(--mint-soft);color:var(--mint-dark);font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+  opacity:0;transform:translateY(3px);transition:opacity .25s,transform .3s var(--ease);}
+a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
+
+/* ---------- hero greeting (scroll-reactive) ---------- */
+.yomi-greet{position:absolute;z-index:6;top:calc(var(--nav-h) + 16px);
+  right:max(24px,calc((100vw - 1240px)/2 + 20px));display:flex;justify-content:flex-end;}
+.yg-avatar{position:relative;display:block;width:clamp(84px,7vw,104px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 16%,#fff 0%,#EAF7F6 56%,#D6EDEB 100%);
+  border:2px solid rgba(255,255,255,.96);box-shadow:0 14px 28px rgba(30,30,28,.16),0 0 0 1px rgba(89,192,192,.20);
+  transition:box-shadow .3s var(--ease),transform .3s var(--ease);}
+.yg-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 6%;transform:scale(1.03);}
+.yg-avatar::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -14px 22px rgba(89,192,192,.14);}
+.yomi-greet:hover .yg-avatar{transform:translateY(-3px) scale(1.03);
+  box-shadow:0 20px 34px rgba(30,30,28,.2),0 0 0 4px rgba(89,192,192,.20);}
+.yg-avatar.nod{animation:ygNod .95s var(--ease);}
+.yg-avatar.hop{animation:ygHop 1.05s var(--ease);}
+@keyframes ygNod{0%{transform:none}24%{transform:translateY(5px) rotate(-3deg) scale(.985)}
+  58%{transform:translateY(1px) rotate(2deg)}100%{transform:none}}
+@keyframes ygHop{0%{transform:none}18%{transform:translateY(-9px) scale(1.045) rotate(-3deg)}
+  44%{transform:translateY(1px) rotate(3deg)}64%{transform:translateY(-4px) scale(1.02)}100%{transform:none}}
+.yg-bubble{position:absolute;right:calc(100% + 12px);top:10px;max-width:220px;width:max-content;
+  background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:8px 13px;
+  font-size:12px;font-weight:700;line-height:1.5;color:var(--ink-2);text-align:left;white-space:normal;
+  box-shadow:0 10px 24px rgba(30,30,28,.13);opacity:0;transform:translateX(6px) scale(.96);pointer-events:none;
+  transition:opacity .28s,transform .36s var(--ease);}
+.yg-bubble.on{opacity:1;transform:none;pointer-events:auto;}
+.yg-bubble::after{content:"";position:absolute;right:-5px;top:16px;width:9px;height:9px;border-radius:2px;
+  background:rgba(255,255,255,.97);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  transform:rotate(-45deg);}
+@media (hover:none){.f-hint{opacity:1;transform:none;}}
 .f2 .num{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1;}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .hero-scroll{margin-top:52px;display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:800;
@@ -450,6 +486,9 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
   .btn-quote{font-size:13px;padding:10px 15px;}
   .brand img{height:23px;}
   .hero{padding-top:calc(var(--nav-h) + 34px);padding-bottom:56px;}
+  .yomi-greet{top:calc(var(--nav-h) + 6px);right:16px;}
+  .yg-avatar{width:82px;}
+  .yg-bubble{max-width:190px;font-size:11.5px;}
   .hero-grid{grid-template-columns:1fr;gap:34px;}
   .hero-visual{order:2;max-width:620px;}
   .float.f1{left:auto;right:14px;bottom:-18px;}
@@ -479,6 +518,10 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
   .wrap{padding:0 18px;}
   .quickbar{display:flex;}
   .hero h1{font-size:clamp(30px,8.6vw,38px);}
+  .yomi-greet{top:calc(var(--nav-h) + 8px);right:12px;}
+  .yg-avatar{width:66px;border-width:2px;}
+  .yg-bubble{right:0;top:calc(100% + 8px);max-width:172px;font-size:11px;padding:7px 10px;border-radius:12px;}
+  .yg-bubble::after{display:none;}
   .hero-lead{font-size:14.5px;}
   .hero-scroll{display:none;}
   .hero-cta .btn{flex:1 1 100%;}
@@ -573,6 +616,12 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 <main id="top">
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
+  <div class="yomi-greet" id="yomiGreet">
+    <button class="yg-bubble" id="ygBubble" type="button">반가워요! 아래 시공사진 보실래요?</button>
+    <button class="yg-avatar" id="ygAvatar" type="button" aria-label="디자인림 홍보대사 요미 · 눌러서 인사받기">
+      <img src="assets/yomi-wave.png" alt="디자인림 홍보대사 요미가 손을 흔들며 인사하는 모습" width="546" height="556" fetchpriority="high">
+    </button>
+  </div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -609,11 +658,12 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
           <img src="quote/studio-bg.jpg" alt="디자인림 스튜디오에서 도면과 자재를 검토하는 모습" fetchpriority="high">
           <div class="studio-cap">디자인림 스튜디오 · 도면과 자재를 함께 보는 자리</div>
         </div>
-        <div class="float f1">
+        <a href="tel:010-3033-0629" class="float f1 f-tel" aria-label="담당 박태민 부장에게 전화 연결 010-3033-0629">
           <div class="k">담당</div>
           <div class="v">박태민 부장</div>
           <small>010-3033-0629</small>
-        </div>
+          <span class="f-hint">📞 전화 연결</span>
+        </a>
         <div class="float f2">
           <div class="num">20<span style="font-size:15px">+</span></div>
           <div class="k" style="letter-spacing:.02em">시공 현장</div>
@@ -1405,6 +1455,50 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
     clickTimer = setTimeout(function(){ clicks = 0; }, 900);
     if(clicks >= 3){ clicks = 0; openEgg(); }
   });
+
+  /* ---------- hero greeting (scroll-reactive) ---------- */
+  var greetAvatar = $('#ygAvatar'), greetBubble = $('#ygBubble');
+  var GREET = {
+    top:      {down:'반가워요! 아래 시공사진 보실래요?', up:'30초 간이 견적도 바로 계산돼요!'},
+    portfolio:{down:'클릭하면 자세히 볼 수 있어요!',     up:'사진 더 보실래요?'},
+    process:  {down:'다섯 단계만 보시면 돼요!',         up:'위로 올라가면 시공사진 있어요!'},
+    promise:  {down:'추가금 없는 견적, 약속해요!',       up:'궁금하면 편하게 전화 주세요!'},
+    footer:   {down:'궁금한 건 편하게 물어보세요!',      up:'30초 견적도 바로 계산돼요!'}
+  };
+  var greetLastY = window.pageYOffset, greetLastAt = 0, greetHideTimer = null;
+  function greetSection(){
+    var y = window.pageYOffset + 220;
+    var pf = document.getElementById('portfolio'), ps = document.getElementById('promise');
+    var pr = document.getElementById('process'), ft = document.querySelector('.footer');
+    if(pf && y < pf.offsetTop) return 'top';
+    if(pr && y < pr.offsetTop) return 'portfolio';
+    if(ps && y < ps.offsetTop) return 'process';
+    if(ft && y < ft.offsetTop) return 'promise';
+    return 'footer';
+  }
+  function greetReact(dir){
+    var now = Date.now();
+    if(now - greetLastAt < 650) return;
+    greetLastAt = now;
+    var set = GREET[greetSection()];
+    var msg = set ? set[dir] : '';
+    if(msg){ greetBubble.textContent = msg; greetBubble.classList.add('on'); }
+    if(!reduceMotion){
+      greetAvatar.classList.remove('nod','hop');
+      void greetAvatar.offsetWidth;
+      greetAvatar.classList.add(dir === 'up' ? 'hop' : 'nod');
+    }
+    clearTimeout(greetHideTimer);
+    greetHideTimer = setTimeout(function(){ greetBubble.classList.remove('on'); }, 3400);
+  }
+  window.addEventListener('scroll', function(){
+    var y = window.pageYOffset, d = y - greetLastY;
+    if(Math.abs(d) > 6){ greetReact(d > 0 ? 'down' : 'up'); greetLastY = y; }
+  }, {passive:true});
+  function greetOpen(){ greetBubble.classList.remove('on'); openEgg(); }
+  greetAvatar.addEventListener('click', greetOpen);
+  greetBubble.addEventListener('click', greetOpen);
+  setTimeout(function(){ if(window.pageYOffset < 80) greetReact('down'); }, 1400);
 
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', function(e){
