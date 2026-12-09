@@ -444,7 +444,12 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .lb-img{background:#EFEAE0;position:relative;min-height:0;display:flex;align-items:stretch;justify-content:center;}
 .lb-shot{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
   overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;}
-.lb-shot img{width:100%;height:100%;object-fit:contain;max-height:92vh;opacity:1;transition:opacity .2s;}
+.lb-shot img{width:100%;height:100%;object-fit:cover;max-height:92vh;opacity:1;transition:opacity .2s;cursor:zoom-in;}
+.lb-shot.fit img{object-fit:contain;background:#EFEAE0;cursor:zoom-out;}
+.lb-fit{position:absolute;right:12px;bottom:12px;z-index:6;width:34px;height:34px;border-radius:50%;
+  background:rgba(24,24,22,.5);color:#fff;border:0;display:flex;align-items:center;justify-content:center;
+  font-size:14px;backdrop-filter:blur(4px);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.lb-fit:hover{background:rgba(24,24,22,.72);}
 .lb-shot img.pending{opacity:0;}
 .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:44px;border-radius:50%;
   background:rgba(255,255,255,.95);border:1px solid rgba(30,30,28,.07);box-shadow:0 6px 18px rgba(0,0,0,.18);
@@ -544,12 +549,20 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .f-top{grid-template-columns:1fr 1fr;gap:26px;}
   .f-brand{grid-column:1/-1;}
   .section{padding:74px 0;}
-  .lb-card{grid-template-columns:1fr;grid-template-rows:44vh minmax(0,1fr);max-height:92vh;}
-  .lb-img{background:#EFEAE0;min-height:0;}
-  .lb-shot img{max-height:44vh;object-fit:contain;}
-  .lb-info{min-height:0;overflow-y:auto;}
-  .lb-info{padding:22px 22px 20px;}
-  .lb-info h3{font-size:21px;}
+  .lb-card{grid-template-columns:1fr;grid-template-rows:auto auto;max-height:86dvh;overflow-y:auto;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+  .lb-img{height:240px;min-height:0;background:#EFEAE0;}
+  .lb-shot img{max-height:none;}
+  .lb-info{padding:18px 18px 20px;min-height:0;overflow:visible;}
+  .lb-info h3{font-size:20px;margin-top:9px;}
+  .lb-info .en{margin-top:4px;font-size:10.5px;}
+  .lb-points{margin-top:14px;gap:6px;}
+  .lb-points li{font-size:13px;}
+  .lb-points li::before{margin-top:6px;}
+  .lb-note{margin-top:14px;padding-top:12px;font-size:12px;line-height:1.55;}
+  .lb-acts{padding-top:14px;gap:8px;}
+  .lb-acts .btn{padding:12px 14px;font-size:13.5px;}
+  .lb-close{position:fixed;right:16px;top:16px;z-index:8;}
   .lb-points{margin-top:14px;}
   .lb-acts{padding-top:18px;}
 }
@@ -1312,6 +1325,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <button class="lb-arrow lb-arrow-prev" id="lbShotPrev" type="button" aria-label="이전 사진">‹</button>
         <button class="lb-arrow lb-arrow-next" id="lbShotNext" type="button" aria-label="다음 사진">›</button>
         <div class="lb-shotnum" id="lbShotNum">1 / 4</div>
+        <button class="lb-fit" id="lbFit" type="button" aria-label="사진 전체 보기">⤢</button>
         <div class="lb-dots" id="lbDots"></div>
       </div>
       <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
@@ -1690,6 +1704,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     lbSms.href = smsHref('안녕하세요, 디자인림 홈페이지에서 "' + d.name + '" 시공 사례를 보고 문의드립니다.%0A업종/위치: %0A평수: %0A원하는 스타일: ');
     lbCount.textContent = (lbIndex + 1) + ' / ' + list.length;
     var cutList = (d.cuts || '').split('|').filter(Boolean);
+    lbShot.classList.remove('fit');
     setShots(cutList.length ? cutList : [d.img]);
     // 필터가 바뀌어 카드가 빠졌으면 전체로 되돌린다
     if(currentFilter !== 'all' && c.dataset.cat !== currentFilter){ applyFilter('all'); }
@@ -1707,6 +1722,12 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   $('#lbClose').addEventListener('click', closeLB);
   $('#lbPrev').addEventListener('click', function(){ lbIndex--; renderLB(); });
   $('#lbNext').addEventListener('click', function(){ lbIndex++; renderLB(); });
+  function toggleFit(){
+    var on = lbShot.classList.toggle('fit');
+    $('#lbFit').setAttribute('aria-label', on ? '사진 채우기' : '사진 전체 보기');
+  }
+  $('#lbFit').addEventListener('click', function(e){ e.stopPropagation(); toggleFit(); });
+  lbImg.addEventListener('click', function(e){ if(!sdrag.moved) toggleFit(); });
   $('#lbShotPrev').addEventListener('click', function(){ goShot(shotIdx - 1); });
   $('#lbShotNext').addEventListener('click', function(){ goShot(shotIdx + 1); });
   lb.addEventListener('click', function(e){ if(e.target === lb) closeLB(); });
