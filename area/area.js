@@ -47,6 +47,15 @@
     clamp();
     stage.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + (k * z).toFixed(4) + ")";
     layer.style.setProperty("--ps", String(1 / (k * z)));
+    cullPins();
+  }
+  function cullPins() {
+    var pad = 22;
+    Array.prototype.forEach.call(layer.children, function (p) {
+      var px = parseFloat(p.style.left) * k * z + tx;
+      var py = parseFloat(p.style.top) * k * z + ty;
+      p.style.visibility = (px < -pad || px > cw + pad || py < -pad || py > ch + pad) ? "hidden" : "";
+    });
   }
   function reset(keepRegion) {
     measure();
@@ -156,7 +165,7 @@
     }
 
     // 겹치면 서로 밀어내기
-    var minD = (k * z < 0.55 ? 50 : 44) / (k * z), MAXSHIFT = (k * z < 0.55 ? 88 : 70);
+    var minD = (k * z < 0.55 ? 54 : 44) / (k * z), MAXSHIFT = (k * z < 0.55 ? 96 : 70);
     groups.forEach(function (g) { g.ox = g.x; g.oy = g.y; });
     for (var it = 0; it < 10; it++) {
       var moved = false;
@@ -186,7 +195,7 @@
         el = pinEl("hq", g.x, g.y, "★", "본사", "디자인림 본사 — 경기 광주 곤지암, 시공 사례와 출장 안내 보기");
         (function (id) { el.addEventListener("click", function () { openRegion(id); }); })(g.region);
       } else if (g.type === "consult") {
-        el = pinEl("consult", g.x, g.y, "+", g.r.name + " <em>상담</em>",
+        el = pinEl("consult", g.x, g.y, "+", g.r.name,
           g.r.name + " — 실측·상담 가능 지역, 출장 안내 보기");
         (function (id) { el.addEventListener("click", function () { openRegion(id); }); })(g.r.id);
       } else if (g.type === "region" || g.projects.length > 1) {
