@@ -104,7 +104,7 @@
   var drag = null, suppressClick = false;
   wrap.addEventListener("pointerdown", function (e) {
     if (e.target.closest(".pin") || e.target.closest(".zbtn")) return;
-    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0 };
+    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0, target: e.target };
     suppressClick = false;
     wrap.classList.add("grabbing");
     try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
@@ -117,7 +117,15 @@
     if (drag.moved > 6) suppressClick = true;
     paint();
   });
-  function endDrag() { if (!drag) return; drag = null; wrap.classList.remove("grabbing"); }
+  function endDrag(e) {
+    if (!drag) return;
+    var d = drag, t = d.target;
+    drag = null;
+    wrap.classList.remove("grabbing");
+    if (suppressClick || !t) return;
+    var dist = t.closest ? t.closest(".dist[data-region]") : null;
+    if (dist) selectRegion(dist.dataset.region);
+  }
   wrap.addEventListener("pointerup", endDrag);
   wrap.addEventListener("pointercancel", endDrag);
 
@@ -273,15 +281,7 @@
     });
   }
 
-  /* 지도 블록을 눌러도 그 지역으로 선택 */
-  var mapSvg = $(".mapsvg");
-  if (mapSvg) {
-    mapSvg.addEventListener("click", function (e) {
-      var d = e.target.closest(".dist[data-region]");
-      if (!d || suppressClick) return;
-      selectRegion(d.dataset.region);
-    });
-  }
+  /* 지도 블록을 눌러도 그 지역으로 선택 (pointerup에서 처리) */
 
   function selectRegion(id, silent) {
     selected = id;
