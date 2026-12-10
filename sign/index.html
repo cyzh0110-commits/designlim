@@ -120,6 +120,7 @@
   .cat.on .catbtn .chk{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
 
   .catbody{border-top:1px solid var(--line);padding:12px}
+  @media (min-width:941px){ .catprev{display:none} }
   .catprev{margin:0 0 12px}
   .catprev .ph{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface-sub)}
   .catprev .ph img{width:100%;height:100%;object-fit:cover}
@@ -512,7 +513,7 @@
       groups:[
         { key:'type', label:'시트 종류', opts:[
           {v:'print', label:'실사출력', img:'film-print', say:'사진·메뉴를 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
-          {v:'cut', label:'커팅 시트(글자)', img:'film-cut', say:'글자·로고 모양대로 오려 붙여요. 글자만 남고 나머지는 투명해요.'},
+          {v:'cut', label:'커팅 시트(글자)', img:'film-cut', say:'글자·로고 모양대로 오려 붙여요. 글자만 남고 나머지는 투명해요. 반컷·캘컷은 가공 방식과 원단을 부르는 말인데, 접수는 커팅 시트로 해요.'},
           {v:'frost', label:'안개', img:'film-frost', say:'빛은 들어오고 안은 뿌옇게 가려요. 밤에 불을 켜면 사람 그림자는 비쳐요.'},
           {v:'oneway', label:'원웨이 타공', img:'film-oneway', say:'낮에는 밖에서 그림만 보이고 안에서는 밖이 보여요. 밤에 실내 불을 켜면 밖에서 안이 비쳐요.'},
           {v:'reflect', label:'썬팅·반사', img:'film-reflect', say:'낮에는 거울처럼 보여요. 밤에는 효과가 뒤집혀요.'}
@@ -568,7 +569,7 @@
 
   var SITE_QS = [
     { key:'zone', title:'권역', req:true, qs:'설치할 지역이 어디예요?', opts:['서울','경기 남부','경기 북부','인천','그 외'] },
-    { key:'dong', title:'동네', type:'text', qs:'아시면 동네나 도로명을 적어 주세요. (선택)', ph:'예: 광주 곤시암읍' },
+    { key:'dong', title:'동네', type:'text', qs:'아시면 동네나 도로명을 적어 주세요. (선택)', ph:'예: 광주 곤지암읍' },
     { key:'floor', title:'설치 층수', req:true, qs:'간판을 다는 층이에요. 점포 계약 전이면 그것을 골라 주세요.', opts:['지하','1층','2층','3층','4층 이상','점포 계약 전'] },
     { key:'old', title:'기존 간판', req:true, qs:'지금 달려 있는 간판은 어떻게 할까요?', opts:['떼고 새로(철거)','기존 틀 재사용','없음(신규)','판단 못함'] },
     { key:'face', title:'붙일 면', qs:'정면인지 측면인지 알려 주세요.', opts:['정면','측면','정면+측면','모름'] },
@@ -609,6 +610,9 @@
 
   /* ---------- images ---------- */
   var mqMobile = window.matchMedia('(max-width:940px)');
+  if(mqMobile.addEventListener){
+    mqMobile.addEventListener('change', function(){ if(current.cat&&current.opt) paintPreview(current.cat, current.opt); });
+  }
   function imgSrc(key, size){
     // size: 'full' | 's' | 't'
     return IMG + key + (size==='full' ? '.jpg' : '-' + size + '.jpg');
@@ -680,6 +684,9 @@
           } else {
             s[g.key] = (s[g.key]===o.v) ? undefined : o.v;
             if(s[g.key]===undefined) delete s[g.key];
+            if(cat.id==='panel' && g.key==='face' && s[g.key] && s[g.key]!=='none' && !s.board){
+              s.board = 'flex';
+            }
           }
           renderCat(cat);
           paintPreview(cat, o);
@@ -901,13 +908,23 @@
   function renderSize(){
     buildQs($('sizeQs'), SIZE_DEFS, st.size, sizeMeta, renderSize);
 
-    // custom width + truss + counts, appended as extra cards
+    // custom width + truss + counts, placed next to the question they belong to
     var host = $('sizeQs');
+    var cards = $$('.qcard', host);
+    function cardOf(title){
+      return cards.filter(function(c){ var h=c.querySelector('h3'); return h && h.textContent.indexOf(title)===0; })[0];
+    }
+    var wCard = cardOf('가로 폭');
+    var nameCard = cardOf('상호');
+    function addAfter(el, anchor){
+      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling);
+      else host.appendChild(el);
+    }
     if(st.size.w==='직접 입력'){
       var c = document.createElement('div'); c.className='qcard';
       c.innerHTML = '<h3>가로 길이 직접 입력</h3><p class="qs">아는 만큼만 적어 주세요. 0.5m 단위면 충분해요.</p>' +
         '<div class="numwrap"><input type="number" min="1" max="30" step="0.5" id="wCustom" inputmode="decimal" aria-label="가로 길이(m)" value="'+(st.size.wCustom||'')+'"><span>m</span></div>';
-      host.appendChild(c);
+      addAfter(c, wCard);
       var inp = $('wCustom');
       inp.addEventListener('input', function(){ st.size.wCustom = inp.value; sizeMeta(); });
       inp.addEventListener('change', function(){ renderSize(); });
@@ -923,6 +940,7 @@
         '<label class="cntb readonly"><span>공백·기호</span><b>제외</b></label>' +
       '</div>';
     host.appendChild(cc);
+    addAfter(cc, nameCard);
     var kr = $('krCount'), en = $('enCount');
     var c = countChars(st.size.name||'');
     kr.value = (st.size.kr!=null)?st.size.kr:c.kr;
@@ -942,6 +960,7 @@
         '</div>' +
         '<p class="ghint">기존 간판 틀이 있으면 그 틀을 그대로 쓰는 경우도 있어요.</p>';
       host.appendChild(tc);
+      addAfter(tc, wCard);
       $$('#trussChips button').forEach(function(b){
         b.setAttribute('aria-pressed', (st.size.truss===b.dataset.v)?'true':'false');
         b.addEventListener('click', function(){
@@ -1063,7 +1082,10 @@
     var pos=[];
     if(st.site.floor) pos.push(st.site.floor);
     if(st.site.face && st.site.face!=='모름') pos.push(st.site.face);
-    if(st.site.old) pos.push('기존 ' + st.site.old);
+    if(st.site.old){
+      var oldMap = {'떼고 새로(철거)':'철거','기존 틀 재사용':'기존 틀 재사용','없음(신규)':'신규','판단 못함':'판단 못함'};
+      pos.push(oldMap[st.site.old] || st.site.old);
+    }
     L.push('▶위치: ' + (pos.length?pos.join(' / '):'모름'));
     var env=[];
     if(st.site.wall && st.site.wall!=='모름') env.push('외벽 '+st.site.wall);
