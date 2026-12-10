@@ -1241,7 +1241,8 @@ function bindTrades(){
         S.queue = S.queue.filter(function(q){ return q.tid !== id; });
         if(S.current && S.current.tid === id) S.current = null;
       } else {
-        selectTrade(id, {});
+        if(S.current && S.current.tid !== id){ S.queue.unshift(S.current); S.current = null; }
+        selectTrade(id, {front:true});
       }
       renderTrades(); renderGuide(); nextQuestionSoon();
     });
@@ -1300,20 +1301,23 @@ function selectTrade(id, opt){
     qtyManual:false, extras:{}, mods:{}, via:!!opt.via
   };
   if(opt.via) S.yomiCount++;
-  if(!opt.noAsk){ queueTrade(id); }
+  if(!opt.noAsk){ queueTrade(id, !!opt.front); }
 }
 
-function queueTrade(tid){
+function queueTrade(tid, front){
   var def = tradeDef(tid), st = S.trades[tid];
   if(!def || !st || !st.on) return;
   var mat = matOf(def, st.primary);
+  var add = [];
   def.qs.forEach(function(q){
     if(q.for && q.for.indexOf(mat) < 0) return;
     if(S.asked[q.id]) return;
-    var dup = false;
-    for(var i=0;i<S.queue.length;i++){ if(S.queue[i].q.id === q.id) dup = true; }
-    if(!dup) S.queue.push({tid:tid, q:q});
+    for(var i=0;i<S.queue.length;i++){ if(S.queue[i].q.id === q.id) return; }
+    for(var j=0;j<add.length;j++){ if(add[j].q.id === q.id) return; }
+    add.push({tid:tid, q:q});
   });
+  if(!add.length) return;
+  S.queue = front ? add.concat(S.queue) : S.queue.concat(add);
 }
 
 function setPrimary(tid, k){
