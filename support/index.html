@@ -402,8 +402,9 @@
   .xres .big span{font-size:17px;font-weight:800;color:var(--gold-2)}
   .xres .bigsub{position:relative;z-index:1;font-size:13px;line-height:1.65;color:#C6D4CC;margin-top:6px}
   .xrows{position:relative;z-index:1;margin-top:16px;border-top:1px solid rgba(255,255,255,.16);padding-top:13px;display:grid;gap:8px}
-  .xrows div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12.5px;color:#A9B8B0}
-  .xrows b{color:#fff;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+  .xrows div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:#A9B8B0}
+  .xrows span{flex:1 1 auto;min-width:0}
+  .xrows b{color:#fff;font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .xmeta{position:relative;z-index:1;margin-top:13px;display:grid;gap:6px;list-style:none}
   .xmeta li{position:relative;padding-left:14px;font-size:12px;line-height:1.62;color:#B9C8C0}
   .xmeta li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--gold-2)}
@@ -852,6 +853,7 @@
             <li>지원액 = <b>철거 공급가액 · 면적 한도 · 폐업 시기 상한</b> 중 가장 작은 값</li>
             <li>전자세금계산서의 <b>공급가액만</b> 지원 — 부가세 10%는 본인 부담</li>
             <li>실제 철거비가 한도보다 적으면 <b>그 금액까지만</b> 지급됩니다</li>
+            <li><b>2026년 접수는 10월 21일 마감</b> · 2027년 사업은 1월 공고 예정(요건 변경 가능)</li>
           </ul>
           <div class="xwarn" id="xWarn" hidden></div>
           <div class="xok" id="xOk" hidden></div>
@@ -1721,7 +1723,7 @@
 
     xWait.hidden = true; xRes.hidden = false; xPlan.hidden = false;
 
-    $("xAreaRow").textContent = pyTxt(p) + " × 20만원 = " + man(areaLimit);
+    $("xAreaRow").textContent = man(areaLimit);
     $("xCapRow").textContent = cap ? man(cap) : "지원 불가";
 
     if (excluded){
