@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 디자인림 DESIGN LIM — https://designlim.shop
+Sitemap: https://designlim.shop/sitemap.xml
