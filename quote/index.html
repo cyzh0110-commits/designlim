@@ -263,6 +263,10 @@
     padding: 3px 8px;
     border-radius: 999px;
   }
+  .sec-badge[hidden] { display: none; }
+  .pp-wrap { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; margin-left: auto; }
+  .pp-note { font-size: 9.5px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .pp-note[hidden] { display: none; }
   .sec-hint {
     font-size: 11.5px;
     color: var(--ink-muted);
@@ -1448,7 +1452,7 @@
       <p class="sec-hint">업종을 고르면 그 업종에 실제로 쓰는 설비만 골라 보여드립니다.</p>
       <div class="group-row" id="groupRow"></div>
       <div class="biz-grid" id="bizGrid"></div>
-      <div class="legend">실적 = 실제 완공 견적 기준 · 추정 = 유사 현장 공정 역산(±20~30%)</div>
+      <div class="legend">실적 = 실제 완공 견적 기준 · 추정 = 유사 현장 역산(실측 전 ±20~30% 범위)</div>
       <div class="biz-info" id="bizInfo"></div>
     </div>
 
@@ -1538,7 +1542,7 @@
     <div class="card">
       <div class="sec-head">
         <span class="sec-title">예상 견적 리포트</span>
-        <span class="sec-badge num" id="perPyeongBadge">평당 185만</span>
+        <span class="pp-wrap"><span class="sec-badge num" id="perPyeongBadge">평당 185만</span><span class="pp-note" id="ppNote">전용(실평) 기준 · 인테리어만</span></span>
       </div>
 
       <div class="quote-hero">
@@ -1585,12 +1589,13 @@
       
       <div style="margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(89,192,192,0.12); border:1px solid rgba(89,192,192,0.35); font-size:12.5px; line-height:1.55;">
         <strong style="display:block; margin-bottom:4px; color:var(--teal);">🎁 디자인림 현장 특전</strong>
-        • 가계약 시 <strong>3D 시안 무료 제공</strong> &amp; 추가금 없는 투명 견적<br>
+        • 가계약 시 <strong>3D 시안 무료 제공</strong> &amp; 계약 범위 안에서는 추가금 없음 · 실측 후 확정<br>
         • 본계약 진행 시 <strong>대표님 기분 좋으시면 유리 시트지 서비스나 소정 할인</strong>까지!
       </div>
       
 
       <p class="notice">
+        ※ 단가 기준일 <b>2026.12</b> · 분기 갱신 · 표기 금액은 만 원 단위 약·범위(실측 후 확정).<br>
         ※ 본 계산기는 실측 전 예비 예산 파악용 기준입니다. <b>인허가·소방필증(완비증명 150~300만)·용도변경(200~400만) 비용은 포함되지 않습니다.</b><br>
         ※ 별도 항목 — 창호·샷시 교체(실측 후 ㎡ 25~40만) · 한전 승압(kW당 약 12~13만) · 폐기물 1톤 초과 차수(차수당 35~45만) · 냉난방기 철거·이전(대당 30~50만) · 야간·주말 공사 노무비 할증 · 주방기기·집기·석면 해체 · <b>세차 정화조·방류 연결</b> · 간판 스카이(1일 70만)·옥외광고물 신고(15만) · 철거 후 외벽 보수.<br>
         ※ 설비·인테리어 금액은 공급가(부가세 별도) 기준입니다. 간판 4~5단계는 상호 5자까지 기본이고 6자부터 자당 20만 원이 가산되며, 간판 철거 63만 원과 전면 4m 초과 m당 25만 원도 별도입니다.<br>
@@ -3238,7 +3243,7 @@
 
     $('badgeBiz').textContent = biz.name;
     $('bizInfo').innerHTML =
-      '<b>' + biz.name + '</b> · <span class="tag ' + (biz.badge === '실적' ? 'real' : 'est') + '">' + biz.badge + ' 기준</span> · 평당 ' + fmtMan(biz.perPyeong) +
+      '<b>' + biz.name + '</b> · <span class="tag ' + (biz.badge === '실적' ? 'real' : 'est') + '">' + biz.badge + ' 기준</span> · 평당 약 ' + fmtMan(biz.perPyeong) + ' (전용 실평)',
       '<br>최소 ' + biz.minP + '평 · 최소 공사비 ' + fmtMan(biz.minCost) +
       (r.minApplied ? ' <span class="min-tag">최소공사비 적용</span>' : '') +
       (biz.risk ? '<span class="risk">⚠ ' + biz.risk + '</span>' : '');
@@ -3325,6 +3330,10 @@
       '<span class="quote-hero-max">(실측 전 ' + fmtMan(r.low) + '~' + fmtMan(r.high) + ' 원)</span>';
     $('heroSub').textContent = '공급가 기준 · 부가세 ' + fmtMan(r.vat) + ' 원 별도 · 실측 후 확정';
     $('perPyeongBadge').textContent = '평당 약 ' + fmtMan(r.supply / r.p);
+    /* 10평 미만은 평당 환산이 의미가 없어 숨김 */
+    var showPP = r.p >= 10;
+    $('perPyeongBadge').hidden = !showPP;
+    if ($('ppNote')) $('ppNote').hidden = !showPP;
 
     var warn = $('heroWarn');
     var msg = [];

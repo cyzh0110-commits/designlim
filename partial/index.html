@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>부분공사 계산기 · 디자인림 DESIGN LIM</title>
-<meta name="description" content="가벽·바닥·전기·도배·욕실·싱크대 등 필요한 공종만 골라 3분 만에 확인하는 디자인림 부분공사 예상 견적. 3개 공종부터 상세 내역이 열립니다.">
+<meta name="description" content="가벽·바닥·전기·도배·욕실·싱크대 등 필요한 공종만 골라 3분 만에 확인하는 디자인림 부분공사 예상 견적. 공종 하나만 골라도 바로 상세 내역이 열립니다.">
 <meta property="og:title" content="디자인림 부분공사 계산기">
-<meta property="og:description" content="필요한 공종만 골라 바로 상세 견적. 상업 9공종 · 주거 8공종.">
+<meta property="og:description" content="필요한 공종 하나만 골라도 바로 상세 견적. 상업 9공종 · 주거 8공종.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://designlim.shop/partial/">
 <link rel="canonical" href="https://designlim.shop/partial/">
@@ -265,13 +265,8 @@
   .extra.on{border-style:solid;border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink)}
   .extra .pr{color:var(--muted);font-weight:600}
   .yomi-tag{font-size:9.5px;font-weight:800;color:#8A5B00;background:#FFF0BF;border-radius:999px;padding:2px 6px;margin-left:2px;white-space:nowrap}
-  .locks{display:flex;gap:10px;align-items:center;margin-top:16px;border:1px dashed var(--line);border-radius:14px;background:#FCFAF3;padding:13px 15px;font-size:12.5px;color:var(--ink-soft)}
-  .locks b{color:var(--ink)}
-  .locks .lk{font-size:17px}
-  .bigbox{margin-top:16px;border:1px solid var(--teal);border-radius:18px;background:var(--teal-soft);padding:18px;text-align:center}
-  .bigbox h3{margin:0 0 6px;font-size:15.5px}
-  .bigbox p{margin:0 0 12px;font-size:12.5px;color:var(--ink-soft)}
-  .bigbox .btnrow{margin:0;justify-content:center}
+  .tnote2{font-size:11px;color:var(--muted);margin:-8px 0 14px;line-height:1.6}
+  .tnote2 b{color:var(--ink-soft);font-weight:700}
   .cta3{margin:18px 0 24px;display:flex;flex-direction:column;align-items:center;gap:8px}
   .cta3 .btn{width:100%;max-width:420px;padding:17px}
   .cta3 .btn[disabled]{opacity:.55}
@@ -324,8 +319,13 @@
   .trow.sep{border-top:1px solid var(--line);margin-top:6px;padding-top:11px}
   .trow.supply b{font-size:17px}
   .trow.vat{color:var(--muted);font-size:12.5px}
-  .banner{margin:14px 16px 16px;background:var(--yellow);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .minbadge{display:flex;gap:10px;align-items:flex-start;margin:12px 16px 0;padding:12px 14px;border:1px solid #E8CE86;border-radius:13px;background:#FFF8E3;font-size:12px;line-height:1.6;color:#6B4E00}
+  .minbadge .mbi{font-size:15px;line-height:1.2;flex-shrink:0}
+  .minbadge b{color:#5A4200}
+  .banner{margin:14px 16px 16px;background:var(--yellow);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .banner .bl{display:flex;flex-direction:column;gap:2px;min-width:0}
   .banner span{font-size:12px;font-weight:800}
+  .banner small{font-size:10.5px;font-weight:600;opacity:.72;font-variant-numeric:tabular-nums}
   .banner b{font-size:21px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   @media (max-width:420px){ .banner b{font-size:18px} }
   .qfoot{padding:0 16px 16px;font-size:11px;color:var(--muted);line-height:1.7}
@@ -410,7 +410,7 @@
       <p class="eyebrow">PARTIAL RENOVATION</p>
       <h1>필요한 공종만 골라,<br><em>바로 상세 견적</em></h1>
       <p class="lead">가게 일부만, 집 한 칸만. 전체 리모델링 없이 필요한 공사만 계산합니다.</p>
-      <p class="policy">3개 공종부터 · 150만원부터 (VAT 별도) · 평균 3분</p>
+      <p class="policy">1개 공종부터 · 최소 시공 150만원 (VAT 별도) · 평균 3분</p>
     </div>
 
     <div class="pick">
@@ -504,7 +504,7 @@
               <div class="bob"><img src="/assets/yomi-wave.png" alt="디자인림 가이드 요미" loading="eager"></div>
             </div>
             <div class="gbubble" id="gbubble">
-              <div class="ghead"><span class="gbadge"><i></i>가이드 요미</span><span class="gcount" id="gcount">0/3</span></div>
+              <div class="ghead"><span class="gbadge"><i></i>가이드 요미</span><span class="gcount" id="gcount">0개</span></div>
               <p class="gtext" id="gtext">필요한 공종을 골라 주세요. 같이 하면 좋은 공정도 알려 드릴게요.</p>
               <p class="gsub" id="gsub"></p>
               <div class="gcards" id="gcards"></div>
@@ -517,17 +517,16 @@
 
       <div class="s3main">
         <div class="tbar">
-          <span class="cnt">선택 <b id="cntNum">0</b><span id="cntSuf">/3</span></span>
+          <span class="cnt">선택 <b id="cntNum">0</b><span id="cntSuf">개</span></span>
           <div class="pbar"><i id="pbarFill"></i></div>
         </div>
-        <p class="tnote" id="tnote">최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다. 3개 미만은 금액이 열리지 않아요.</p>
+        <p class="tnote" id="tnote">필요한 공종을 하나만 골라도 바로 상세 견적이 열립니다.</p>
+        <p class="tnote2"><b>전용(실평) 기준 · 인테리어만</b> · 단가 기준 2026.12 · 표시 단가는 범위(실측 후 확정)</p>
         <div class="trades" id="trades"></div>
-
-        <div id="lockbox"></div>
 
         <div class="cta3">
           <button class="btn btn-primary" type="button" id="s3next" disabled>상세 견적 보기</button>
-          <small id="s3note">3개 공종을 고르면 상세 내역이 열립니다</small>
+          <small id="s3note">공종을 고르면 상세 내역이 열립니다</small>
         </div>
 
         <div class="btnrow" style="justify-content:flex-start;margin-top:0">
@@ -586,7 +585,7 @@
 <!-- STEP 3 하단 고정 CTA -->
 <div class="dock" id="dock" hidden>
   <div class="dock-in">
-    <div class="dock-cnt">선택 <b id="dockNum" class="n">0</b><span id="dockSuf">/3</span><small id="dockLabel">공종</small></div>
+    <div class="dock-cnt">선택 <b id="dockNum" class="n">0</b><span id="dockSuf">개</span><small id="dockLabel">공종</small></div>
     <button class="btn btn-primary" type="button" id="dockBtn" disabled>상세 견적 보기 →</button>
   </div>
 </div>
@@ -927,6 +926,36 @@ var S = {
 function $(id){ return document.getElementById(id); }
 function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
 function man(n){ return (Math.round(n/10000)).toLocaleString('ko-KR') + '만'; }
+/* 표시용 — 만 원/천 원 단위 약 표기 (계산 로직에는 쓰지 않음) */
+function approx(n){
+  n = Math.round(n);
+  var neg = n < 0; n = Math.abs(n);
+  var t = n < 100000 ? (Math.round(n/1000)/10) : Math.round(n/10000);
+  return (neg ? '-' : '') + '약 ' + t.toLocaleString('ko-KR') + '만';
+}
+function approxPair(a, b){ return approx(a) + '~' + approx(b).replace('약 ', ''); }
+/* 단가 범위 표기 — 1원 단위·÷1.2 역산 차단용 (숫자 자체는 그대로, 표시만) */
+var PR = {
+  141100:'13~16만', 169700:'16~20만', 462000:'42~55만', 396000:'35~45만',
+  66000:'6~7만', 55500:'약 5.5만', 99200:'9~11만', 108000:'10~11만', 156000:'15~17만',
+  25000:'2~3만', 18500:'1.5~2.5만', 19800:'1.8~2.2만', 132000:'12~16만', 324000:'28~36만',
+  436000:'42~46만', 960000:'80~110만', 1800000:'150~220만',
+  480000:'45~55만', 840000:'75~95만', 1440000:'130~160만',
+  720000:'65~80만', 3000000:'280~330만', 4800000:'430~520만',
+  3600000:'330~420만', 5040000:'460~580만', 7800000:'720~860만', 5400000:'500~600만',
+  2520000:'230~280만', 3528000:'320~390만', 5460000:'500~610만',
+  13200:'1.2~1.6만', 33000:'3~4만',
+  89000:'8~10만', 126500:'12~15만', 115900:'11~14만', 164800:'15~18만',
+  16800:'1.5~2만', 38400:'3.5~4.5만',
+  155000:'14~17만', 185000:'17~20만', 120000:'11~13만',
+  250000:'22~28만', 30000:'2.5~3.5만',
+  1320000:'약 130만', 3360000:'300~380만', 2640000:'240~300만', 1200000:'110~130만',
+  416700:'38~46만', 750000:'70~85만', 1041700:'95~115만', 270800:'25~30만', 125000:'11~14만',
+  52800:'5~6만', 5000:'약 0.5만',
+  160000:'14~18만', 20000:'1.8~2.2만', 55000:'5~6만', 135000:'12~15만',
+  168000:'15~18만', 145200:'14~16만', 46200:'4~5만'
+};
+function priceLabel(p){ if(!p) return ''; return PR[p] || approx(p); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 var ORDER = {
   c: ['gabyeok','elec','floor','paint','film','paper','plumbing','tile','door'],
@@ -985,7 +1014,7 @@ function calcTrade(t){
   var lines = [], amount = 0;
   var base = Math.round(item.price * (t.fixed ? 1 : qty));
   amount = base;
-  lines.push({name:t.name, spec:item.spec, qty:(t.fixed ? 1 : qty), unit:(item.unit || t.unit), price:item.price, amount:base});
+  lines.push({name:t.name, spec:item.spec, qty:(t.fixed ? 1 : qty), unit:(item.unit || t.unit), price:item.price, plab:priceLabel(item.price), amount:base});
 
   if(t.itemMin && base < t.itemMin.amt){
     var add = t.itemMin.amt - base;
@@ -1008,7 +1037,7 @@ function calcTrade(t){
       if(st.extras && st.extras[ex.k]){
         var q = extraQty(ex, t, st);
         var a = Math.round(ex.price * q);
-        lines.push({name:ex.label, spec:ex.spec, qty:q, unit:(ex.unit||''), price:ex.price, amount:a});
+        lines.push({name:ex.label, spec:ex.spec, qty:q, unit:(ex.unit||''), price:ex.price, plab:priceLabel(ex.price), amount:a});
         amount += a;
       }
     }
@@ -1033,10 +1062,9 @@ function calc(){
   var minAdj = Math.max(0, CAT.minSupply - base);
   var supply = base + minAdj;
   var vat = Math.round(supply * 0.1);
-  var big = (count === 2) && ((tradesTotal + site) >= CAT.bigCase);
   return {rows:rows, count:count, tradesTotal:tradesTotal, discount:discount, site:site,
           base:base, minAdj:minAdj, supply:supply, vat:vat, total:supply+vat,
-          locked:(count < 3) && !big, big:big};
+          low:supply*0.92, high:supply*1.25};
 }
 
 /* ---------- STEP 이동 ---------- */
@@ -1172,11 +1200,11 @@ function renderTrades(){
     html += '<button class="thead" type="button" aria-expanded="' + (st.on ? 'true' : 'false') + '">';
     html += '<span class="tem" aria-hidden="true">' + t.emoji + '</span>';
     html += '<span class="tinfo"><b>' + t.name + (st.via ? ' <span class="yomi-tag">요미 추천</span>' : '') + '</b><small>' + t.desc + '</small></span>';
-    var hideMoney = c.count < 3;
-    if(st.on && !hideMoney){
+    var hideMoney = false;
+    if(st.on){
       var row = null;
       for(var i=0;i<c.rows.length;i++){ if(c.rows[i].id === t.id) row = c.rows[i]; }
-      if(row) html += '<span class="tam n">' + man(row.amount) + '</span>';
+      if(row) html += '<span class="tam n">' + approx(row.amount) + '</span>';
     }
     html += '<span class="tick" aria-hidden="true">✓</span></button>';
     var mat = matOf(t, st.primary || t.items[0].k);
@@ -1192,7 +1220,7 @@ function renderTrades(){
     t.items.forEach(function(it){
       if((it.mat || 'stone') !== mat) return;
       var on = (st.primary || t.items[0].k) === it.k;
-      html += '<button class="ochip' + (on ? ' on' : '') + '" type="button" data-act="primary" data-k="' + it.k + '">' + it.label + (hideMoney ? '' : '<span class="pr n">' + fmt(it.price) + '원 / ' + (it.unit || t.unit) + '</span>') + '</button>';
+      html += '<button class="ochip' + (on ? ' on' : '') + '" type="button" data-act="primary" data-k="' + it.k + '">' + it.label + (hideMoney ? '' : '<span class="pr n">' + priceLabel(it.price) + ' / ' + (it.unit || t.unit) + '</span>') + '</button>';
     });
     html += '</div>';
     if(!t.fixed){
@@ -1208,7 +1236,7 @@ function renderTrades(){
         if(ex.mat && ex.mat !== mat) return;
         var on = !!(st.extras && st.extras[ex.k]);
         var q = extraQty(ex, t, st);
-        html += '<button class="extra' + (on ? ' on' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '">' + (on ? '✓ ' : '+ ') + ex.label + (hideMoney ? '' : ' <span class="pr n">' + fmt(ex.price * q) + '원</span>') + '</button>';
+        html += '<button class="extra' + (on ? ' on' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '">' + (on ? '✓ ' : '+ ') + ex.label + (hideMoney ? '' : ' <span class="pr n">' + approx(ex.price * q) + '</span>') + '</button>';
       });
       html += '</div>';
     }
@@ -1282,7 +1310,7 @@ function bindTrades(){
         var c = calc(), row = null;
         for(var i=0;i<c.rows.length;i++){ if(c.rows[i].id === id) row = c.rows[i]; }
         var am = node.querySelector('.tam');
-        if(row && am && !c.locked) am.textContent = man(row.amount);
+        if(row && am) am.textContent = approx(row.amount);
         else if(!row && am) am.remove();
       });
     }
@@ -1347,52 +1375,42 @@ function setPrimary(tid, k){
 
 function updateProgress(){
   var c = calc();
+  var total = tradesOf().length || 1;
+  var canGo = c.count >= 1;
   $('cntNum').textContent = c.count;
-  $('cntSuf').textContent = c.count >= 3 ? '개' : '/3';
+  $('cntSuf').textContent = '개';
   $('dockNum').textContent = c.count;
-  $('dockSuf').textContent = c.count >= 3 ? '개' : '/3';
-  $('dockBtn').disabled = !(c.count >= 3);
-  $('dockLabel').textContent = c.count >= 3 ? '공종 · 견적 열림' : '공종';
-  $('gcount').textContent = c.count >= 3 ? c.count + '개' : c.count + '/3';
-  $('pbarFill').style.width = Math.min(100, (c.count / 3) * 100) + '%';
-  var unlocked = c.count >= 3 || c.big;
-  $('s3next').disabled = !(c.count >= 3);
-  $('s3note').textContent = c.count >= 3
-    ? '상세 견적이 열렸습니다. 언제든 공종을 바꿔 다시 계산할 수 있어요.'
-    : (c.big ? '상담으로 이어가실 수 있어요' : '3개 공종을 고르면 상세 내역이 열립니다');
-  $('gcta').hidden = !(c.count >= 3 || S.notice);
-  $('tnote').textContent = c.count >= 3
-    ? '3개 이상 선택되어 상세 금액이 열렸어요. 4공종 −5만 · 5공종 이상 −10만원 현장비 감면이 적용됩니다.'
-    : '최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다 (현재 ' + c.count + '개 선택됨).';
-
-  var lb = '';
-  if(c.big){
-    lb = '<div class="bigbox"><h3>규모가 큰 작업이라 담당 부장님과 바로 상담이 가능합니다</h3>' +
-      '<p>선택하신 2개 공종만으로도 상담을 바로 진행할 수 있어요. 남은 범위는 실측 때 함께 정리해 드립니다.</p>' +
-      '<div class="btnrow"><a class="btn btn-teal" href="' + smsHref(false) + '" id="bigSms">💬 문자로 상담</a>' +
-      '<a class="btn btn-primary" href="tel:010-3033-0629" id="bigCall">📞 바로 전화</a></div></div>';
-  } else if(c.count > 0 && c.count < 3){
-    lb = '<div class="locks"><span class="lk">🔒</span><div>최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다.<br><b>현재 ' + c.count + '개 선택됨</b> · ' + (3 - c.count) + '개만 더 고르시면 모든 금액이 열립니다.</div></div>';
-  }
-  $('lockbox').innerHTML = lb;
-  if($('bigSms')) $('bigSms').addEventListener('click', function(){ openModal(); });
-  if($('bigCall')) $('bigCall').addEventListener('click', function(){ openModal(); });
+  $('dockSuf').textContent = '개';
+  $('dockBtn').disabled = !canGo;
+  $('dockBtn').textContent = canGo ? c.count + '개 선택 · 상세 견적 보기 →' : '상세 견적 보기 →';
+  $('dockLabel').textContent = '공종';
+  $('gcount').textContent = c.count + '개';
+  $('pbarFill').style.width = Math.min(100, (c.count / total) * 100) + '%';
+  $('s3next').disabled = !canGo;
+  $('s3next').textContent = canGo ? c.count + '개 선택 · 상세 견적 보기 →' : '상세 견적 보기';
+  $('s3note').textContent = canGo
+    ? '선택한 공종으로 상세 견적을 바로 계산합니다.'
+    : '공종을 고르면 상세 내역이 열립니다. 1개만 골라도 됩니다.';
+  $('gcta').hidden = !(canGo || S.notice);
+  $('tnote').textContent = canGo
+    ? '1개만 골라도 상세 견적이 열립니다. 4공종 −5만 · 5공종 이상 −10만 원 현장 기본비 감면이 적용돼요.'
+    : '필요한 공종을 하나만 골라도 바로 상세 견적이 열립니다.';
 }
 
 /* ---------- 가이드 요미 ---------- */
 function renderGuide(){
   var c = calc();
-  var showCta = (c.count >= 3) || !!S.notice;
-  $('gcta').hidden = !showCta;
-  $('gcta').disabled = !(c.count >= 3);
-  $('gcta').textContent = (c.count >= 3) ? '상세 견적 보기 →' : '상세 견적 보기 (' + c.count + '/3)';
-  $('gcount').textContent = c.count >= 3 ? c.count + '개' : c.count + '/3';
+  var canGo = c.count >= 1;
+  $('gcta').hidden = !(canGo || !!S.notice);
+  $('gcta').disabled = !canGo;
+  $('gcta').textContent = canGo ? c.count + '개 선택 · 상세 견적 보기 →' : '상세 견적 보기 →';
+  $('gcount').textContent = c.count + '개';
   $('gtoggle').classList.toggle('hasq', !!S.current);
 
   var ids = c.rows.map(function(r){ return r.id; }).join(',');
   var key = S.current ? ('q:' + S.current.q.id)
     : (S.notice ? ('notice:' + c.count + ':' + ids)
-    : (c.big ? 'big' : (c.count > 0 ? ('rec:' + c.count + ':' + ids) : 'idle')));
+    : (c.count > 0 ? ('rec:' + c.count + ':' + ids) : 'idle'));
 
   if(S.current){
     if(key !== S._guideKey){
@@ -1418,32 +1436,25 @@ function renderGuide(){
     $('gclear').hidden = false;
   } else if(S.notice){
     $('gtext').textContent = '좋아요! 담은 공종 반영했어요.';
-    $('gsub').textContent = c.count >= 3
-      ? '아래에서 다른 공사도 더 고르실 수 있고, 다 고르셨으면 상세 견적을 확인해 보세요!'
-      : '아래에서 다른 공사도 더 고르실 수 있어요. 3개부터 상세 견적이 열립니다!';
+    $('gsub').textContent = '아래에서 더 고르셔도 되고, 다 고르셨으면 상세 견적을 확인해 보세요!';
     $('gclear').hidden = true;
     if(key !== S._guideKey){
-      var r0 = c.count < 3 ? recommend(c) : [];
+      var r0 = recommend(c);
       $('gcards').innerHTML = r0.length ? recsHTML(r0) : '';
       bindRecs();
     }
-  } else if(c.big){
-    $('gtext').textContent = '규모가 큰 작업이라 바로 상담이 가능해요';
-    $('gsub').textContent = '아래 문자·전화 버튼으로 부장님께 바로 연결됩니다.';
-    $('gclear').hidden = true;
-    if(key !== S._guideKey){ $('gcards').innerHTML = ''; }
-  } else if(c.count > 0 && c.count < 3){
+  } else if(c.count > 0){
     var recs = recommend(c);
-    $('gtext').textContent = (3 - c.count) + '개만 더 고르시면 상세 내역이 열려요';
-    $('gsub').textContent = '같이 하면 현장 기본비가 한 번만 들어갑니다.';
+    $('gtext').textContent = '지금 고르신 ' + c.count + '개 공종으로 바로 상세 견적을 볼 수 있어요';
+    $('gsub').textContent = '같이 하면 현장 기본비가 한 번만 들어요. 아래에서 더 담아 보세요.';
     $('gclear').hidden = true;
     if(key !== S._guideKey){
       $('gcards').innerHTML = recsHTML(recs);
       bindRecs();
     }
   } else {
-    $('gtext').textContent = c.count >= 3 ? '좋아요, 이제 상세 견적을 열어 볼까요?' : '필요한 공종을 골라 주세요. 같이 하면 좋은 공정도 알려 드릴게요.';
-    $('gsub').textContent = c.count >= 3 ? '선택한 공종과 수량으로 바로 계산했어요.' : '';
+    $('gtext').textContent = '필요한 공종을 골라 주세요. 같이 하면 좋은 공정도 알려 드릴게요.';
+    $('gsub').textContent = '1개만 골라도 바로 상세 견적이 열립니다.';
     $('gclear').hidden = true;
     if(key !== S._guideKey){ $('gcards').innerHTML = ''; }
   }
@@ -1574,45 +1585,53 @@ function renderQuote(){
   ensureQno();
   $('qno').textContent = S.qno;
   $('qmeta').textContent = metaLine();
-  $('qsub').textContent = (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') + ' · 공급가 기준 · 부가세 별도';
+  $('qsub').textContent = (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') + ' · 공급가 기준 · 부가세 별도 · 전용(실평) 기준 · 단가 2026.12';
 
   var html = '';
   html += '<div class="sheet-top"><img class="lg" src="/quote/designlim-logo.png" alt="DESIGN LIM"><span class="stitle">부분공사 예비 견적서</span></div>';
 
+  /** 표시는 만 원 단위 약·범위 표기 (계산은 내부 원단위 그대로) */
+  if(c.tradesTotal < 1500000){
+    html += '<div class="minbadge"><span class="mbi">ⓘ</span><div><b>최소 시공금액 안내:</b> 150만 원 미만 소규모 공사는 기본 보양·운반·출장비 기준으로 최소 시공금액이 적용될 수 있어요.</div></div>';
+  }
+
   c.rows.forEach(function(r){
     html += '<details class="qtr"' + (c.rows.length <= 4 ? ' open' : '') + '><summary>' +
       '<span class="t">' + r.emoji + ' ' + r.name + (r.via ? ' <span class="yomi-tag">요미 추천</span>' : '') + '</span>' +
-      '<span class="s n">' + fmt(r.amount) + '원</span><span class="cv">▼</span></summary><div class="rows">';
+      '<span class="s n">' + approx(r.amount) + '</span><span class="cv">▼</span></summary><div class="rows">';
     html += '<div class="qrow head"><span class="qn">품목</span><span class="qq">수량</span><span class="qp">단가</span><span class="qa">금액</span></div>';
     r.lines.forEach(function(ln){
+      var plab = ln.plab || priceLabel(ln.price);
       html += '<div class="qrow' + (ln.adj ? ' adj' : '') + '">' +
         '<span class="qn"><b>' + esc(ln.name) + '</b>' + (ln.spec ? '<small>' + esc(ln.spec) + '</small>' : '') + '</span>' +
         '<span class="qq n">' + (ln.qty !== '' ? fmt(ln.qty) + ' ' + esc(ln.unit) : '') + '</span>' +
-        '<span class="qp n">' + (ln.price ? fmt(ln.price) + '원' : '') + '</span>' +
-        '<span class="qa n">' + (ln.amount < 0 ? '-' : '') + fmt(Math.abs(ln.amount)) + '원</span></div>';
+        '<span class="qp n">' + (plab || '') + '</span>' +
+        '<span class="qa n">' + approx(ln.amount) + '</span></div>';
     });
     html += '</div></details>';
   });
 
   html += '<div class="totals">';
-  html += '<div class="trow"><span>공사비 합계</span><b class="n">' + fmt(c.tradesTotal) + '원</b></div>';
-  html += '<div class="trow"><span>현장 기본비 (보양·운반·정리)</span><b class="n">' + fmt(c.site) + '원</b></div>';
+  html += '<div class="trow"><span>공사비 합계</span><b class="n">' + approx(c.tradesTotal) + '</b></div>';
+  html += '<div class="trow"><span>현장 기본비 (보양·운반·정리)</span><b class="n">' + approx(c.site) + '</b></div>';
   if(c.discount > 0){
-    html += '<div class="trow disc"><span>패키지 현장비 감면 (' + c.count + '공종)</span><b class="n">-' + fmt(c.discount) + '원</b></div>';
+    html += '<div class="trow disc"><span>패키지 현장비 감면 (' + c.count + '공종)</span><b class="n">' + approx(-c.discount) + '</b></div>';
   }
   if(c.minAdj > 0){
-    html += '<div class="trow min"><span>최소 시공금액 보정</span><b class="n">+' + fmt(c.minAdj) + '원</b></div>';
+    html += '<div class="trow min"><span>최소 시공금액 보정</span><b class="n">+' + approx(c.minAdj) + '</b></div>';
   }
-  html += '<div class="trow sep supply"><span>공급가액</span><b class="n">' + fmt(c.supply) + '원</b></div>';
-  html += '<div class="trow vat"><span>부가세 10%</span><b class="n">' + fmt(c.vat) + '원</b></div>';
+  html += '<div class="trow sep supply"><span>공급가액</span><b class="n">' + approx(c.supply) + '</b></div>';
+  html += '<div class="trow vat"><span>부가세 10%</span><b class="n">' + approx(c.vat) + '</b></div>';
   html += '</div>';
-  html += '<div class="banner"><span>합계 (VAT 포함)</span><b class="n">' + fmt(c.total) + '원</b></div>';
+  html += '<div class="banner"><div class="bl"><span>합계 (VAT 포함)</span><small>실측 전 공급가 ' + approxPair(c.low, c.high) + ' 원</small></div>' +
+    '<b class="n">' + approx(c.total) + ' 원</b></div>';
   html += '<div class="qfoot">' + esc(metaLine()) + ' — ' + (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') +
-    '<br>현장 실측과 자재 선택에 따라 달라질 수 있습니다. 철거·폐기물·양중은 현장 조건에 따라 별도 협의합니다.</div>';
+    '<br>현장 실측과 자재 선택에 따라 달라질 수 있습니다. 철거·폐기물·양중은 현장 조건에 따라 별도 협의합니다.' +
+    '<br>단가 기준일 2026.12 · 표시 금액은 만 원 단위 약·범위 표기(내부 계산은 원단위).</div>';
 
   $('sheet').innerHTML = html;
   $('smsBtn').href = smsHref(true);
-  $('fineprint').textContent = '문자에는 현장 상태·일정·평수와 선택한 공종' + (c.count >= 3 ? ', 예상 금액' : '') + '이 자동으로 들어갑니다. 이름·전화번호는 받지 않습니다.';
+  $('fineprint').textContent = '문자에는 현장 상태·일정·평수와 선택한 공종, 예상 금액이 자동으로 들어갑니다. 이름·전화번호는 받지 않습니다.';
 }
 
 function summaryTrades(){
@@ -1626,10 +1645,10 @@ function smsBody(withPrice){
   lines.push('[디자인림 부분공사] ' + S.qno);
   lines.push(metaLine());
   lines.push(summaryTrades());
-  if(withPrice && c.count >= 3){
-    lines.push('공급가 ' + fmt(c.supply) + '원 (VAT 별도)');
+  if(withPrice && c.count >= 1){
+    lines.push('공급가 ' + approx(c.supply) + ' 원 (VAT 별도)');
   } else {
-    lines.push('규모가 큰 작업이라 상담을 요청드립니다.');
+    lines.push('상담을 요청드립니다.');
   }
   if(S.contract === 'before') lines.push('실측 동행 문의드립니다.');
   if(S.site === 'busy') lines.push('영업·거주 중이라 작업 시간 협의가 필요합니다.');
