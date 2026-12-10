@@ -87,10 +87,11 @@
     zoomTo(z * (e.deltaY > 0 ? 0.9 : 1.12), e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 
-  var drag = null;
+  var drag = null, suppressClick = false;
   wrap.addEventListener("pointerdown", function (e) {
     if (e.target.closest(".pin") || e.target.closest(".zbtn")) return;
-    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0 };
+    suppressClick = false;
     wrap.classList.add("grabbing");
     try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
   });
@@ -98,6 +99,8 @@
     if (!drag) return;
     tx = drag.tx + (e.clientX - drag.x);
     ty = drag.ty + (e.clientY - drag.y);
+    drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
+    if (drag.moved > 6) suppressClick = true;
     paint();
   });
   function endDrag() { if (!drag) return; drag = null; wrap.classList.remove("grabbing"); }
@@ -244,10 +247,25 @@
       p.classList.toggle("dim", selected !== "all" && !inSel);
       p.classList.toggle("active", selected !== "all" && inSel);
     });
+    $$(".mapsvg .dist").forEach(function (d) {
+      var rid = d.dataset.region;
+      d.classList.toggle("on", selected !== "all" && rid === selected);
+      d.classList.toggle("dim", selected !== "all" && rid !== selected);
+    });
     $$(".rtab").forEach(function (b) {
       var on = b.dataset.region === selected;
       b.classList.toggle("on", on);
       b.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  /* 지도 블록을 눌러도 그 지역으로 선택 */
+  var mapSvg = $(".mapsvg");
+  if (mapSvg) {
+    mapSvg.addEventListener("click", function (e) {
+      var d = e.target.closest(".dist[data-region]");
+      if (!d || suppressClick) return;
+      selectRegion(d.dataset.region);
     });
   }
 
@@ -496,7 +514,8 @@
   if (cw < 640) {
     // 좁은 화면: 서울~이천 축이 한 번에 보이도록 살짝 당겨서 시작
     z = Math.min(ZMAX, Math.max(1.5, 0.5 / k));
-    tx = cw / 2 - 300 * k * z; ty = ch / 2 - 342 * k * z;
+    var vx = (DATA.view && DATA.view.x) || 300, vy = (DATA.view && DATA.view.y) || 342;
+    tx = cw / 2 - vx * k * z; ty = ch / 2 - vy * k * z;
   } else {
     z = 1; tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2;
   }
