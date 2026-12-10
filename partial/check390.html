@@ -14,7 +14,10 @@
 <div class="rig">
   <div>
     <p class="lbl">iPhone 390 x 844</p>
-    <iframe class="dev" id="dev" src="/partial/?cb=390b" title="390"></iframe>
+    <iframe class="dev" id="dev" title="390"></iframe>
   </div>
 </div>
+<script>
+  document.getElementById('dev').src = '/partial/?cb=' + Date.now();
+</script>
 </body></html>
