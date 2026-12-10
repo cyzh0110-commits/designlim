@@ -268,6 +268,7 @@
   .extra{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;color:var(--ink-soft);background:var(--surface);transition:all .2s}
   .extra.on{border-style:solid;border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink)}
   .extra .pr{color:var(--muted);font-weight:600}
+  .extra.off{opacity:.42;cursor:not-allowed}
   .yomi-tag{font-size:9.5px;font-weight:800;color:#8A5B00;background:#FFF0BF;border-radius:999px;padding:2px 6px;margin-left:2px;white-space:nowrap}
   .tnote2{font-size:11px;color:var(--muted);margin:-8px 0 14px;line-height:1.6}
   .tnote2 b{color:var(--ink-soft);font-weight:700}
@@ -471,7 +472,7 @@
     <div class="q2grp">
       <div class="q2head"><b>4. 면적</b><span>바닥 실평 기준 · 잘 모르셔도 됩니다</span></div>
       <div class="area-box">
-        <label class="area-in"><input type="number" id="areaInput" min="3" max="200" inputmode="numeric" value="10" aria-label="실평 면적"><span>평</span></label>
+        <label class="area-in"><input type="number" id="areaInput" min="1" max="200" inputmode="numeric" value="10" aria-label="실평 면적"><span>평</span></label>
         <span class="area-sqm" id="areaSqm">약 33㎡</span>
       </div>
       <div class="chips" id="areaChips" style="margin-top:10px">
@@ -604,7 +605,7 @@
 var CAT = {
   siteFee: 156000,
   minSupply: 1500000,
-  tradeMin: 330000,
+  pumDefault: 250000,      /* 직종 1품 하한 기본값(원가, ×1.1 전) — 공급가 330,000 */
   bigCase: 3000000,
   discounts: [{n:5, amt:100000}, {n:4, amt:50000}],
   types: {
@@ -621,7 +622,7 @@ var CAT = {
             {k:'open1', mat:'stone', label:'경량 석고 1P · 오픈 개구부', spec:'경량 스터드 + 석고 1겹 · 사각 개구부 · 도어 없음 · 높이 2.8m', price:141100},
             {k:'glass', mat:'glass', label:'유리 칸막이 10mm', spec:'10mm 강화유리 + 알루미늄 프레임 · 높이 2.4m', price:462000}
           ],
-          itemMin:{amt:822000, label:'3m 이하 최소 시공'},
+          pum:622727, pumLabel:'3m 이하 최소 시공 (기술자 1일)',
           extras:[
             {k:'abs', mat:'stone', label:'ABS 도어', spec:'도어 + 문틀 포함', price:396000, unit:'개', qty:1},
             {k:'shelf', mat:'stone', label:'벽선반 (목공 진열선반)', spec:'현장 제작·설치 · 1개소', price:168000, unit:'개소', qty:1},
@@ -648,8 +649,8 @@ var CAT = {
           qtyLabel:'바닥 면적', unit:'평',
           items:[
             {k:'deco', label:'데코타일 3T', spec:'LX 에코노급 · 본드·시공 포함', price:66000, qd:'area'},
-            {k:'sheet3', label:'장판 3T', spec:'상업용 3T', price:55500, qd:'area'},
-            {k:'sheet45', label:'장판 4.5T', spec:'상업용 4.5T', price:99200, qd:'area'},
+            {k:'sheet3', label:'장판 3T', spec:'상업용 3T · 로스 미포함', price:61100, qd:'area'},
+            {k:'sheet45', label:'장판 4.5T', spec:'상업용 4.5T', price:109100, qd:'area'},
             {k:'epoxy', label:'에폭시 코팅', spec:'바탕 정리 + 2회 코팅', price:108000, qd:'area'},
             {k:'lining', label:'에폭시 라이닝', spec:'구배 + 배수 대응', price:156000, qd:'area'}
           ],
@@ -664,17 +665,18 @@ var CAT = {
         {
           id:'elec', emoji:'💡', name:'전기·조명', desc:'조명·콘센트·배선',
           qtyLabel:'수량', unit:'m',
+          pum:350000,                       /* 전공 1품 35만 */
           items:[
-            {k:'rail', label:'레일 조명', spec:'레일 + 스포트 기본', price:18500, ql:'레일 길이', unit:'m', qd:10},
-            {k:'t7', label:'T7 라인', spec:'T7 라인조명', price:19800, ql:'T7 길이', unit:'m', qd:10},
-            {k:'cone', label:'콘센트 신설', spec:'노출 배선 기준', price:132000, ql:'개소', unit:'개소', qd:4},
-            {k:'rewire', label:'전체 재배선', spec:'배선 전면 교체', price:324000, ql:'면적', unit:'평', qd:'area'}
+            {k:'rail', label:'레일 조명', spec:'LED 레일 + 스포트 1개/m + 결선·시험', m:8000, l:6000, price:18500, ql:'레일 길이', unit:'m', qd:10},
+            {k:'t7', label:'T7 라인', spec:'T7 라인조명 + 결선·시험', m:9000, l:6000, price:19800, ql:'T7 길이', unit:'m', qd:10},
+            {k:'cone', label:'콘센트 신설', spec:'노출 배선 기준', l:100000, price:132000, ql:'개소', unit:'개소', qd:4},
+            {k:'rewire', label:'전체 재배선 (분전반 포함)', spec:'분전반 96만 + 평당 26.4만 · 분전반 교체와 함께 고를 수 없어요', l:200000, fx:727272.73, fxLabel:'분전반 (재배선 포함)', price:264000, plab:'평당 26.4만', ql:'면적', unit:'평', qd:'area'}
           ],
+          link:[{k:'spot', for:['rail'], label:'스포트 수량', unit:'개', m:25000, l:8000, price:43600, plab:'4~5만'}],
           extras:[
-            {k:'spot', label:'스포트 10개', spec:'레일용 스포트', price:436000, unit:'세트', qty:1},
-            {k:'wire', label:'결선·시험', spec:'분전반 결선 + 시험', price:132000, unit:'식', qty:1},
-            {k:'panelR', label:'분전반 교체', spec:'노후 분전반', price:960000, unit:'식', qty:1},
-            {k:'panelA', label:'분전반 증설', spec:'회로 증설', price:1800000, unit:'식', qty:1}
+            {k:'wire', label:'결선·시험', spec:'분전반 결선 + 시험 · 조명 선택 시 자동', l:100000, price:132000, unit:'식', qty:1, auto:['rail','t7']},
+            {k:'panelR', label:'분전반 교체', spec:'노후 분전반 · 재배선과 중복 불가', l:727272.73, price:960000, unit:'식', qty:1, notWith:['rewire']},
+            {k:'panelA', label:'분전반 증설', spec:'회로 증설 · 재배선과 중복 불가', l:1363636.36, price:1800000, unit:'식', qty:1, notWith:['rewire']}
           ],
           qs:[
             {id:'c_e1', text:'조명·전기를 하면 마감도 같이 볼까요?', sub:'배선을 새로 깔면 벽·천장 보수가 필요해요',
@@ -718,6 +720,7 @@ var CAT = {
         {
           id:'paper', emoji:'📜', name:'도배', desc:'벽·천장 도배',
           qtyLabel:'도배 면적', unit:'실평',
+          pum:280000,                       /* 도배공 1품 28만 */
           items:[
             {k:'hapji', label:'합지', spec:'실평당 · 벽+천장', price:89000, qd:'area'},
             {k:'silk', label:'실크', spec:'실평당 · 벽+천장', price:126500, qd:'area'},
@@ -733,8 +736,9 @@ var CAT = {
         {
           id:'film', emoji:'🪞', name:'필름', desc:'문·몰딩·카운터',
           qtyLabel:'수량', unit:'세트',
+          pum:270000, filmMin:500000, filmBulk:290000,   /* 필름 1품 27만 · 정책 하한 50만 · 물량 세트당 29만 */
           items:[
-            {k:'door', label:'문+문틀 세트', spec:'인테리어 필름', price:180000, ql:'문 세트', unit:'세트', qd:2},
+            {k:'door', label:'문+문틀 세트', spec:'인테리어 필름 · 자재 + 시공', m:69500, l:121500, price:252100, plab:'22~29만', ql:'문 세트', unit:'세트', qd:2},
             {k:'base', label:'걸레받이·몰딩', spec:'m당', price:16800, ql:'길이', unit:'m', qd:20},
             {k:'counter', label:'카운터 면', spec:'㎡당', price:38400, ql:'면적', unit:'㎡', qd:6}
           ],
@@ -746,6 +750,7 @@ var CAT = {
         {
           id:'tile', emoji:'🧱', name:'타일·방수', desc:'주방·매장 바닥 타일',
           qtyLabel:'면적', unit:'평',
+          pum:325000,                       /* 타일공 1품 32.5만 */
           items:[
             {k:'kitchen', label:'주방 바닥 타일', spec:'300각 · 줄눈 포함', price:155000, qd:'area'},
             {k:'store', label:'매장 바닥 타일', spec:'600각 포세린 · 줄눈 포함', price:185000, qd:'area'},
@@ -820,6 +825,7 @@ var CAT = {
         {
           id:'paper', emoji:'📜', name:'도배', desc:'벽·천장 도배',
           qtyLabel:'도배 면적', unit:'실평',
+          pum:280000,
           items:[
             {k:'hapji', label:'합지', spec:'실평당 · 벽+천장', price:89000, qd:'area'},
             {k:'silk', label:'실크', spec:'실평당 · 벽+천장', price:126500, qd:'area'}
@@ -835,8 +841,8 @@ var CAT = {
           qtyLabel:'바닥 면적', unit:'평',
           items:[
             {k:'s22', label:'장판 2.2T', spec:'주거용 2.2T', price:52800, qd:'area'},
-            {k:'s3', label:'장판 3T', spec:'주거용 3T', price:55500, qd:'area'},
-            {k:'s45', label:'장판 4.5T', spec:'주거용 4.5T', price:99200, qd:'area'}
+            {k:'s3', label:'장판 3T', spec:'주거용 3T · 로스 미포함', price:61100, qd:'area'},
+            {k:'s45', label:'장판 4.5T', spec:'주거용 4.5T', price:109100, qd:'area'}
           ],
           extras:[
             {k:'demo', label:'장판 철거', spec:'철거 + 폐기물', price:5000, unit:'평', qtyArea:true},
@@ -850,8 +856,9 @@ var CAT = {
         {
           id:'film', emoji:'🪞', name:'필름', desc:'문·문틀·싱크대 리폼',
           qtyLabel:'수량', unit:'세트',
+          pum:270000, filmMin:500000, filmBulk:290000,
           items:[
-            {k:'door', label:'문+문틀 세트', spec:'인테리어 필름', price:180000, ql:'문 세트', unit:'세트', qd:3},
+            {k:'door', label:'문+문틀 세트', spec:'인테리어 필름 · 자재 + 시공', m:69500, l:121500, price:252100, plab:'22~29만', ql:'문 세트', unit:'세트', qd:3},
             {k:'sink', label:'싱크대 리폼', spec:'m당', price:160000, ql:'길이', unit:'m', qd:2.4}
           ],
           qs:[
@@ -862,6 +869,7 @@ var CAT = {
         {
           id:'light', emoji:'💡', name:'조명·스위치', desc:'다운라이트·방등·시스템등',
           qtyLabel:'수량', unit:'개',
+          pum:350000,                       /* 전공 1품 35만 */
           items:[
             {k:'down', label:'다운라이트 교체', spec:'기존 자리 교체', price:20000, ql:'개수', unit:'개', qd:8},
             {k:'room', label:'방등', spec:'LED 방등', price:55000, ql:'개수', unit:'개', qd:3},
@@ -893,7 +901,7 @@ var CAT = {
             {k:'open1', mat:'stone', label:'경량 석고 1P · 오픈 개구부', spec:'경량 스터드 + 석고 1겹 · 사각 개구부 · 도어 없음 · 높이 2.8m', price:141100},
             {k:'glass', mat:'glass', label:'유리 칸막이 10mm', spec:'10mm 강화유리 + 알루미늄 프레임 · 높이 2.4m', price:462000}
           ],
-          itemMin:{amt:822000, label:'3m 이하 최소 시공'},
+          pum:622727, pumLabel:'3m 이하 최소 시공 (기술자 1일)',
           extras:[
             {k:'abs', mat:'stone', label:'ABS 도어', spec:'도어 + 문틀 포함', price:396000, unit:'개', qty:1},
             {k:'shelf', mat:'stone', label:'벽선반 (목공 진열선반)', spec:'현장 제작·설치 · 1개소', price:168000, unit:'개소', qty:1},
@@ -931,6 +939,7 @@ var S = {
 
 function $(id){ return document.getElementById(id); }
 function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function fmtQ(n){ n = Number(n) || 0; return (Math.abs(n - Math.round(n)) < 0.05) ? fmt(n) : Number(n).toFixed(1); }
 function man(n){ return (Math.round(n/10000)).toLocaleString('ko-KR') + '만'; }
 /* 표시용 — 만 원/천 원 단위 약 표기 (계산 로직에는 쓰지 않음) */
 function approx(n){
@@ -943,6 +952,7 @@ function approxPair(a, b){ return approx(a) + '~' + approx(b).replace('약 ', ''
 /* 단가 범위 표기 — 1원 단위·÷1.2 역산 차단용 (숫자 자체는 그대로, 표시만) */
 var PR = {
   141100:'13~16만', 169700:'16~20만', 462000:'42~55만', 396000:'35~45만',
+  61100:'6~7만', 109100:'10~12만', 252100:'22~29만', 43600:'4~5만', 264000:'평당 26.4만',
   66000:'6~7만', 55500:'약 5.5만', 99200:'9~11만', 108000:'10~11만', 156000:'15~17만',
   25000:'2~3만', 18500:'1.5~2.5만', 19800:'1.8~2.2만', 132000:'12~16만', 324000:'28~36만',
   436000:'42~46만', 960000:'80~110만', 1800000:'150~220만',
@@ -1000,59 +1010,135 @@ function setGuideOpen(open){
 }
 
 /* ---------- 상태 초기화 & 계산 ---------- */
+/* 5평 미만 소형 공간: 바닥에 비해 벽이 커서 계수(도배 7.8㎡/평 · 도장 5.5㎡/평)가
+   벽 면적을 절반 이하로 잡는다. 정사각형·층고 2.7m 가정으로 둘레×층고 보정. */
+function smallArea(){
+  if(!(S.area > 0) || S.area >= 5) return null;
+  var fl = S.area * 3.3058;
+  return {floor:fl, wall:4 * Math.sqrt(fl) * 2.7};
+}
 function qtyDefault(t, item){
   var q = item.qd;
-  if(q === 'area') return S.area;
-  if(q === 'wall') return Math.max(10, Math.round(S.area * 5.5));
+  if(q === 'area'){
+    if(t.id === 'paper'){ var s = smallArea(); if(s) return Math.round(((s.wall + s.floor) / 7.8) * 10) / 10; }
+    return S.area;
+  }
+  if(q === 'wall'){
+    var w = smallArea();
+    if(w) return Math.round(w.wall);
+    return Math.max(10, Math.round(S.area * 5.5));
+  }
   if(typeof q === 'number') return q;
   return t.qtyDef || 1;
 }
+function itemOf(t, k){
+  if(!t || !t.items) return null;
+  for(var i=0;i<t.items.length;i++){ if(t.items[i].k === k) return t.items[i]; }
+  return null;
+}
+function rawMat(it){ return it.m || 0; }
+function rawLab(it){ return (it.l == null) ? (it.price || 0) / 1.32 : it.l; }
+function pum11(t){ return (t.pum || CAT.pumDefault) * 1.1; }
+function r100(n){ return Math.round(n / 100) * 100; }
+function linkedQtyOf(t, st, lk){
+  st.lq = st.lq || {};
+  if(!(st.lqManual && st.lqManual[lk.k])){
+    st.lq[lk.k] = Math.max(1, Math.round(Number(st.qty) || 0));
+  }
+  return Number(st.lq[lk.k]) || 0;
+}
 
+/* 일당제 계산식
+   공종 직접원가 = Σ(자재 × 1.1) + max( Σ(단위노무 × 1.1), 직종 1품 × 1.1 )
+   공종 공급가   = 직접원가 × 1.2
+   ─ 소량이면 1품(기술자 1일)이 이기고, 물량이 많아지면 물량이 이긴다.
+   ─ 1품이 이길 때 그 차액을 '소량 시공 최소 작업비 (기술자 1일)' 줄로 보여 준다. */
 function calcTrade(t){
   var st = S.trades[t.id];
   if(!st || !st.on) return null;
-  var item = null;
-  for(var i=0;i<t.items.length;i++){ if(t.items[i].k === st.primary) item = t.items[i]; }
-  if(!item) item = t.items[0];
+  var item = itemOf(t, st.primary) || t.items[0];
   var qty = t.fixed ? 1 : Number(st.qty || 0);
   if(!(qty > 0)) return null;
 
-  var lines = [], amount = 0;
-  var base = Math.round(item.price * (t.fixed ? 1 : qty));
-  amount = base;
-  lines.push({name:t.name, spec:item.spec, qty:(t.fixed ? 1 : qty), unit:(item.unit || t.unit), price:item.price, plab:priceLabel(item.price), amount:base});
+  var lines = [], mat = 0, lab = 0;
 
-  if(t.itemMin && base < t.itemMin.amt){
-    var add = t.itemMin.amt - base;
-    lines.push({name:'최소 시공 적용', spec:t.itemMin.label, qty:'', unit:'', price:'', amount:add, adj:true});
-    amount = t.itemMin.amt;
-  }
-  if(t.mods){
-    for(var m=0;m<t.mods.length;m++){
-      var md = t.mods[m];
-      if(st.mods && st.mods[md.k]){
-        var before = amount;
-        amount = Math.round(amount * md.mult);
-        lines.push({name:md.label, spec:'면적 조정', qty:'', unit:'', price:'', amount:(amount-before), adj:true});
-      }
+  function addItem(it, q, nameOverride, specOverride){
+    var m = rawMat(it), l = rawLab(it);
+    mat += m * q * 1.1;
+    lab += l * q * 1.1;
+    lines.push({name:(nameOverride || it.label), spec:(specOverride || it.spec), qty:q,
+                unit:(it.unit || t.unit), price:it.price, plab:(it.plab || priceLabel(it.price)),
+                amount:((m + l) * 1.1 * 1.2 * q)});
+    if(it.fx){
+      lab += it.fx * 1.1;
+      lines.push({name:it.fxLabel || '고정분', spec:'', qty:'', unit:'', price:'', plab:'',
+                  amount:(it.fx * 1.2)});
     }
   }
+
+  addItem(item, t.fixed ? 1 : qty);
+
+  if(t.link){
+    for(var li=0;li<t.link.length;li++){
+      var lk = t.link[li];
+      if(lk.for && lk.for.indexOf(item.k) < 0) continue;
+      var lq = linkedQtyOf(t, st, lk);
+      if(!(lq > 0)) continue;
+      addItem({label:lk.label, spec:(item.label + ' · 개당'), m:lk.m, l:lk.l, price:lk.price, plab:lk.plab, unit:lk.unit}, lq);
+    }
+  }
+
   if(t.extras){
     for(var x=0;x<t.extras.length;x++){
       var ex = t.extras[x];
-      if(st.extras && st.extras[ex.k]){
-        var q = extraQty(ex, t, st);
-        var a = Math.round(ex.price * q);
-        lines.push({name:ex.label, spec:ex.spec, qty:q, unit:(ex.unit||''), price:ex.price, plab:priceLabel(ex.price), amount:a});
-        amount += a;
+      if(!(st.extras && st.extras[ex.k])) continue;
+      if(ex.notWith && ex.notWith.indexOf(item.k) >= 0) continue;
+      var eq = extraQty(ex, t, st);
+      var em = rawMat(ex), el = rawLab(ex);
+      mat += em * eq * 1.1;
+      lab += el * eq * 1.1;
+      lines.push({name:ex.label, spec:ex.spec, qty:eq, unit:(ex.unit || ''), price:ex.price,
+                  plab:(ex.plab || priceLabel(ex.price)), amount:((em + el) * 1.1 * 1.2 * eq)});
+    }
+  }
+
+  var amount = (mat + lab) * 1.2;
+  var labEff = lab;
+
+  if(t.mods){
+    for(var m2=0;m2<t.mods.length;m2++){
+      var md = t.mods[m2];
+      if(st.mods && st.mods[md.k]){
+        var before = amount;
+        amount = amount * md.mult;
+        labEff = labEff * md.mult;
+        lines.push({name:md.label, spec:'면적 조정', qty:'', unit:'', price:'', plab:'', amount:(amount - before), adj:true});
       }
     }
   }
-  if(amount < CAT.tradeMin){
-    lines.push({name:'공종 최소금액 적용', spec:'1품 기준', qty:'', unit:'', price:'', amount:(CAT.tradeMin - amount), adj:true});
-    amount = CAT.tradeMin;
+
+  var fl = pum11(t);
+  if(labEff < fl - 0.5){
+    var addPum = (fl - labEff) * 1.2;
+    amount += addPum;
+    lines.push({name:(t.pumLabel || '소량 시공 최소 작업비 (기술자 1일)'),
+                spec:'기술자 1일 기준 최소 작업비', qty:'', unit:'', price:'', plab:'',
+                amount:addPum, adj:true});
   }
-  return {id:t.id, name:t.name, emoji:t.emoji, lines:lines, amount:amount, via:!!st.via};
+
+  if(t.filmMin && item.k === 'door'){
+    var bulk = (qty >= 3);
+    var policy = bulk ? (t.filmBulk * qty) : t.filmMin;
+    if(amount < policy){
+      var addPol = policy - amount;
+      lines.push({name:(bulk ? '물량 구간 하한 (세트당 29만)' : '소량 시공 최소 청구 (50만)'),
+                  spec:(bulk ? '보습학원 실적 기준' : '필름 최소 청구 정책'),
+                  qty:'', unit:'', price:'', plab:'', amount:addPol, adj:true});
+      amount = policy;
+    }
+  }
+
+  return {id:t.id, name:t.name, emoji:t.emoji, lines:lines, amount:r100(amount), via:!!st.via};
 }
 
 function calc(){
@@ -1235,6 +1321,17 @@ function renderTrades(){
       var ql = (item && item.ql) ? item.ql : t.qtyLabel;
       var un = (item && item.unit) ? item.unit : t.unit;
       html += '<div class="qline"><label>' + ql + '</label><input type="number" inputmode="decimal" data-act="qty" min="' + (t.qtyMin||1) + '" max="' + (t.qtyMax||100) + '" step="' + (t.qtyStep||1) + '" value="' + (st.qty || 0) + '"><u>' + un + '</u></div>';
+      if(t.link){
+        t.link.forEach(function(lk){
+          if(lk.for && lk.for.indexOf(item ? item.k : t.items[0].k) < 0) return;
+          var lq = linkedQtyOf(t, st, lk);
+          html += '<div class="qline"><label>' + lk.label + '</label><input type="number" inputmode="numeric" data-act="lqty" data-k="' + lk.k + '" min="0" max="60" step="1" value="' + lq + '"><u>' + (lk.unit || '개') + '</u></div>';
+          html += '<p class="hint" style="margin:6px 0 0">레일 1m당 1개가 기본입니다. 줄이거나 늘리실 수 있어요(하한 때문에 금액은 조금만 달라집니다).</p>';
+        });
+      }
+      if((t.id === 'paper' || (item && item.qd === 'wall')) && S.area > 0 && S.area < 5){
+        html += '<p class="hint" style="margin:6px 0 0">5평 미만은 벽 면적이 커서 둘레×층고(2.7m) 기준으로 보정했습니다. 직접 넣으셔도 됩니다.</p>';
+      }
     }
     if(t.extras && t.extras.length){
       html += '<div class="echips">';
@@ -1242,7 +1339,8 @@ function renderTrades(){
         if(ex.mat && ex.mat !== mat) return;
         var on = !!(st.extras && st.extras[ex.k]);
         var q = extraQty(ex, t, st);
-        html += '<button class="extra' + (on ? ' on' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '">' + (on ? '✓ ' : '+ ') + ex.label + (hideMoney ? '' : ' <span class="pr n">' + approx(ex.price * q) + '</span>') + '</button>';
+        var clash = !!(ex.notWith && ex.notWith.indexOf(st.primary || t.items[0].k) >= 0);
+        html += '<button class="extra' + (on ? ' on' : '') + (clash ? ' off' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '"' + (clash ? ' disabled aria-disabled="true"' : '') + ' title="' + (clash ? '재배선에 분전반이 포함되어 함께 고를 수 없습니다' : '') + '">' + (on ? '✓ ' : '+ ') + ex.label + (hideMoney ? '' : ' <span class="pr n">' + approx(ex.price * q) + '</span>') + '</button>';
       });
       html += '</div>';
     }
@@ -1293,8 +1391,12 @@ function bindTrades(){
           if(first) setPrimary(id, first.k);
           nextQuestionSoon();
         } else if(act === 'extra'){
+          var exDef = null;
+          if(def.extras){ for(var xe=0;xe<def.extras.length;xe++){ if(def.extras[xe].k === k) exDef = def.extras[xe]; } }
+          if(exDef && exDef.notWith && exDef.notWith.indexOf(st.primary || def.items[0].k) >= 0) return;
           st.extras = st.extras || {};
           st.extras[k] = !st.extras[k];
+          if(k === 'wire') st.autoWire = false;
         } else if(act === 'mod'){
           st.mods = st.mods || {};
           st.mods[k] = !st.mods[k];
@@ -1311,16 +1413,44 @@ function bindTrades(){
         var before = calc().count;
         st.qty = isFinite(v) ? Math.max(0, v) : 0;
         st.qtyManual = true;
+        if(def && def.link && !(st.lqManual && st.lqManual.spot)){
+          st.lq = st.lq || {};
+          st.lq.spot = Math.max(1, Math.round(st.qty));
+          var lqi = node.querySelector('input[data-act="lqty"][data-k="spot"]');
+          if(lqi) lqi.value = st.lq.spot;
+        }
         updateProgress();
         if(calc().count !== before) renderGuide();
-        var c = calc(), row = null;
-        for(var i=0;i<c.rows.length;i++){ if(c.rows[i].id === id) row = c.rows[i]; }
-        var am = node.querySelector('.tam');
-        if(row && am) am.textContent = approx(row.amount);
-        else if(!row && am) am.remove();
+        refreshTradeAmount(id);
       });
     }
+    var lq = node.querySelectorAll('input[data-act="lqty"]');
+    for(var z=0;z<lq.length;z++){
+      (function(inp){
+        inp.addEventListener('input', function(){
+          var st = S.trades[id];
+          if(!st) return;
+          var k = inp.getAttribute('data-k');
+          var v = Number(inp.value);
+          st.lq = st.lq || {}; st.lqManual = st.lqManual || {};
+          st.lq[k] = isFinite(v) ? Math.max(0, v) : 0;
+          st.lqManual[k] = true;
+          updateProgress();
+          refreshTradeAmount(id);
+        });
+      })(lq[z]);
+    }
   });
+}
+
+function refreshTradeAmount(id){
+  var c = calc(), row = null;
+  for(var i=0;i<c.rows.length;i++){ if(c.rows[i].id === id) row = c.rows[i]; }
+  var node = document.querySelector('.trade[data-id="' + id + '"]');
+  if(!node) return;
+  var am = node.querySelector('.tam');
+  if(row && am) am.textContent = approx(row.amount);
+  else if(!row && am) am.remove();
 }
 
 function selectTrade(id, opt){
@@ -1331,10 +1461,29 @@ function selectTrade(id, opt){
   S.trades[id] = {
     on:true, primary:(opt.primary || def.items[0].k),
     qty: def.fixed ? 1 : qtyDefault(def, item),
-    qtyManual:false, extras:{}, mods:{}, via:!!opt.via
+    qtyManual:false, extras:{}, mods:{}, lq:{}, lqManual:{}, via:!!opt.via
   };
   if(opt.via) S.yomiCount++;
+  autoOptions(def, S.trades[id], S.trades[id].primary);
   if(!opt.noAsk){ queueTrade(id, !!opt.front); }
+}
+
+/* 조명을 고르면 결선·시험을 같은 전공 작업으로 함께 담고(addon),
+   재배선을 고르면 분전반이 포함되어 있으므로 분전반 옵션을 비운다. */
+function autoOptions(def, st, primary){
+  if(!def || !st) return;
+  st.extras = st.extras || {};
+  if(def.id === 'elec'){
+    if(primary === 'rail' || primary === 't7'){ st.extras.wire = true; st.autoWire = true; }
+    else if(st.autoWire){ delete st.extras.wire; st.autoWire = false; }
+    if(primary === 'rewire'){ delete st.extras.panelR; delete st.extras.panelA; }
+  }
+  if(def.extras){
+    for(var i=0;i<def.extras.length;i++){
+      var ex = def.extras[i];
+      if(ex.notWith && ex.notWith.indexOf(primary) >= 0) delete st.extras[ex.k];
+    }
+  }
 }
 
 function queueTrade(tid, front){
@@ -1364,6 +1513,7 @@ function setPrimary(tid, k){
   var item = null;
   for(var i=0;i<def.items.length;i++){ if(def.items[i].k === k) item = def.items[i]; }
   if(item && !def.fixed){ st.qty = qtyDefault(def, item); st.qtyManual = false; }
+  autoOptions(def, st, k);
   if(before !== after){
     var restart = false;
     S.queue = S.queue.filter(function(x){ return x.tid !== tid; });
@@ -1610,7 +1760,7 @@ function renderQuote(){
       var plab = ln.plab || priceLabel(ln.price);
       html += '<div class="qrow' + (ln.adj ? ' adj' : '') + '">' +
         '<span class="qn"><b>' + esc(ln.name) + '</b>' + (ln.spec ? '<small>' + esc(ln.spec) + '</small>' : '') + '</span>' +
-        '<span class="qq n">' + (ln.qty !== '' ? fmt(ln.qty) + ' ' + esc(ln.unit) : '') + '</span>' +
+        '<span class="qq n">' + (ln.qty !== '' ? fmtQ(ln.qty) + ' ' + esc(ln.unit) : '') + '</span>' +
         '<span class="qp n">' + (plab || '') + '</span>' +
         '<span class="qa n">' + approx(ln.amount) + '</span></div>';
     });
@@ -1633,6 +1783,7 @@ function renderQuote(){
     '<b class="n">' + approx(c.total) + ' 원</b></div>';
   html += '<div class="qfoot">' + esc(metaLine()) + ' — ' + (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') +
     '<br>현장 실측과 자재 선택에 따라 달라질 수 있습니다. 철거·폐기물·양중은 현장 조건에 따라 별도 협의합니다.' +
+    '<br>소량 시공은 기술자 1일 최소 작업비가 반영되어 물량 단가만으로 계산한 금액보다 높게 표시됩니다.' +
     '<br>단가 기준일 2026.12 · 표시 금액은 만 원 단위 약·범위 표기(내부 계산은 원단위).</div>';
 
   $('sheet').innerHTML = html;
