@@ -1585,7 +1585,7 @@ function renderQuote(){
   ensureQno();
   $('qno').textContent = S.qno;
   $('qmeta').textContent = metaLine();
-  $('qsub').textContent = (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') + ' · 공급가 기준 · 부가세 별도 · 전용(실평) 기준 · 단가 2026.12';
+  $('qsub').innerHTML = (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') + ' · 공급가 기준 · 부가세 별도<br>전용(실평) 기준 · 단가 2026.12';
 
   var html = '';
   html += '<div class="sheet-top"><img class="lg" src="/quote/designlim-logo.png" alt="DESIGN LIM"><span class="stitle">부분공사 예비 견적서</span></div>';
