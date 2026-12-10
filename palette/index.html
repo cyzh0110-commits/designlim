@@ -174,11 +174,13 @@
   .mc .v em{font-style:normal;color:var(--muted);font-weight:700;font-size:10.5px}
 
   @media (max-width:760px){
-    /* 모바일에서는 선택 배지가 사진(특히 바닥)을 가리지 않도록 사진 아래로 내린다 */
+    /* 모바일에서는 선택 배지가 사진(특히 바닥)을 가리지 않도록 사진 아래로 내리고,
+       바닥 질감은 사진과 배지 사이에 가로 띠로 크게 보여 준다 */
     .matbar{position:static;background:#101815;border-top:1px solid rgba(255,255,255,.10);
       padding:8px 8px 9px;background-image:none}
-    .texzoom{width:94px;right:8px;bottom:8px}
-    .texzoom span{font-size:8.5px;padding:2px 6px 3px}
+    .texzoom{position:static;width:auto;border:none;border-radius:0;background:#0D1211;border-top:1px solid rgba(255,255,255,.12);box-shadow:none}
+    .texzoom canvas{width:100%;height:auto;aspect-ratio:auto;display:block}
+    .texzoom span{position:static;background:none;padding:4px 11px 7px;font-size:10px;color:#D9D3C4}
   }
 
   .stage-bar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -419,10 +421,10 @@
                 <span class="stamp"><i></i><span><b id="stampName">카페·베이커리 카운터</b><br><small id="stampBiz">카페 · 베이커리 · 디저트</small></span></span>
                 <span class="live"><i></i>LIVE</span>
               </div>
-              <div class="texzoom" id="texZoom">
-                <canvas id="zoomCanvas" width="360" height="240" aria-hidden="true"></canvas>
-                <span id="zoomLabel">바닥재 질감</span>
-              </div>
+            </div>
+            <div class="texzoom" id="texZoom">
+              <canvas id="zoomCanvas" width="360" height="240" aria-hidden="true"></canvas>
+              <span id="zoomLabel">바닥재 질감</span>
             </div>
             <div class="matbar" id="matbar" aria-label="선택한 조합"></div>
           </div>
@@ -1939,13 +1941,20 @@
     var cv = $('#zoomCanvas'); if (!cv) return;
     var item = floorNow();
     var im = imgCache[item.tex] && imgCache[item.tex]._img;
-    var x = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+    var wide = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
+    var CW = wide ? 780 : 360, CH = wide ? 180 : 240;
+    if (cv.width !== CW || cv.height !== CH){ cv.width = CW; cv.height = CH; }
+    var x = cv.getContext('2d');
     x.setTransform(1,0,0,1,0,0);
     x.fillStyle = '#161914'; x.fillRect(0,0,CW,CH);
     if (im){
-      /* 질감 원판 한 장을 3:2 로 꽉 채워 — 원근·그늘 없이 자재 자체의 결과 색만 보이게 */
       if ('filter' in x) x.filter = 'contrast(1.14) saturate(1.04)';
-      x.drawImage(im, 0, 0, im.width, im.height, 0, 0, CW, CH);
+      if (wide){
+        var cell = CW / 3, sc = cell / im.width, dh = im.height * sc;
+        for (var i=0;i<3;i++) x.drawImage(im, i*cell, (CH-dh)/2, cell, dh);
+      } else {
+        x.drawImage(im, 0, 0, im.width, im.height, 0, 0, CW, CH);
+      }
       if ('filter' in x) x.filter = 'none';
       var g = x.createLinearGradient(0,0,0,CH);
       g.addColorStop(0,'rgba(0,0,0,.16)'); g.addColorStop(.55,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.10)');
@@ -2220,6 +2229,9 @@
 
     /* warm the first space + first preset thumbnails */
     loadSpace('cafe');
+
+    var rzT;
+    window.addEventListener('resize', function(){ clearTimeout(rzT); rzT = setTimeout(drawZoom, 160); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
