@@ -200,6 +200,7 @@
   .st-open{background:#E3F4EC;color:#1C6B4A}
   .st-next{background:#F1EDE2;color:#7A5C13}
   .st-always{background:#E5F5F5;color:#1F6666}
+  .st-warn{background:#F7E9E4;color:#A03D2C}
   .card h3{font-size:clamp(16.5px,2.1vw,19px);font-weight:800;letter-spacing:-.03em;margin-top:9px;line-height:1.35}
   .card .org{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
   .card .amount{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:10px;padding:10px 13px;
@@ -720,7 +721,7 @@
 
   var KIND = {cash:"현금 지원", loan:"융자(대출)", edu:"교육·컨설팅"};
   var KIND_CLS = {cash:"kind-cash", loan:"kind-loan", edu:"kind-edu"};
-  var ST_CLS = {"지금 접수":"st-open","2027년 대비":"st-next","연중·상시":"st-always"};
+  var ST_CLS = {"지금 접수":"st-open","2027년 대비":"st-next","연중·상시":"st-always","연말 마감":"st-warn"};
 
   var REGION_NAME = {seoul:"서울", gyeonggi:"경기", incheon:"인천", etc:"그 외 지역"};
   var STAGE_NAME = {pre:"예비 창업자", early:"창업 1년 이내", grow:"창업 1~3년", mature:"창업 3년 이상", exit:"폐업·업종전환 예정"};
@@ -871,7 +872,7 @@
     if (r === "gyeonggi"){
       if (s === "pre" || s === "early"){
         out.push(card({
-          kind:"loan", st:"지금 접수", title:"경기도 소상공인지원 창업자금",
+          kind:"loan", st:"연말 마감", title:"경기도 소상공인지원 창업자금",
           org:"경기신용보증재단 (경기도 중소기업육성자금)", cash:0, loan:10000,
           amt:"최대 1억원", amtSub:"이차보전 2.0%p · 5년(1년 거치 4년 균분)",
           rows:[
@@ -884,7 +885,7 @@
       }
       if (s === "grow" || s === "mature" || S.refi){
         out.push(card({
-          kind:"loan", st:"지금 접수", title:"경기도 소상공인지원 경영개선·점포임차자금",
+          kind:"loan", st:"연말 마감", title:"경기도 소상공인지원 경영개선·점포임차자금",
           org:"경기신용보증재단", cash:0, loan:10000,
           amt:"최대 1억원", amtSub:"점포임차자금 5,000만원(임차비 90%) · 이차보전 2.0%p",
           rows:[
@@ -1095,8 +1096,8 @@
 
     $("resTitle").innerHTML = "조건에 맞는 지원 <b style=\"color:var(--gold-2)\">" + list.length + "건</b>을 찾았습니다<small>아래 카드의 접수 시기를 보고 지금 할 일과 준비할 일을 나눠 보세요.</small>";
 
-    $("totCash").textContent = cashSum ? fmt(cashSum) : "확인 필요";
-    $("totCashSub").textContent = cashSum ? "보조금 1건 기준 최대 · 여러 건 동시 수령은 제한" : "예비창업자·폐업 단계는 현금 지원이 적습니다";
+    $("totCash").textContent = cash ? fmt(cash) : "없음";
+    $("totCashSub").textContent = cash ? "보조금 1건 기준 최대 · 여러 건 동시 수령은 제한" : "이 조건에 바로 해당되는 현금 지원은 없습니다 (공고 시기에 따라 달라짐)";
     $("totLoan").textContent = loan ? fmt(loan) : "없음";
     $("totLoanSub").textContent = loan ? "가장 큰 융자 한도 1건 기준" : "해당 조건의 융자 없음";
 
