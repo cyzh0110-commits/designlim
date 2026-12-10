@@ -1088,6 +1088,25 @@
   var W_OPTS = ['2m 이하','3m 이하','4m 이하','5m 이하','5m 넘음','직접 입력','모름'];
   var H_OPTS = ['40cm 이하','60cm 이하','90cm 이하','1m 넘음','모름'];
 
+  function widthMeters(){
+    var w = st.size.w;
+    if(w==='2m 이하') return 2;
+    if(w==='3m 이하') return 3;
+    if(w==='4m 이하') return 4;
+    if(w==='5m 이하') return 5;
+    if(w==='5m 넘음') return 6;
+    if(w==='직접 입력') return parseFloat(st.size.wCustom||'0')||0;
+    return 0;
+  }
+  function heightMeters(){
+    var h = st.size.h;
+    if(h==='40cm 이하') return .4;
+    if(h==='60cm 이하') return .6;
+    if(h==='90cm 이하') return .9;
+    if(h==='1m 넘음') return 1.2;
+    return 0;
+  }
+
   function updateSizeRead(){
     var wv = (st.size.w==='직접 입력') ? (st.size.wCustom ? (st.size.wCustom+'m') : '모름') : (st.size.w||'모름');
     $('szWv').textContent = wv;
