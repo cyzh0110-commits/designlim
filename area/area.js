@@ -1,9 +1,17 @@
-/* designlim /area/ 3D 시공지도 — 인터랙션 */
+/* designlim /area/ 3D 시공지도 — 인터랙션
+   2026-12-11 최적화: 팬 rAF 스로틀 + translate3d(GPU) + 핀 스케일 갱신 최소화,
+   탭 선택 시 가로 스크롤 스트립 자동 이동, 요미 영상 화면 밖 정지 */
 (function () {
   "use strict";
   var DATA = JSON.parse(document.getElementById("areaData").textContent);
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* 요소가 없어도 스크립트 전체가 죽지 않게 */
+  var on = function (el, ev, fn, opt) {
+    var n = typeof el === "string" ? $(el) : el;
+    if (n) n.addEventListener(ev, fn, opt);
+    return n;
+  };
 
   var RMAP = {};
   DATA.regions.forEach(function (r) { RMAP[r.id] = r; });
@@ -13,36 +21,59 @@
   /* ---------- nav / drawer ---------- */
   var burger = $("#burger"), drawer = $("#drawer"), scrim = $("#scrim");
   function closeDrawer() {
-    drawer.classList.remove("on"); scrim.classList.remove("on"); burger.classList.remove("on");
-    burger.setAttribute("aria-expanded", "false"); drawer.setAttribute("aria-hidden", "true");
+    if (drawer) drawer.classList.remove("on");
+    if (scrim) scrim.classList.remove("on");
+    if (burger) {
+      burger.classList.remove("on");
+      burger.setAttribute("aria-expanded", "false");
+    }
+    if (drawer) drawer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lock");
   }
-  burger.addEventListener("click", function () {
-    var on = drawer.classList.toggle("on");
-    scrim.classList.toggle("on", on); burger.classList.toggle("on", on);
-    burger.setAttribute("aria-expanded", String(on)); drawer.setAttribute("aria-hidden", String(!on));
-    document.body.classList.toggle("lock", on);
+  on(burger, "click", function () {
+    var open = drawer.classList.toggle("on");
+    scrim.classList.toggle("on", open); burger.classList.toggle("on", open);
+    burger.setAttribute("aria-expanded", String(open)); drawer.setAttribute("aria-hidden", String(!open));
+    document.body.classList.toggle("lock", open);
   });
-  scrim.addEventListener("click", closeDrawer);
+  on(scrim, "click", closeDrawer);
 
   /* ---------- 요미 가이드 영상 ---------- */
   var guideVideo = $(".guide-video");
   if (guideVideo) {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var canPlay = !reduce;
     if (reduce) {
       guideVideo.removeAttribute("autoplay");
       try { guideVideo.pause(); } catch (err) {}
       guideVideo.setAttribute("aria-label", "디자인림 홍보대사 요미가 3D 시공지도를 가리키는 모습");
-    } else {
-      var playTry = guideVideo.play();
-      if (playTry && playTry.catch) playTry.catch(function () {});
     }
+    /* 영상이 화면 밖으로 나가면 멈춰 지도 스크롤·팬에 CPU를 뺏기지 않게 한다 */
+    var visible = true;
+    function syncVideo() {
+      if (!canPlay) return;
+      if (visible && !document.hidden) {
+        var pr = guideVideo.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } else {
+        try { guideVideo.pause(); } catch (err) {}
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) { visible = en.isIntersecting; });
+        syncVideo();
+      }, { rootMargin: "120px 0px" }).observe(guideVideo);
+    }
+    document.addEventListener("visibilitychange", syncVideo);
+    syncVideo();
   }
 
   /* ---------- map view ---------- */
   var wrap = $("#mapwrap"), stage = $("#stage"), layer = $("#pinlayer");
   var VBW = 1000, VBH = 610, ZMIN = 1, ZMAX = 3;
-  var k = 0.5, z = 1, tx = 0, ty = 0, cw = 0, ch = 0, ready = false;
+  var k = 0.5, z = 1, tx = 0, ty = 0, cw = 0, ch = 0;
+  var scaleDrawn = 0;          // 마지막으로 핀 크기(--ps)·컬링을 반영한 배율
 
   function measure() {
     var r = wrap.getBoundingClientRect();
@@ -57,11 +88,22 @@
     if (h <= ch) { ty = (ch - h) / 2; }
     else { ty = Math.min(0, Math.max(ch - h, ty)); }
   }
-  function paint() {
+  /* force=true → 핀 크기·컬링까지 갱신. 팬 중에는 배율이 안 변하므로 건너뛴다. */
+  function paint(force) {
     clamp();
-    stage.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + (k * z).toFixed(4) + ")";
-    layer.style.setProperty("--ps", String(1 / (k * z)));
-    cullPins();
+    var s = k * z;
+    stage.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + (+s.toFixed(4)) + ")";
+    if (force || Math.abs(s - scaleDrawn) > 0.0008) {
+      scaleDrawn = s;
+      layer.style.setProperty("--ps", String(1 / s));
+      cullPins();
+    }
+  }
+  var rafPending = false;
+  function schedulePaint() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () { rafPending = false; paint(false); });
   }
   function cullPins() {
     var pad = 21;
@@ -76,25 +118,26 @@
     measure();
     z = 1;
     tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2;
-    paint(); scheduleRebuild();
+    paint(true); scheduleRebuild();
     if (!keepRegion) selectRegion("all", true);
   }
   function zoomTo(nz, px, py) {
     nz = Math.min(ZMAX, Math.max(ZMIN, nz));
+    if (!cw) measure();
     var s0 = k * z, s1 = k * nz;
     var cx = (px == null ? cw / 2 : px), cy = (py == null ? ch / 2 : py);
     tx = cx - (cx - tx) * (s1 / s0);
     ty = cy - (cy - ty) * (s1 / s0);
-    z = nz; paint(); scheduleRebuild();
+    z = nz; paint(true); scheduleRebuild();
   }
-  $("#zIn").addEventListener("click", function () { zoomTo(z * 1.45); });
-  $("#zOut").addEventListener("click", function () { zoomTo(z / 1.45); });
-  $("#zFit").addEventListener("click", function () { reset(true); });
-  wrap.addEventListener("dblclick", function (e) {
+  on("#zIn", "click", function () { zoomTo(z * 1.45); });
+  on("#zOut", "click", function () { zoomTo(z / 1.45); });
+  on("#zFit", "click", function () { reset(true); });
+  on(wrap, "dblclick", function (e) {
     var r = wrap.getBoundingClientRect();
     zoomTo(z * 1.5, e.clientX - r.left, e.clientY - r.top);
   });
-  wrap.addEventListener("wheel", function (e) {
+  on(wrap, "wheel", function (e) {
     if (!e.ctrlKey) return;
     e.preventDefault();
     var r = wrap.getBoundingClientRect();
@@ -102,32 +145,34 @@
   }, { passive: false });
 
   var drag = null, suppressClick = false;
-  wrap.addEventListener("pointerdown", function (e) {
+  on(wrap, "pointerdown", function (e) {
     if (e.target.closest(".pin") || e.target.closest(".zbtn")) return;
     drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0, target: e.target };
     suppressClick = false;
     wrap.classList.add("grabbing");
     try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
   });
-  wrap.addEventListener("pointermove", function (e) {
+  on(wrap, "pointermove", function (e) {
     if (!drag) return;
     tx = drag.tx + (e.clientX - drag.x);
     ty = drag.ty + (e.clientY - drag.y);
-    drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y));
+    var d = Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+    if (d > drag.moved) drag.moved = d;
     if (drag.moved > 6) suppressClick = true;
-    paint();
+    schedulePaint();
   });
-  function endDrag(e) {
+  function endDrag(e, canceled) {
     if (!drag) return;
     var d = drag, t = d.target;
     drag = null;
     wrap.classList.remove("grabbing");
-    if (suppressClick || !t) return;
+    cullPins();
+    if (canceled || suppressClick || !t) return;
     var dist = t.closest ? t.closest(".dist[data-region]") : null;
     if (dist) selectRegion(dist.dataset.region);
   }
-  wrap.addEventListener("pointerup", endDrag);
-  wrap.addEventListener("pointercancel", endDrag);
+  on(wrap, "pointerup", function (e) { endDrag(e, false); });
+  on(wrap, "pointercancel", function (e) { endDrag(e, true); });
 
   /* ---------- pins ---------- */
   var clusters = [], selected = "all", rebuildTimer = null;
@@ -244,6 +289,8 @@
       el.dataset.regions = g.region;
       layer.appendChild(el);
     });
+    scaleDrawn = 0;            // 새 핀은 다음 paint에서 크기·컬링을 다시 적용
+    paint(false);
   }
 
   function hideCollidingLabels() {
@@ -274,11 +321,22 @@
       d.classList.toggle("on", selected !== "all" && rid === selected);
       d.classList.toggle("dim", selected !== "all" && rid !== selected);
     });
+    var tabsBox = $("#tabs"), actTab = null;
     $$(".rtab").forEach(function (b) {
-      var on = b.dataset.region === selected;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-selected", String(on));
+      var isOn = b.dataset.region === selected;
+      b.classList.toggle("on", isOn);
+      b.setAttribute("aria-selected", String(isOn));
+      if (isOn) actTab = b;
     });
+    /* 지역을 고르면 가로 스크롤 탭 스트립도 그 탭이 보이게 이동 (탭이 안 눌린 것처럼 보이던 문제) */
+    if (actTab && tabsBox && tabsBox.scrollWidth > tabsBox.clientWidth + 4) {
+      var tr = tabsBox.getBoundingClientRect(), ar = actTab.getBoundingClientRect();
+      var delta = (ar.left - tr.left) - (tr.width - ar.width) / 2;
+      if (Math.abs(delta) > 6) {
+        if (tabsBox.scrollBy) tabsBox.scrollBy({ left: delta, behavior: "smooth" });
+        else tabsBox.scrollLeft += delta;
+      }
+    }
   }
 
   /* 지도 블록을 눌러도 그 지역으로 선택 (pointerup에서 처리) */
@@ -307,19 +365,20 @@
     riCta.dataset.act = id;
     bubbleText.innerHTML = r.yline;
     if (!silent) {
+      if (!cw) measure();
       var nz = Math.max(z, 1.75), s = k * nz;
       tx = cw / 2 - r.x * s; ty = ch / 2 - r.y * s;
-      z = nz; paint(); scheduleRebuild();
+      z = nz; paint(true); scheduleRebuild();
     }
   }
 
-  $("#tabs").addEventListener("click", function (e) {
+  on("#tabs", "click", function (e) {
     var b = e.target.closest(".rtab"); if (!b) return;
     if (b.dataset.region === "all") { reset(true); selectRegion("all"); return; }
     selectRegion(b.dataset.region);
   });
 
-  riCta.addEventListener("click", function () {
+  on(riCta, "click", function () {
     var id = riCta.dataset.act;
     if (!id || id === "all") {
       var t = document.getElementById("regions");
@@ -346,9 +405,10 @@
     backRegion = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  $("#sheetClose").addEventListener("click", closeSheet);
-  sheet.addEventListener("click", function (e) { if (e.target.hasAttribute("data-close")) closeSheet(); });
+  on("#sheetClose", "click", closeSheet);
+  on(sheet, "click", function (e) { if (e.target.hasAttribute("data-close")) closeSheet(); });
   document.addEventListener("keydown", function (e) {
+    if (!sheet) return;
     if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet();
     if (!sheet.classList.contains("open")) return;
     if (e.key === "ArrowRight" && sheet._go) sheet._go(1);
@@ -411,13 +471,13 @@
       img.alt = p.name + " 시공 사진 " + (i2 + 1);
       cnt.textContent = (i2 + 1) + " / " + p.shots;
       $$("button", thumbs).forEach(function (b) { b.classList.toggle("on", +b.dataset.i === i2); });
-      var on = thumbs.querySelector("button.on");
-      if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+      var act = thumbs.querySelector("button.on");
+      if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
     sheet._go = go;
-    $("#galPrev").addEventListener("click", function () { go(i2 - 1); });
-    $("#galNext").addEventListener("click", function () { go(i2 + 1); });
-    thumbs.addEventListener("click", function (e) {
+    on("#galPrev", "click", function () { go(i2 - 1); });
+    on("#galNext", "click", function () { go(i2 + 1); });
+    on(thumbs, "click", function (e) {
       var b = e.target.closest("button"); if (b) go(+b.dataset.i);
     });
     openSheet();
@@ -477,13 +537,13 @@
     selectRegion(r.id, true);
   }
 
-  sheetBody.addEventListener("click", function (e) {
+  on(sheetBody, "click", function (e) {
     var b = e.target.closest(".rproj");
     if (!b) return;
     var p = PMAP[b.dataset.slug];
     if (p) openProject(p.slug, RMAP[p.region]);
   });
-  sheetBack.addEventListener("click", function () {
+  on(sheetBack, "click", function () {
     if (backRegion) openRegion(backRegion.id);
   });
 
@@ -520,8 +580,11 @@
     rt = setTimeout(function () {
       measure();
       if (z === 1) { tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2; }
-      paint(); buildPins(); hideCollidingLabels(); applySelection();
+      paint(true); buildPins(); hideCollidingLabels(); applySelection();
     }, 160);
+  });
+  window.addEventListener("orientationchange", function () {
+    setTimeout(function () { measure(); paint(true); buildPins(); hideCollidingLabels(); }, 260);
   });
 
   measure();
@@ -533,12 +596,11 @@
   } else {
     z = 1; tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2;
   }
-  paint();
+  paint(true);
   buildPins();
   applySelection();
   selectRegion("all", true);
   hideCollidingLabels();
-  setTimeout(hideCollidingLabels, 500);
-  setTimeout(function () { measure(); paint(); hideCollidingLabels(); }, 1500);
-  ready = true;
+  /* 웹폰트·이미지로 높이가 바뀌면 한 번 더 맞춘다 */
+  setTimeout(function () { measure(); paint(true); hideCollidingLabels(); }, 1200);
 })();
