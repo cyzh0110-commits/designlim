@@ -121,7 +121,12 @@
 
   /* ---------- step3 guide ---------- */
   #step3{padding-bottom:10px}
-  .gwrap{position:relative;margin:8px 0 18px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#FFFDF7 0%,#F4F8F7 100%);padding:22px 18px 20px;overflow:hidden}
+  .s3grid{display:block}
+  .s3main{min-width:0}
+  .gsticky{position:sticky;top:var(--topH,48px);z-index:35;margin:8px 0 16px}
+  .gwrap{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#FFFDF7 0%,#F4F8F7 100%);padding:18px 16px 16px;overflow:hidden;box-shadow:0 10px 26px rgba(41,41,41,.10);transition:padding .3s cubic-bezier(.2,.8,.3,1)}
+  .gtoggle{display:none;position:absolute;right:8px;top:8px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-size:13px;line-height:1;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(41,41,41,.10);transition:background .25s,color .25s}
+  .gtoggle.hasq{background:var(--teal);border-color:var(--teal);color:#08312F}
   .gwrap::before{content:"";position:absolute;left:50%;top:-120px;width:460px;height:320px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(89,192,192,.20),rgba(89,192,192,0));pointer-events:none}
   .guide{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
   .gy{position:relative;width:min(250px,52vw);flex-shrink:0;animation:breathe 5.5s ease-in-out infinite}
@@ -140,7 +145,8 @@
   .gbubble{position:relative;margin:16px auto 0;width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 16px 14px;box-shadow:0 10px 26px rgba(41,41,41,.08);animation:bubblePop .5s cubic-bezier(.2,.85,.3,1.05) both}
   .gbubble::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:3px}
   @keyframes bubblePop{from{opacity:0;transform:translateY(12px) scale(.95)}60%{transform:translateY(-2px) scale(1.012)}to{opacity:1;transform:none}}
-  .gname{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:6px}
+  .gname{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--teal-ink);letter-spacing:.04em;margin-bottom:6px}
+  .gcount{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:10.5px;font-weight:800;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:3px 8px;font-variant-numeric:tabular-nums;letter-spacing:0}
   .gname i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;animation:dot 1.8s ease-in-out infinite}
   @keyframes dot{0%,100%{opacity:1}50%{opacity:.3}}
   .gtext{font-size:15.5px;font-weight:750;text-align:center;margin:0;letter-spacing:-.01em;line-height:1.45}
@@ -157,6 +163,53 @@
   .glink{background:none;border:0;font-size:11.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px}
   .gto{display:flex;justify-content:center;margin-top:10px}
   .gto .btn{width:100%;max-width:360px}
+  .gto .btn[disabled]{opacity:.55;box-shadow:none;cursor:not-allowed}
+
+  /* ---------- step3 : 모바일 컴팩트 sticky 요미 ---------- */
+  @media (max-width:959px){
+    .gsticky{margin:6px 0 12px}
+    .gwrap{padding:10px 10px 10px 8px;border-radius:16px}
+    .gwrap::before{top:-170px;height:260px}
+    .guide{flex-direction:row;align-items:center;gap:10px}
+    .gy{width:60px;height:60px;flex:0 0 60px;border-radius:50%;background:var(--teal-soft);overflow:hidden;display:grid;place-items:center;animation:none}
+    .gy .bob{width:100%;height:100%;display:grid;place-items:center;animation:none}
+    .gy img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 12%;margin:0;filter:none}
+    .gy::after{display:none}
+    .gspark{display:none}
+    .gbubble{flex:1 1 auto;min-width:0;margin:0;padding:0 38px 0 0;border:0;border-radius:0;background:none;box-shadow:none;animation:none}
+    .gbubble::before{display:none}
+    .gname{display:flex;justify-content:flex-start;margin-bottom:1px;font-size:10.5px;letter-spacing:.02em}
+    .gname .gcount{display:none}
+    .gtext{text-align:left;font-size:12.5px;font-weight:750;line-height:1.38;margin:0;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .gsub{display:none}
+    .gcards,.gfoot,.gto{display:none}
+    .gtoggle{display:inline-flex}
+    .gsticky.open .gwrap{padding:14px 13px 13px;border-radius:20px;box-shadow:0 16px 36px rgba(41,41,41,.17)}
+    .gsticky.open .guide{flex-direction:column;align-items:stretch;gap:0}
+    .gsticky.open .gy{width:68px;height:68px;flex:0 0 68px;margin:0 auto 8px}
+    .gsticky.open .gname{justify-content:center;font-size:11.5px;margin-bottom:6px}
+    .gsticky.open .gname .gcount{display:block}
+    .gsticky.open .gbubble{padding:0}
+    .gsticky.open .gtext{text-align:center;font-size:14.5px;display:block;-webkit-line-clamp:unset;overflow:visible;margin:0}
+    .gsticky.open .gsub{display:block}
+    .gsticky.open .gcards{display:flex;max-height:34vh;overflow:auto;overscroll-behavior:contain}
+    .gsticky.open .gfoot{display:flex}
+    .gsticky.open .gto{display:flex}
+    .gsticky.open .gtoggle{right:6px;top:6px}
+  }
+
+  /* ---------- step3 : 데스크톱 2단(sticky 요미 + 공종 리스트) ---------- */
+  @media (min-width:960px){
+    .s3grid{display:grid;grid-template-columns:326px minmax(0,1fr);gap:24px;align-items:start}
+    .gsticky{margin:2px 0 0;align-self:start;top:calc(var(--topH,48px) + 12px)}
+    .gwrap{padding:16px 14px 14px;border-radius:20px}
+    .gy{width:min(190px,40vw)}
+    .gtext{font-size:14.5px}
+    .s3main .trades{grid-template-columns:1fr}
+    .s3main .tbar{margin-top:2px}
+    .s3main .cta3{align-items:stretch;margin-bottom:6px}
+    .s3main .cta3 .btn{max-width:none}
+  }
 
   /* ---------- step3 trades ---------- */
   .tbar{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
@@ -216,9 +269,10 @@
   .qtitle{font-size:clamp(20px,4vw,27px);margin:8px 0 2px;letter-spacing:-.02em}
   .qsub{font-size:11.5px;color:var(--muted);margin:0 0 16px}
   .sheet{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
-  .sheet-top{background:var(--ink);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .sheet-top .lg{height:22px;width:auto;filter:brightness(0) invert(1)}
-  .sheet-top span{font-size:11.5px;opacity:.75}
+  .sheet-top{position:relative;background:linear-gradient(180deg,#FFFDF7 0%,#F6F1E2 100%);color:var(--ink);padding:16px 18px 16px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .sheet-top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--teal) 0%,var(--teal) 58%,var(--yellow) 58%,var(--yellow) 100%)}
+  .sheet-top .lg{height:27px;width:auto}
+  .sheet-top .stitle{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-soft);background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
   .qtr{border-bottom:1px solid var(--line)}
   .qtr:last-of-type{border-bottom:0}
   .qtr summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;background:#FFFDF8}
@@ -267,6 +321,17 @@
   .qactions .row2 .btn{flex:1}
   .fine{font-size:11px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.6}
 
+  /* ---------- step3 하단 고정 CTA ---------- */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:44;background:rgba(250,248,242,.97);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(41,41,41,.08)}
+  .dock-in{width:min(960px,100%);margin:0 auto;display:flex;align-items:center;gap:12px}
+  .dock-cnt{font-size:12px;font-weight:700;color:var(--ink-soft);white-space:nowrap;display:flex;align-items:center;gap:2px}
+  .dock-cnt b{font-size:19px;color:var(--teal-d);margin-left:3px}
+  .dock-cnt small{font-size:11px;color:var(--muted);margin-left:3px;font-weight:600}
+  .dock .btn{flex:1;padding:13px 16px;font-size:14.5px}
+  .dock .btn[disabled]{background:#D8D3C6;box-shadow:none;cursor:not-allowed}
+  body.dock-on{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  @media (min-width:960px){ .dock{display:none!important} body.dock-on{padding-bottom:0} }
+
   /* ---------- modal ---------- */
   .modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
   .modal.on{display:flex}
@@ -294,8 +359,9 @@
     .sheet{box-shadow:none;border-color:#ccc}
     .qtr .tbody,.qtr .rows{display:block!important}
     .qtr{break-inside:avoid}
-    .banner{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .banner,.sheet-top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .wrap{padding:0}
+    .dock{display:none!important}
   }
 </style>
 </head>
@@ -411,42 +477,49 @@
     <div class="sec" style="padding-bottom:4px">
       <p class="eyebrow">STEP 3 · 공종 선택</p>
       <h1 style="font-size:clamp(21px,4vw,29px)">필요한 공사만<br>체크해 주세요</h1>
-      <p class="lead" style="margin-bottom:0">가이드 요미가 같이 하면 좋은 공정을 여쭤볼게요.</p>
+      <p class="lead" style="margin-bottom:0">여러 공종을 함께 골라도 됩니다. 요미가 같이 하면 좋은 공정을 여쭤볼게요.</p>
     </div>
 
-    <div class="gwrap">
-      <div class="guide" id="guide">
-        <div class="gy" id="gy">
-          <span class="gspark b">✦</span><span class="gspark">✦</span>
-          <div class="bob"><img src="/assets/yomi-wave.png" alt="디자인림 가이드 요미" loading="eager"></div>
-        </div>
-        <div class="gbubble" id="gbubble">
-          <div class="gname"><i></i>가이드 요미</div>
-          <p class="gtext" id="gtext">필요한 공종을 골라 주세요. 같이 하면 좋은 공정도 알려 드릴게요.</p>
-          <p class="gsub" id="gsub"></p>
-          <div class="gcards" id="gcards"></div>
-          <div class="gfoot"><button class="glink" type="button" id="gclear" hidden>질문 그만 받고 직접 고르기</button></div>
-          <div class="gto"><button class="btn btn-teal" type="button" id="gcta" hidden>상세 견적 보기 →</button></div>
+    <div class="s3grid">
+      <div class="gsticky" id="gsticky">
+        <div class="gwrap" id="gwrap">
+          <button class="gtoggle" type="button" id="gtoggle" aria-expanded="false" aria-label="가이드 요미 질문 펼치기">⌄</button>
+          <div class="guide" id="guide">
+            <div class="gy" id="gy">
+              <span class="gspark b">✦</span><span class="gspark">✦</span>
+              <div class="bob"><img src="/assets/yomi-wave.png" alt="디자인림 가이드 요미" loading="eager"></div>
+            </div>
+            <div class="gbubble" id="gbubble">
+              <div class="gname"><i></i>가이드 요미<span class="gcount" id="gcount">0/3</span></div>
+              <p class="gtext" id="gtext">필요한 공종을 골라 주세요. 같이 하면 좋은 공정도 알려 드릴게요.</p>
+              <p class="gsub" id="gsub"></p>
+              <div class="gcards" id="gcards"></div>
+              <div class="gfoot"><button class="glink" type="button" id="gclear" hidden>질문 그만 받고 직접 고르기</button></div>
+              <div class="gto"><button class="btn btn-teal" type="button" id="gcta" hidden>상세 견적 보기 →</button></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="tbar">
-      <span class="cnt">선택 <b id="cntNum">0</b>/3</span>
-      <div class="pbar"><i id="pbarFill"></i></div>
-    </div>
-    <p class="tnote" id="tnote">최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다. 3개 미만은 금액이 열리지 않아요.</p>
-    <div class="trades" id="trades"></div>
+      <div class="s3main">
+        <div class="tbar">
+          <span class="cnt">선택 <b id="cntNum">0</b>/3</span>
+          <div class="pbar"><i id="pbarFill"></i></div>
+        </div>
+        <p class="tnote" id="tnote">최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다. 3개 미만은 금액이 열리지 않아요.</p>
+        <div class="trades" id="trades"></div>
 
-    <div id="lockbox"></div>
+        <div id="lockbox"></div>
 
-    <div class="cta3">
-      <button class="btn btn-primary" type="button" id="s3next" disabled>상세 견적 보기</button>
-      <small id="s3note">3개 공종을 고르면 상세 내역이 열립니다</small>
-    </div>
+        <div class="cta3">
+          <button class="btn btn-primary" type="button" id="s3next" disabled>상세 견적 보기</button>
+          <small id="s3note">3개 공종을 고르면 상세 내역이 열립니다</small>
+        </div>
 
-    <div class="btnrow" style="justify-content:flex-start;margin-top:0">
-      <button class="btn btn-ghost btn-sm" type="button" data-go="2">← 현장 상태</button>
+        <div class="btnrow" style="justify-content:flex-start;margin-top:0">
+          <button class="btn btn-ghost btn-sm" type="button" data-go="2">← 현장 상태</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -496,6 +569,14 @@
   </div>
 </div>
 
+<!-- STEP 3 하단 고정 CTA -->
+<div class="dock" id="dock" hidden>
+  <div class="dock-in">
+    <div class="dock-cnt">선택 <b id="dockNum" class="n">0</b>/3<small id="dockLabel">공종</small></div>
+    <button class="btn btn-primary" type="button" id="dockBtn" disabled>상세 견적 보기 →</button>
+  </div>
+</div>
+
 <script>
 /* =========================================================
    디자인림 부분공사 계산기 — 카탈로그 & 계산
@@ -512,19 +593,36 @@ var CAT = {
       label: '상업공간', short: '상업', emoji: '🏢',
       trades: [
         {
-          id:'gabyeok', emoji:'🧱', name:'가벽·칸막이', desc:'새 벽을 세우고 문을 답니다',
-          qtyLabel:'가벽 길이', unit:'m', qtyDef:3, qtyStep:0.5, qtyMin:1, qtyMax:40,
+          id:'gabyeok', emoji:'🧱', name:'가벽·칸막이', desc:'아치 게이트·유리 칸막이로 나눕니다',
+          qtyLabel:'칸막이 길이', unit:'m', qtyDef:3, qtyStep:0.5, qtyMin:1, qtyMax:40,
+          kinds:{label:'칸막이 종류', opts:[{k:'stone', label:'경량(석고) 칸막이'}, {k:'glass', label:'유리 칸막이'}]},
           items:[
-            {k:'g1', label:'석고 양면 1P', spec:'경량 스터드 + 석고 1겹 · 높이 2.8m', price:141100},
-            {k:'g2', label:'경량 65 + 양면 2P', spec:'경량 65 + 석고 2겹 · 높이 2.8m', price:169700}
+            {k:'arch1', mat:'stone', label:'경량 석고 1P · 아치 게이트', spec:'경량 스터드 + 석고 1겹 · 아치 개구부 · 도어 없음 · 높이 2.8m', price:141100},
+            {k:'arch2', mat:'stone', label:'경량 65 · 양면 2P · 아치 게이트', spec:'경량 65 + 석고 2겹 · 아치 개구부 · 도어 없음 · 높이 2.8m', price:169700},
+            {k:'open1', mat:'stone', label:'경량 석고 1P · 오픈 개구부', spec:'경량 스터드 + 석고 1겹 · 사각 개구부 · 도어 없음 · 높이 2.8m', price:141100},
+            {k:'glass', mat:'glass', label:'유리 칸막이 10mm', spec:'10mm 강화유리 + 알루미늄 프레임 · 높이 2.4m', price:462000}
           ],
           itemMin:{amt:822000, label:'3m 이하 최소 시공'},
-          extras:[{k:'abs', label:'ABS 도어', spec:'도어 + 문틀 포함', price:396000, unit:'개', qty:1}],
+          extras:[
+            {k:'abs', mat:'stone', label:'ABS 도어', spec:'도어 + 문틀 포함', price:396000, unit:'개', qty:1},
+            {k:'shelf', mat:'stone', label:'벽선반 (목공 진열선반)', spec:'현장 제작·설치 · 1개소', price:168000, unit:'개소', qty:1},
+            {k:'temba', mat:'stone', label:'템바보드 마감', spec:'12mm 템바보드 + 시공 · 가벽 면', price:145200, unit:'m', qtyWall:true},
+            {k:'cove', mat:'stone', label:'간접조명 (T5/라인 LED)', spec:'T5·라인 LED + 배선 · 상부 은폐', price:46200, unit:'m', qtyWall:true},
+            {k:'gdoor', mat:'glass', label:'강화도어 (유리문)', spec:'10mm 강화유리 + 하드웨어', price:1320000, unit:'식', qty:1}
+          ],
           qs:[
-            {id:'c_g1', text:'가벽을 세우면 마감은 어떻게 할까요?', sub:'새 벽은 마감까지 해야 눈에 덜 거슬려요',
+            {id:'c_g0', text:'칸막이는 경량(석고)과 유리 중 어떤 걸로 하시겠어요?', sub:'고르신 종류에 따라 다음 질문이 달라져요',
+             buttons:[{label:'경량(석고) 칸막이', set:['gabyeok','arch1']},{label:'유리 칸막이', set:['gabyeok','glass']}]},
+            {for:['stone'], id:'c_g1', text:'보통 도어 없이 아치 게이트로 많이 하세요!', sub:'아치 게이트는 문 없이 개구부만 성형해서 비용도 아껴요',
+             buttons:[{label:'아치 게이트 (도어 없음)', set:['gabyeok','arch1']},{label:'일반 오픈 (사각 개구부)', set:['gabyeok','open1']},{label:'도어 포함', extra:['gabyeok','abs']}]},
+            {for:['stone'], id:'c_g2', text:'가벽을 세우면 마감은 어떻게 할까요?', sub:'새 벽은 마감까지 해야 눈에 덜 거슬려요',
              buttons:[{label:'도장 (새 벽면)', add:'paint'},{label:'도배', add:'paper'},{label:'석고 상태로 인계', skip:1}]},
-            {id:'c_g2', text:'가벽에 문이나 전기도 필요하세요?',
-             buttons:[{label:'ABS 도어 달기', extra:['gabyeok','abs']},{label:'콘센트 추가', set:['elec','cone']},{label:'없어요', skip:1}]}
+            {for:['stone'], id:'c_g3', text:'칸막이 세우실 때 소품이나 제품 올려둘 벽선반도 같이 넣으실까요?', sub:'피부·속눈썹샵에서 많이 찾으세요!',
+             buttons:[{label:'벽선반도 같이 넣기', extra:['gabyeok','shelf']},{label:'벽선반은 필요 없어요', skip:1}]},
+            {for:['stone'], id:'c_g4', text:'가벽 면에 템바보드나 간접조명 포인트도 넣으실까요?', sub:'템바보드 + 상부 간접조명이면 매장 분위기가 확 살아요',
+             buttons:[{label:'템바보드 마감', extra:['gabyeok','temba']},{label:'간접조명 (T5/라인 LED)', extra:['gabyeok','cove']},{label:'둘 다 넣기', extras:[['gabyeok','temba'],['gabyeok','cove']]},{label:'필요 없어요', skip:1}]},
+            {for:['glass'], id:'c_gg1', text:'유리 칸막이에는 강화도어(유리문)도 같이 필요하신가요?', sub:'출입이 필요하면 강화도어를 함께 넣어야 해요',
+             buttons:[{label:'네, 강화도어도 같이 넣을게요', extra:['gabyeok','gdoor']},{label:'유리 칸막이만 할게요', skip:1}]}
           ]
         },
         {
@@ -768,19 +866,36 @@ var CAT = {
           ]
         },
         {
-          id:'rgabyeok', emoji:'🧱', name:'가벽·칸막이', desc:'방 나누기·드레스룸',
-          qtyLabel:'가벽 길이', unit:'m', qtyDef:3, qtyStep:0.5, qtyMin:1, qtyMax:30,
+          id:'rgabyeok', emoji:'🧱', name:'가벽·칸막이', desc:'방 나누기·드레스룸 · 아치 게이트·유리',
+          qtyLabel:'칸막이 길이', unit:'m', qtyDef:3, qtyStep:0.5, qtyMin:1, qtyMax:30,
+          kinds:{label:'칸막이 종류', opts:[{k:'stone', label:'경량(석고) 칸막이'}, {k:'glass', label:'유리 칸막이'}]},
           items:[
-            {k:'g1', label:'석고 양면 1P', spec:'경량 스터드 + 석고 1겹 · 높이 2.8m', price:141100},
-            {k:'g2', label:'경량 65 + 양면 2P', spec:'경량 65 + 석고 2겹 · 높이 2.8m', price:169700}
+            {k:'arch1', mat:'stone', label:'경량 석고 1P · 아치 게이트', spec:'경량 스터드 + 석고 1겹 · 아치 개구부 · 도어 없음 · 높이 2.8m', price:141100},
+            {k:'arch2', mat:'stone', label:'경량 65 · 양면 2P · 아치 게이트', spec:'경량 65 + 석고 2겹 · 아치 개구부 · 도어 없음 · 높이 2.8m', price:169700},
+            {k:'open1', mat:'stone', label:'경량 석고 1P · 오픈 개구부', spec:'경량 스터드 + 석고 1겹 · 사각 개구부 · 도어 없음 · 높이 2.8m', price:141100},
+            {k:'glass', mat:'glass', label:'유리 칸막이 10mm', spec:'10mm 강화유리 + 알루미늄 프레임 · 높이 2.4m', price:462000}
           ],
           itemMin:{amt:822000, label:'3m 이하 최소 시공'},
-          extras:[{k:'abs', label:'ABS 도어', spec:'도어 + 문틀 포함', price:396000, unit:'개', qty:1}],
+          extras:[
+            {k:'abs', mat:'stone', label:'ABS 도어', spec:'도어 + 문틀 포함', price:396000, unit:'개', qty:1},
+            {k:'shelf', mat:'stone', label:'벽선반 (목공 진열선반)', spec:'현장 제작·설치 · 1개소', price:168000, unit:'개소', qty:1},
+            {k:'temba', mat:'stone', label:'템바보드 마감', spec:'12mm 템바보드 + 시공 · 가벽 면', price:145200, unit:'m', qtyWall:true},
+            {k:'cove', mat:'stone', label:'간접조명 (T5/라인 LED)', spec:'T5·라인 LED + 배선 · 상부 은폐', price:46200, unit:'m', qtyWall:true},
+            {k:'gdoor', mat:'glass', label:'강화도어 (유리문)', spec:'10mm 강화유리 + 하드웨어', price:1320000, unit:'식', qty:1}
+          ],
           qs:[
-            {id:'r_g1', text:'방을 나누면 마감과 문이 필요해요',
+            {id:'r_g0', text:'칸막이는 경량(석고)과 유리 중 어떤 걸로 하시겠어요?', sub:'방을 나누는 용도면 경량, 채광·넓어 보이게는 유리로 많이 해요',
+             buttons:[{label:'경량(석고) 칸막이', set:['rgabyeok','arch1']},{label:'유리 칸막이', set:['rgabyeok','glass']}]},
+            {for:['stone'], id:'r_g1', text:'방을 나눌 때도 도어 없이 아치 게이트로 많이 해요', sub:'아치 게이트로 트이게, 문은 필요할 때만 더하세요',
+             buttons:[{label:'아치 게이트 (도어 없음)', set:['rgabyeok','arch1']},{label:'일반 오픈 (사각 개구부)', set:['rgabyeok','open1']},{label:'도어 포함', extra:['rgabyeok','abs']}]},
+            {for:['stone'], id:'r_g2', text:'방을 나누면 마감도 같이 봐야 해요',
              buttons:[{label:'도배', add:'paper'},{label:'도장', add:'paint'},{label:'석고로 인계', skip:1}]},
-            {id:'r_g2', text:'ABS 도어도 달까요?',
-             buttons:[{label:'ABS 도어 달기', extra:['rgabyeok','abs']},{label:'없어요', skip:1}]}
+            {for:['stone'], id:'r_g3', text:'벽선반(진열·수납)도 같이 넣으실까요?', sub:'드레스룸·수납에 많이 찾으세요',
+             buttons:[{label:'벽선반도 같이 넣기', extra:['rgabyeok','shelf']},{label:'벽선반은 필요 없어요', skip:1}]},
+            {for:['stone'], id:'r_g4', text:'가벽 면에 템바보드나 간접조명 포인트도 넣으실까요?',
+             buttons:[{label:'템바보드 마감', extra:['rgabyeok','temba']},{label:'간접조명 (T5/라인 LED)', extra:['rgabyeok','cove']},{label:'둘 다 넣기', extras:[['rgabyeok','temba'],['rgabyeok','cove']]},{label:'필요 없어요', skip:1}]},
+            {for:['glass'], id:'r_g5', text:'유리 칸막이에는 강화도어(유리문)도 같이 필요하신가요?', sub:'출입이 필요하면 강화도어를 함께 넣어야 해요',
+             buttons:[{label:'네, 강화도어도 같이 넣을게요', extra:['rgabyeok','gdoor']},{label:'유리 칸막이만 할게요', skip:1}]}
           ]
         }
       ]
@@ -793,7 +908,7 @@ var S = {
   contract:null, site:null, timing:null,
   area:10, areaUnknown:false,
   trades:{}, asked:{}, queue:[], current:null,
-  qno:null, autoJump:false, yomiCount:0
+  qno:null, notice:false, yomiCount:0
 };
 
 function $(id){ return document.getElementById(id); }
@@ -812,6 +927,29 @@ function tradesOf(){
   });
 }
 function tradeDef(id){ var a=tradesOf(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
+function matOf(def, k){
+  if(!def || !def.items) return 'stone';
+  for(var i=0;i<def.items.length;i++){ if(def.items[i].k === k) return def.items[i].mat || 'stone'; }
+  return 'stone';
+}
+function extraQty(ex, t, st){
+  if(ex.qtyArea) return S.area;
+  if(ex.qtyWall) return t.fixed ? 1 : Math.max(0, Number(st && st.qty) || 0);
+  return ex.qty || 1;
+}
+
+/* 헤더 높이 · 가이드 요미 접기/펼치기 */
+function setTopH(){
+  var h = document.querySelector('.top');
+  document.documentElement.style.setProperty('--topH', ((h ? h.offsetHeight : 48) || 48) + 'px');
+}
+function setGuideOpen(open){
+  var g = $('gsticky');
+  if(!g) return;
+  g.classList.toggle('open', !!open);
+  var t = $('gtoggle');
+  if(t) t.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 
 /* ---------- 상태 초기화 & 계산 ---------- */
 function qtyDefault(t, item){
@@ -855,7 +993,7 @@ function calcTrade(t){
     for(var x=0;x<t.extras.length;x++){
       var ex = t.extras[x];
       if(st.extras && st.extras[ex.k]){
-        var q = ex.qtyArea ? S.area : (ex.qty || 1);
+        var q = extraQty(ex, t, st);
         var a = Math.round(ex.price * q);
         lines.push({name:ex.label, spec:ex.spec, qty:q, unit:(ex.unit||''), price:ex.price, amount:a});
         amount += a;
@@ -905,6 +1043,11 @@ function go(n){
   }
   if(n === 3){ renderTrades(); renderGuide(); }
   if(n === 4){ renderQuote(); }
+  var on3 = (n === 3);
+  $('dock').hidden = !on3;
+  document.body.classList.toggle('dock-on', on3);
+  if(on3){ setTopH(); setGuideOpen(!!S.current); }
+  else { setGuideOpen(false); }
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
@@ -915,7 +1058,7 @@ document.querySelectorAll('.pcard').forEach(function(card){
     document.querySelectorAll('.pcard').forEach(function(c){ c.classList.remove('picked'); });
     card.classList.add('picked');
     if(S.type !== t){
-      S.trades = {}; S.asked = {}; S.queue = []; S.current = null; S.autoJump = false; S._guideKey = '';
+      S.trades = {}; S.asked = {}; S.queue = []; S.current = null; S.notice = false; S._guideKey = '';
     }
     S.type = t;
     setTimeout(function(){ renderQ2(); go(2); }, 240);
@@ -1023,9 +1166,18 @@ function renderTrades(){
       if(row) html += '<span class="tam n">' + man(row.amount) + '</span>';
     }
     html += '<span class="tick" aria-hidden="true">✓</span></button>';
+    var mat = matOf(t, st.primary || t.items[0].k);
     html += '<div class="tbody">';
+    if(t.kinds){
+      html += '<p class="olabel">' + t.kinds.label + '</p><div class="ochips">';
+      t.kinds.opts.forEach(function(o){
+        html += '<button class="ochip' + (mat === o.k ? ' on' : '') + '" type="button" data-act="kind" data-k="' + o.k + '">' + o.label + '</button>';
+      });
+      html += '</div>';
+    }
     html += '<p class="olabel">시공 방식</p><div class="ochips">';
     t.items.forEach(function(it){
+      if((it.mat || 'stone') !== mat) return;
       var on = (st.primary || t.items[0].k) === it.k;
       html += '<button class="ochip' + (on ? ' on' : '') + '" type="button" data-act="primary" data-k="' + it.k + '">' + it.label + (hideMoney ? '' : '<span class="pr n">' + fmt(it.price) + '원 / ' + (it.unit || t.unit) + '</span>') + '</button>';
     });
@@ -1040,8 +1192,9 @@ function renderTrades(){
     if(t.extras && t.extras.length){
       html += '<div class="echips">';
       t.extras.forEach(function(ex){
+        if(ex.mat && ex.mat !== mat) return;
         var on = !!(st.extras && st.extras[ex.k]);
-        var q = ex.qtyArea ? S.area : (ex.qty || 1);
+        var q = extraQty(ex, t, st);
         html += '<button class="extra' + (on ? ' on' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '">' + (on ? '✓ ' : '+ ') + ex.label + (hideMoney ? '' : ' <span class="pr n">' + fmt(ex.price * q) + '원</span>') + '</button>';
       });
       html += '</div>';
@@ -1067,6 +1220,7 @@ function bindTrades(){
     var def = tradeDef(id);
     node.querySelector('.thead').addEventListener('click', function(){
       var st = S.trades[id];
+      S.notice = false;
       if(st && st.on){
         st.on = false;
         st.extras = {}; st.mods = {};
@@ -1084,10 +1238,12 @@ function bindTrades(){
         var st = S.trades[id];
         if(!st || !st.on) return;
         if(act === 'primary'){
-          st.primary = k;
-          var item = null;
-          for(var i=0;i<def.items.length;i++){ if(def.items[i].k === k) item = def.items[i]; }
-          if(item && !def.fixed){ st.qty = qtyDefault(def, item); st.qtyManual = false; }
+          setPrimary(id, k);
+        } else if(act === 'kind'){
+          var first = null;
+          for(var i=0;i<def.items.length;i++){ if((def.items[i].mat || 'stone') === k){ first = def.items[i]; break; } }
+          if(first) setPrimary(id, first.k);
+          nextQuestionSoon();
         } else if(act === 'extra'){
           st.extras = st.extras || {};
           st.extras[k] = !st.extras[k];
@@ -1130,21 +1286,62 @@ function selectTrade(id, opt){
     qtyManual:false, extras:{}, mods:{}, via:!!opt.via
   };
   if(opt.via) S.yomiCount++;
-  if(!opt.noAsk){
-    def.qs.forEach(function(q){ if(!S.asked[q.id]) S.queue.push({tid:id, q:q}); });
+  if(!opt.noAsk){ queueTrade(id); }
+}
+
+function queueTrade(tid){
+  var def = tradeDef(tid), st = S.trades[tid];
+  if(!def || !st || !st.on) return;
+  var mat = matOf(def, st.primary);
+  def.qs.forEach(function(q){
+    if(q.for && q.for.indexOf(mat) < 0) return;
+    if(S.asked[q.id]) return;
+    var dup = false;
+    for(var i=0;i<S.queue.length;i++){ if(S.queue[i].q.id === q.id) dup = true; }
+    if(!dup) S.queue.push({tid:tid, q:q});
+  });
+}
+
+function setPrimary(tid, k){
+  var def = tradeDef(tid);
+  if(!def) return;
+  var st = S.trades[tid];
+  if(!st || !st.on){ selectTrade(tid, {via:true, noAsk:true, primary:k}); return; }
+  var before = matOf(def, st.primary || k);
+  st.primary = k;
+  var after = matOf(def, k);
+  var item = null;
+  for(var i=0;i<def.items.length;i++){ if(def.items[i].k === k) item = def.items[i]; }
+  if(item && !def.fixed){ st.qty = qtyDefault(def, item); st.qtyManual = false; }
+  if(before !== after){
+    var restart = false;
+    S.queue = S.queue.filter(function(x){ return x.tid !== tid; });
+    if(S.current && S.current.tid === tid){ S.current = null; restart = true; }
+    if(def.extras){
+      for(var j=0;j<def.extras.length;j++){
+        var ex = def.extras[j];
+        if(ex.mat && ex.mat !== after && st.extras && st.extras[ex.k]) delete st.extras[ex.k];
+      }
+    }
+    queueTrade(tid);
+    if(restart) nextQuestionSoon();
   }
 }
 
 function updateProgress(){
   var c = calc();
   $('cntNum').textContent = c.count;
+  $('dockNum').textContent = c.count;
+  $('dockBtn').disabled = !(c.count >= 3);
+  $('dockLabel').textContent = c.count >= 3 ? '공종 · 견적 열림' : '공종';
+  $('gcount').textContent = c.count + '/3';
   $('pbarFill').style.width = Math.min(100, (c.count / 3) * 100) + '%';
   var unlocked = c.count >= 3 || c.big;
   $('s3next').disabled = !(c.count >= 3);
   $('s3note').textContent = c.count >= 3
     ? '상세 견적이 열렸습니다. 언제든 공종을 바꿔 다시 계산할 수 있어요.'
     : (c.big ? '상담으로 이어가실 수 있어요' : '3개 공종을 고르면 상세 내역이 열립니다');
-  $('gcta').hidden = !(c.count >= 3);
+  $('gcta').hidden = !(c.count >= 3 || S.notice);
   $('tnote').textContent = c.count >= 3
     ? '3개 이상 선택되어 상세 금액이 열렸어요. 4공종 −5만 · 5공종 이상 −10만원 현장비 감면이 적용됩니다.'
     : '최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다 (현재 ' + c.count + '개 선택됨).';
@@ -1166,8 +1363,17 @@ function updateProgress(){
 /* ---------- 가이드 요미 ---------- */
 function renderGuide(){
   var c = calc();
-  $('gcta').hidden = !(c.count >= 3);
-  var key = S.current ? ('q:' + S.current.q.id) : (c.big ? 'big' : (c.count > 0 && c.count < 3 ? ('rec:' + c.count + ':' + c.rows.map(function(r){return r.id;}).join(',')) : 'idle'));
+  var showCta = (c.count >= 3) || !!S.notice;
+  $('gcta').hidden = !showCta;
+  $('gcta').disabled = !(c.count >= 3);
+  $('gcta').textContent = (c.count >= 3) ? '상세 견적 보기 →' : '상세 견적 보기 (' + c.count + '/3)';
+  $('gcount').textContent = c.count + '/3';
+  $('gtoggle').classList.toggle('hasq', !!S.current);
+
+  var ids = c.rows.map(function(r){ return r.id; }).join(',');
+  var key = S.current ? ('q:' + S.current.q.id)
+    : (S.notice ? ('notice:' + c.count + ':' + ids)
+    : (c.big ? 'big' : (c.count > 0 ? ('rec:' + c.count + ':' + ids) : 'idle')));
 
   if(S.current){
     if(key !== S._guideKey){
@@ -1176,7 +1382,7 @@ function renderGuide(){
       $('gsub').textContent = q.sub || '';
       var html = '';
       q.buttons.forEach(function(b, i){
-        var tag = b.add ? '공종 +1' : (b.skip ? '' : '옵션');
+        var tag = b.add ? '공종 +1' : (b.set ? '선택' : (b.skip ? '' : '옵션'));
         html += '<button class="gcard" type="button" data-gb="' + i + '" style="--i:' + i + '">' +
           (tag ? '<span class="gt' + (tag === '옵션' ? ' opt' : '') + '">' + tag + '</span>' : '') +
           '<span>' + b.label + '</span><span class="ga">›</span></button>';
@@ -1187,6 +1393,17 @@ function renderGuide(){
       });
     }
     $('gclear').hidden = false;
+  } else if(S.notice){
+    $('gtext').textContent = '좋아요! 담은 공종 반영했어요.';
+    $('gsub').textContent = c.count >= 3
+      ? '아래에서 다른 공사도 더 고르실 수 있고, 다 고르셨으면 상세 견적을 확인해 보세요!'
+      : '아래에서 다른 공사도 더 고르실 수 있어요. 3개부터 상세 견적이 열립니다!';
+    $('gclear').hidden = true;
+    if(key !== S._guideKey){
+      var r0 = c.count < 3 ? recommend(c) : [];
+      $('gcards').innerHTML = r0.length ? recsHTML(r0) : '';
+      bindRecs();
+    }
   } else if(c.big){
     $('gtext').textContent = '규모가 큰 작업이라 바로 상담이 가능해요';
     $('gsub').textContent = '아래 문자·전화 버튼으로 부장님께 바로 연결됩니다.';
@@ -1198,25 +1415,33 @@ function renderGuide(){
     $('gsub').textContent = '같이 하면 현장 기본비가 한 번만 들어갑니다.';
     $('gclear').hidden = true;
     if(key !== S._guideKey){
-      var h = '';
-      recs.forEach(function(r, i){
-        h += '<button class="gcard" type="button" data-rec="' + r.id + '" style="--i:' + i + '"><span class="gt">공종 +1</span><span>' + r.emoji + ' ' + r.name + '</span><span class="ga">›</span></button>';
-      });
-      $('gcards').innerHTML = h;
-      $('gcards').querySelectorAll('[data-rec]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          selectTrade(btn.getAttribute('data-rec'), {via:true});
-          reactYomi(); renderTrades(); nextQuestionSoon(); renderGuide();
-        });
-      });
+      $('gcards').innerHTML = recsHTML(recs);
+      bindRecs();
     }
   } else {
-    $('gtext').textContent = c.count >= 3 ? '좋아요, 이제 상세 견적을 열어 볼까요?' : '필요한 공종을 골라 주세요.';
-    $('gsub').textContent = c.count >= 3 ? '선택한 공종과 수량으로 바로 계산했어요.' : '같이 하면 좋은 공정도 알려 드릴게요.';
+    $('gtext').textContent = c.count >= 3 ? '좋아요, 이제 상세 견적을 열어 볼까요?' : '필요한 공종을 골라 주세요. 같이 하면 좋은 공정도 알려 드릴게요.';
+    $('gsub').textContent = c.count >= 3 ? '선택한 공종과 수량으로 바로 계산했어요.' : '';
     $('gclear').hidden = true;
     if(key !== S._guideKey){ $('gcards').innerHTML = ''; }
   }
   S._guideKey = key;
+}
+
+function recsHTML(recs){
+  var h = '';
+  recs.forEach(function(r, i){
+    h += '<button class="gcard" type="button" data-rec="' + r.id + '" style="--i:' + i + '"><span class="gt">공종 +1</span><span>' + r.emoji + ' ' + r.name + '</span><span class="ga">›</span></button>';
+  });
+  return h;
+}
+function bindRecs(){
+  $('gcards').querySelectorAll('[data-rec]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      S.notice = false;
+      selectTrade(btn.getAttribute('data-rec'), {via:true});
+      reactYomi(); renderTrades(); nextQuestionSoon(); renderGuide();
+    });
+  });
 }
 
 function recommend(c){
@@ -1235,27 +1460,21 @@ function answer(i){
   if(!S.current) return;
   var q = S.current.q, btn = q.buttons[i];
   S.asked[q.id] = true;
-  if(btn.set){ applySet(btn.set); }
-  if(btn.add){ addFrom(btn.add); }
-  if(btn.extra){ applyExtra(btn.extra[0], btn.extra[1]); }
-  var jumpedAdd = !!(btn.add || btn.set || btn.extra);
-  reactYomi();
   S.current = null;
   S._guideKey = '';
   $('gcards').innerHTML = '';
+  S.notice = false;
+  if(btn.set){ applySet(btn.set); }
+  if(btn.add){ addFrom(btn.add); }
+  if(btn.extra){ applyExtra(btn.extra[0], btn.extra[1]); }
+  if(btn.extras){ btn.extras.forEach(function(p){ applyExtra(p[0], p[1]); }); }
+  reactYomi();
   renderTrades();
   setTimeout(function(){
+    if(S.current){ renderGuide(); setGuideOpen(true); return; }
     var next = popQuestion();
-    if(next){ S.current = next; renderGuide(); }
-    else {
-      renderGuide();
-      var c = calc();
-      if(c.count >= 3 && jumpedAdd && !S.autoJump){
-        S.autoJump = true;
-        $('gtext').textContent = '질문 끝! 상세 견적으로 넘어갈게요';
-        setTimeout(function(){ go(4); }, 620);
-      }
-    }
+    if(next){ S.current = next; renderGuide(); setGuideOpen(true); }
+    else { S.notice = true; renderGuide(); setGuideOpen(true); }
   }, 330);
 }
 
@@ -1263,9 +1482,7 @@ function addFrom(id){
   if(!S.trades[id] || !S.trades[id].on){ selectTrade(id, {via:true, noAsk:true}); }
 }
 function applySet(pair){
-  var id = pair[0], k = pair[1];
-  if(!S.trades[id] || !S.trades[id].on){ selectTrade(id, {via:true, noAsk:true, primary:k}); }
-  else { S.trades[id].primary = k; }
+  setPrimary(pair[0], pair[1]);
 }
 function applyExtra(tid, key){
   if(!S.trades[tid] || !S.trades[tid].on){ selectTrade(tid, {via:true, noAsk:true}); }
@@ -1276,14 +1493,20 @@ function applyExtra(tid, key){
 function popQuestion(){
   while(S.queue.length){
     var item = S.queue.shift();
-    if(!S.asked[item.q.id]) return item;
+    if(S.asked[item.q.id]) continue;
+    if(item.q.for){
+      var def = tradeDef(item.tid), st = S.trades[item.tid];
+      if(!def || !st || !st.on) continue;
+      if(item.q.for.indexOf(matOf(def, st.primary)) < 0) continue;
+    }
+    return item;
   }
   return null;
 }
 function nextQuestionSoon(){
   if(S.current) return;
   var n = popQuestion();
-  if(n){ S.current = n; renderGuide(); }
+  if(n){ S.current = n; renderGuide(); setGuideOpen(true); }
 }
 function reactYomi(){
   var g = $('gy');
@@ -1296,10 +1519,18 @@ function reactYomi(){
 $('gclear').addEventListener('click', function(){
   S.current = null;
   S.queue = [];
+  S.notice = false;
   renderGuide();
+  setGuideOpen(false);
 });
 $('gcta').addEventListener('click', function(){ go(4); });
 $('s3next').addEventListener('click', function(){ go(4); });
+$('dockBtn').addEventListener('click', function(){ go(4); });
+$('gtoggle').addEventListener('click', function(){
+  var open = !$('gsticky').classList.contains('open');
+  setGuideOpen(open);
+  if(open) renderGuide();
+});
 
 /* ---------- STEP 4 : 견적서 ---------- */
 function metaLine(){
@@ -1320,7 +1551,7 @@ function renderQuote(){
   $('qsub').textContent = (S.contract === 'before' ? '매물 검토용 예비금액' : '실측 전 예비금액') + ' · 공급가 기준 · 부가세 별도';
 
   var html = '';
-  html += '<div class="sheet-top"><img class="lg" src="/quote/designlim-logo-header.png" alt="DESIGN LIM"><span>부분공사 예비 견적서</span></div>';
+  html += '<div class="sheet-top"><img class="lg" src="/quote/designlim-logo.png" alt="DESIGN LIM"><span class="stitle">부분공사 예비 견적서</span></div>';
 
   c.rows.forEach(function(r){
     html += '<details class="qtr"' + (c.rows.length <= 4 ? ' open' : '') + '><summary>' +
@@ -1417,6 +1648,9 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMo
 /* ---------- 시작 ---------- */
 renderQ2();
 updateS2();
+setTopH();
+window.addEventListener('resize', setTopH);
+window.addEventListener('orientationchange', function(){ setTimeout(setTopH, 250); });
 </script>
 </body>
 </html>
