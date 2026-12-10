@@ -153,6 +153,21 @@
     min-width: 0;
   }
   .data-badge b { color: var(--yellow); font-weight: 700; }
+  .top-partial {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0B3535;
+    background: var(--teal);
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .top-partial:hover { transform: translateY(-1px); background: #4FB6B6; box-shadow: 0 6px 16px rgba(89,192,192,.35); }
+  @media (max-width: 720px) { .top-partial { font-size: 11px; padding: 6px 10px; } }
 
   .mode-switch {
     display: inline-flex;
@@ -1417,6 +1432,7 @@
       </div>
     </div>
     <div class="data-badge">✨ 디자인림 <b>실제 공사완료 견적</b> 빅데이터 기반 AI 분석·정리</div>
+    <a class="top-partial" href="/partial/" aria-label="부분공사 계산기로 이동">🔨 부분공사 계산기</a>
     
   </div>
 </header>
@@ -1955,8 +1971,8 @@
         },
         {
           "k": "all",
-          "label": "전체 (평당 6.5)",
-          "perP": 65000,
+          "label": "전체 (평당 8.4)",
+          "perP": 84000,
           "min": 800000
         }
       ],
