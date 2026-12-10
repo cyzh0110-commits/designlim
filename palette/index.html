@@ -13,7 +13,7 @@
 <meta property="og:title" content="매장 바닥·벽·포인트 컬러 실시간 합성 시뮬레이터 · 디자인림">
 <meta property="og:description" content="공간은 그대로 두고 바닥·벽·포인트 컬러만 바꿔 봅니다. LX 에코노플러스 실제 품번과 조합 궁합 점수까지.">
 <meta property="og:url" content="https://designlim.shop/palette/">
-<meta property="og:image" content="https://designlim.shop/assets/palette/concept-01.jpg">
+<meta property="og:image" content="https://designlim.shop/assets/palette/concept-01.jpg?v=20261210a">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="933">
 <meta property="og:image:alt" content="바닥·벽·포인트 컬러가 실시간으로 바뀌는 매장 실사 합성 화면 — 디자인림 컬러 로고 사인월과 카운터의 요미">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="매장 바닥·벽·포인트 컬러 실시간 합성 시뮬레이터 · 디자인림">
 <meta name="twitter:description" content="LX 에코노플러스 실제 품번 24종 · 벽 마감 19종 · 포인트 12색 + 컬러피커 · 조합 궁합 점수.">
-<meta name="twitter:image" content="https://designlim.shop/assets/palette/concept-01.jpg">
+<meta name="twitter:image" content="https://designlim.shop/assets/palette/concept-01.jpg?v=20261210a">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -29,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="image" href="/assets/palette/concept-01.jpg">
+<link rel="preload" as="image" href="/assets/palette/concept-01.jpg?v=20261210a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7842950686182627" crossorigin="anonymous"></script>
@@ -139,9 +139,18 @@
 
   .stage-col{min-width:0}
   .stage{position:relative;border-radius:var(--r);overflow:hidden;background:#20241F;box-shadow:var(--shadow-lg);isolation:isolate}
-  .stage canvas{display:block;width:100%;height:auto;aspect-ratio:1400/933}
+  .frame{position:relative;overflow:hidden;background:#20241F}
+  .frame > canvas{display:block;width:100%;height:auto;aspect-ratio:1400/933}
   .stage .vig{position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 55%,rgba(10,14,12,.28) 100%)}
+    background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 62%,rgba(10,14,12,.20) 100%)}
+  /* 바닥 질감 확대 — 원거리에서도 자재 결이 눈으로 읽히게 */
+  .texzoom{position:absolute;right:10px;bottom:58px;width:120px;border-radius:12px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.30);background:#151815;pointer-events:none;
+    box-shadow:0 10px 24px rgba(0,0,0,.38)}
+  .texzoom canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
+  .texzoom span{position:absolute;left:0;right:0;bottom:0;display:block;font-size:9.5px;font-weight:800;letter-spacing:-.01em;
+    color:#F7F1DF;padding:3px 7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.74))}
   .stage-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;
     gap:10px;padding:13px 14px;pointer-events:none}
   .stamp{display:inline-flex;align-items:center;gap:9px;background:rgba(12,24,19,.74);backdrop-filter:blur(8px);
@@ -163,6 +172,14 @@
   .mc .k{font-size:9.5px;font-weight:800;color:var(--gold);letter-spacing:.04em}
   .mc .v{font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap}
   .mc .v em{font-style:normal;color:var(--muted);font-weight:700;font-size:10.5px}
+
+  @media (max-width:760px){
+    /* 모바일에서는 선택 배지가 사진(특히 바닥)을 가리지 않도록 사진 아래로 내린다 */
+    .matbar{position:static;background:#101815;border-top:1px solid rgba(255,255,255,.10);
+      padding:8px 8px 9px;background-image:none}
+    .texzoom{width:94px;right:8px;bottom:8px}
+    .texzoom span{font-size:8.5px;padding:2px 6px 3px}
+  }
 
   .stage-bar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
   .stage-bar .btn{flex:1 1 auto}
@@ -395,11 +412,17 @@
       <div class="sim-grid">
         <div class="stage-col">
           <div class="stage" id="stage">
-            <canvas id="stageCanvas" width="1400" height="933" aria-label="선택한 공간에 바닥재·벽 마감·포인트 컬러·조명이 합성된 미리보기"></canvas>
-            <div class="vig" aria-hidden="true"></div>
-            <div class="stage-top">
-              <span class="stamp"><i></i><span><b id="stampName">카페·베이커리 카운터</b><br><small id="stampBiz">카페 · 베이커리 · 디저트</small></span></span>
-              <span class="live"><i></i>LIVE</span>
+            <div class="frame">
+              <canvas id="stageCanvas" width="1400" height="933" aria-label="선택한 공간에 바닥재·벽 마감·포인트 컬러·조명이 합성된 미리보기"></canvas>
+              <div class="vig" aria-hidden="true"></div>
+              <div class="stage-top">
+                <span class="stamp"><i></i><span><b id="stampName">카페·베이커리 카운터</b><br><small id="stampBiz">카페 · 베이커리 · 디저트</small></span></span>
+                <span class="live"><i></i>LIVE</span>
+              </div>
+              <div class="texzoom" id="texZoom">
+                <canvas id="zoomCanvas" width="360" height="240" aria-hidden="true"></canvas>
+                <span id="zoomLabel">바닥재 질감</span>
+              </div>
             </div>
             <div class="matbar" id="matbar" aria-label="선택한 조합"></div>
           </div>
@@ -1016,14 +1039,25 @@
 ]
 };
 
+  /* ==================== 1-b. ASSET VERSION ==================== */
+  /* GitHub Pages 는 10분 캐시를 주지만 사파리·인앱 브라우저는 더 오래 물고 있을 수 있어
+     얼굴·질감 교체분이 안 보이는 일이 있었다. 모든 이미지 URL 에 버전을 붙여 강제로 새로 받는다. */
+  var ASSET_VER = "20261210a";
+  function asset(u){
+    if (!u) return u;
+    return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + ASSET_VER;
+  }
+  MAT.floors.forEach(function(f){ f.tex = asset(f.tex); f.sw = asset(f.sw); });
+  MAT.walls.forEach(function(w){ w.tex = asset(w.tex); w.sw = asset(w.sw); });
+
   var SPACES = [
-    {id:"cafe", name:"카페·베이커리 카운터", biz:"카페 · 베이커리 · 디저트", img:"/assets/palette/concept-01.jpg",
+    {id:"cafe", name:"카페·베이커리 카운터", biz:"카페 · 베이커리 · 디저트", img:asset("/assets/palette/concept-01.jpg"),
      traffic:0.8, food:true, box:"/assets/palette/spaces/cafe/"},
-    {id:"beauty", name:"뷰티·네일 라운지", biz:"뷰티 · 네일 · 피부관리", img:"/assets/palette/concept-02.jpg",
+    {id:"beauty", name:"뷰티·네일 라운지", biz:"뷰티 · 네일 · 피부관리", img:asset("/assets/palette/concept-02.jpg"),
      traffic:0.5, food:false, box:"/assets/palette/spaces/beauty/"},
-    {id:"bar", name:"바·프리미엄 라운지", biz:"바 · 펍 · 프리미엄 다이닝", img:"/assets/palette/concept-03.jpg",
+    {id:"bar", name:"바·프리미엄 라운지", biz:"바 · 펍 · 프리미엄 다이닝", img:asset("/assets/palette/concept-03.jpg"),
      traffic:0.9, food:true, box:"/assets/palette/spaces/bar/"},
-    {id:"showroom", name:"편집샵·쇼룸", biz:"편집샵 · 쇼룸 · 스튜디오", img:"/assets/palette/concept-04.jpg",
+    {id:"showroom", name:"편집샵·쇼룸", biz:"편집샵 · 쇼룸 · 스튜디오", img:asset("/assets/palette/concept-04.jpg"),
      traffic:0.4, food:false, box:"/assets/palette/spaces/showroom/"}
   ];
 
@@ -1228,6 +1262,11 @@
   var W = 1400, H = 933;
   var spaceCache = {};   /* id -> {base, floorMask, wallMask, accMask, shade, rows} */
   var layerCache = {};   /* key -> canvas */
+  function trimLayers(){
+    var keys = Object.keys(layerCache);
+    if (keys.length <= 30) return;
+    for (var i=0; i<keys.length-20; i++) delete layerCache[keys[i]];
+  }
 
   function loadSpace(id){
     if (spaceCache[id]){
@@ -1236,11 +1275,11 @@
     }
     var sp = spaceById(id);
     var p = Promise.all([
-      loadImg(sp.img),
-      loadImg(sp.box+'floor.png'),
-      loadImg(sp.box+'wall.png'),
-      loadImg(sp.box+'accent.png'),
-      loadImg(sp.box+'shade.jpg')
+      loadImg(asset(sp.img)),
+      loadImg(asset(sp.box+'floor.png')),
+      loadImg(asset(sp.box+'wall.png')),
+      loadImg(asset(sp.box+'accent.png')),
+      loadImg(asset(sp.box+'shade.jpg'))
     ]).then(function(imgs){
       var o = {id:id, base:imgs[0], floorMask:imgs[1], wallMask:imgs[2], accMask:imgs[3], shade:imgs[4]};
       o.floorRows = rowsFromMask(imgs[1]);
@@ -1286,58 +1325,124 @@
     return {x:x0, y:y0, w:Math.max(1,x1-x0), h:Math.max(1,y1-y0)};
   }
 
-  /* --- floor layer: texture warped into the perspective of the mask, shaded --- */
+  /* --- 바닥 레이어: 마스크의 원근 안쪽으로 질감을 직접 샘플링 ---
+     (예전에는 가로 밴드 260개를 덧그려 계단 이음매가 생기고, 600각 타일의 세로 줄눈이
+      아예 그려지지 않아 '데코타일이 안 바뀐 것처럼' 보였다. 이제 픽셀 단위로
+      u(가로)·v(세로)를 계산해 타일 줄눈까지 그대로 살린다.) */
+  var texPixCache = {}, shadePixCache = {}, alphaCache = {};
+  var FLOOR_LOOK = {
+    wood:     {xs:2.2, vy:2.4,  contrast:1.06, shadeMix:0.52},
+    concrete: {xs:4.0, vy:1.7,  contrast:1.16, shadeMix:0.50},
+    tile:     {xs:4.0, vy:1.7,  contrast:1.16, shadeMix:0.50},
+    carpet:   {xs:3.6, vy:1.75, contrast:1.20, shadeMix:0.52},
+    special:  {xs:2.6, vy:2.0,  contrast:1.08, shadeMix:0.52}
+  };
+  var FLOOR_LOOK_ID = {
+    epoxy:   {xs:1.0, vy:1.0, contrast:1.00, shadeMix:0.46},
+    por600:  {xs:4.2, vy:1.8, contrast:1.14, shadeMix:0.50},
+    porwood: {xs:2.4, vy:2.6, contrast:1.07, shadeMix:0.52},
+    oak90:   {xs:2.4, vy:2.6, contrast:1.06, shadeMix:0.52}
+  };
+  function floorLook(item){
+    var base = FLOOR_LOOK[item.cat] || FLOOR_LOOK.wood;
+    var o = FLOOR_LOOK_ID[item.id];
+    return o ? Object.assign({}, base, o) : base;
+  }
+
+  function texPixels(item){
+    if (texPixCache[item.tex]) return texPixCache[item.tex];
+    var im = imgCache[item.tex] && imgCache[item.tex]._img;
+    if (!im) return null;
+    var m = Math.min(1, 512 / Math.max(im.width, im.height));
+    var cw = Math.max(8, Math.round(im.width * m)), ch = Math.max(8, Math.round(im.height * m));
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var x = c.getContext('2d', {willReadFrequently:true});
+    x.drawImage(im, 0, 0, cw, ch);
+    var d = x.getImageData(0, 0, cw, ch).data;
+    texPixCache[item.tex] = {w:cw, h:ch, d:d};
+    return texPixCache[item.tex];
+  }
+
+  function shadePixels(sp){
+    if (shadePixCache[sp.id]) return shadePixCache[sp.id];
+    var sw = 350, sh = Math.max(1, Math.round(350 * H / W));
+    var c = document.createElement('canvas'); c.width = sw; c.height = sh;
+    var x = c.getContext('2d', {willReadFrequently:true});
+    x.drawImage(sp.shade, 0, 0, sw, sh);
+    shadePixCache[sp.id] = {w:sw, h:sh, d:x.getImageData(0,0,sw,sh).data};
+    return shadePixCache[sp.id];
+  }
+
+  function maskAlpha(sp){
+    if (alphaCache[sp.id]) return alphaCache[sp.id];
+    var c = maskCtx(sp.floorMask);
+    var d = c.getContext('2d', {willReadFrequently:true}).getImageData(0,0,W,H).data;
+    var a = new Uint8Array(W*H);
+    for (var i=0, n=W*H; i<n; i++) a[i] = d[i*4+3];
+    alphaCache[sp.id] = a;
+    return a;
+  }
+
   function buildFloorLayer(sp, item){
-    var key = sp.id + '|f|' + item.id;
+    var key = 'f2|' + sp.id + '|' + item.id;
     if (layerCache[key]) return layerCache[key];
-    var tex = null;
+    var tex = texPixels(item);
+    if (!tex) return null;
+    var look = floorLook(item), shp = shadePixels(sp), alpha = maskAlpha(sp);
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
-    if (!tex){
-      /* synchronous use of a cached image; caller awaits loadTex first */
-      tex = imgCache[item.tex] && imgCache[item.tex]._img;
-    }
-    if (!tex) return null;
+    var img = x.createImageData(W, H), out = img.data;
     var rows = sp.floorRows, box = sp.floorBox;
-    var top = box.y, bottom = box.y + box.h;
-    var xs = Math.max(1, Math.round(item.xs || 3)), vy = item.vy || 2;
-    var N = 260;
-    for (var i=0;i<N;i++){
-      var t0 = i/N, t1 = (i+1)/N;
-      var y0 = Math.round(top + (bottom-top)*t0);
-      var y1 = Math.round(top + (bottom-top)*t1);
-      if (y1 <= y0) y1 = y0 + 1;
-      var sp0 = rows[Math.min(H-1, y0)];
-      var sp1 = rows[Math.min(H-1, y1)];
-      if (!sp0 && !sp1) continue;
-      var l = (sp1?sp1[0]:sp0[0]), r = (sp1?sp1[1]:sp0[1]);
-      var wdt = r - l;
-      if (wdt <= 2) continue;
-      var v0 = Math.pow(t0, 1.85) * vy;
-      var v1 = Math.pow(t1, 1.85) * vy;
-      var sh = Math.max(0.55, (v1-v0) * tex.height);
-      var sy = (v0 * tex.height) % tex.height;
-      if (sy + sh > tex.height) sh = tex.height - sy;
-      var bandH = Math.max(1, y1 - y0);
-      var span = wdt;
-      for (var j=0;j<xs;j++){
-        var dx = l + span*j/xs;
-        x.drawImage(tex, 0, sy, tex.width, sh, dx, y0, span/xs + 1.6, bandH + 1.6);
+    var top = Math.max(0, box.y), bottom = Math.min(H-1, box.y + box.h);
+    var span = Math.max(1, bottom - top);
+    var tw = tex.w, th = tex.h, td = tex.d;
+    var sd = shp.d, sw = shp.w, shh = shp.h;
+    var invW = sw / W, invH = shh / H;
+    var xs = look.xs, vy = look.vy, contrast = look.contrast, mix = look.shadeMix;
+    for (var y = top; y <= bottom; y++){
+      var rr = rows[y]; if (!rr) continue;
+      var l = Math.max(0, rr[0]), r = Math.min(W-1, rr[1]), wd = r - l;
+      if (wd < 4) continue;
+      var t = (y - top) / span;
+      var vv = Math.pow(t, 1.72) * vy;
+      var fy = (vv * th) % th;
+      var iy0 = fy | 0, wyv = fy - iy0, iy1 = (iy0 + 1) % th;
+      var sy = Math.min(shh - 1, (y * invH) | 0);
+      var sRow = sy * sw * 4, rowOff = y * W;
+      for (var X = l; X <= r; X++){
+        var al = alpha[rowOff + X];
+        if (al < 3) continue;
+        var u = ((X - l) / wd) * xs;
+        var fx = (u * tw) % tw;
+        var ix0 = fx | 0, wxv = fx - ix0, ix1 = (ix0 + 1) % tw;
+        var p00 = (iy0 * tw + ix0) * 4, p10 = (iy0 * tw + ix1) * 4;
+        var p01 = (iy1 * tw + ix0) * 4, p11 = (iy1 * tw + ix1) * 4;
+        var w00 = (1 - wxv) * (1 - wyv), w10 = wxv * (1 - wyv);
+        var w01 = (1 - wxv) * wyv,       w11 = wxv * wyv;
+        var R = td[p00]*w00 + td[p10]*w10 + td[p01]*w01 + td[p11]*w11;
+        var G = td[p00+1]*w00 + td[p10+1]*w10 + td[p01+1]*w01 + td[p11+1]*w11;
+        var B = td[p00+2]*w00 + td[p10+2]*w10 + td[p01+2]*w01 + td[p11+2]*w11;
+        R = 128 + (R - 128) * contrast;
+        G = 128 + (G - 128) * contrast;
+        B = 128 + (B - 128) * contrast;
+        var q = sRow + Math.min(sw - 1, (X * invW) | 0) * 4;
+        var o = (rowOff + X) * 4;
+        out[o]   = R * (mix + (1 - mix) * sd[q]   / 255);
+        out[o+1] = G * (mix + (1 - mix) * sd[q+1] / 255);
+        out[o+2] = B * (mix + (1 - mix) * sd[q+2] / 255);
+        out[o+3] = al;
       }
     }
-    /* shading from the base photo */
-    x.globalCompositeOperation = 'multiply';
-    x.drawImage(sp.shade, 0, 0, W, H);
-    x.globalCompositeOperation = 'destination-in';
-    x.drawImage(sp.floorMask, 0, 0, W, H);
-    x.globalCompositeOperation = 'source-over';
+    x.putImageData(img, 0, 0);
     layerCache[key] = c;
+    trimLayers();
     return c;
   }
 
-  /* --- wall layer: tiled finish with the base photo's light and shade --- */
+  /* --- wall layer: 벽 마감을 타일링하고 사진의 빛·그늘을 곱한 뒤 마스크로 오려낸다.
+         마스크를 살짝 블러해 사인월·천장 경계의 직선 컷을 부드럽게 만든다. --- */
   function buildWallLayer(sp, item){
-    var key = sp.id + '|w|' + item.id;
+    var key = 'w2|' + sp.id + '|' + item.id;
     if (layerCache[key]) return layerCache[key];
     var tex = imgCache[item.tex] && imgCache[item.tex]._img;
     if (!tex) return null;
@@ -1356,9 +1461,16 @@
     x.globalCompositeOperation = 'multiply';
     x.drawImage(sp.shade, 0, 0, W, H);
     x.globalCompositeOperation = 'destination-in';
-    x.drawImage(sp.wallMask, 0, 0, W, H);
+    if ('filter' in x){
+      x.filter = 'blur(2px)';
+      x.drawImage(sp.wallMask, 0, 0, W, H);
+      x.filter = 'none';
+    } else {
+      x.drawImage(sp.wallMask, 0, 0, W, H);
+    }
     x.globalCompositeOperation = 'source-over';
     layerCache[key] = c;
+    trimLayers();
     return c;
   }
 
@@ -1543,7 +1655,7 @@
     $('#spaceGrid').addEventListener('click', function(e){
       var b = e.target.closest('.space-card'); if (!b) return;
       state.s = b.getAttribute('data-s');
-      apply(true);
+      apply({syncTabs:true});
       toast(spaceById(state.s).name + ' 공간으로 바꿨어요');
     });
   }
@@ -1653,41 +1765,73 @@
       var b = e.target.closest('.preset'); if (!b) return;
       var p = PRESETS.filter(function(x){ return x.id===b.getAttribute('data-p'); })[0];
       state.s = p.sp; state.f = p.f; state.w = p.w; state.a = p.a; state.k = p.k;
-      apply();
+      apply({syncTabs:true});
       toast(p.name + ' 조합을 적용했어요');
     });
   }
 
-  /* thumbnails: render each preset into its own canvas */
+  /* thumbnails: render each preset into its own canvas — 화면에 보일 때 하나씩 */
   function renderPresetThumbs(){
-    PRESETS.forEach(function(p, i){
-      var cv = $('#presetGrid').querySelectorAll('.preset canvas')[i];
-      if (!cv) return;
-      loadSpace(p.sp).then(function(){
-        return ensureTextures({f:p.f, w:p.w});
-      }).then(function(){
-        var tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
-        if (renderTo(tmp, {s:p.sp, f:p.f, w:p.w, a:p.a, k:p.k})){
-          cv.getContext('2d').drawImage(tmp, 0, 0, 280, 187);
-        }
-        var sc = scoreOf({s:p.sp, f:p.f, w:p.w, a:p.a, k:p.k});
-        var el = $('#presetGrid').querySelector('[data-sc="'+p.id+'"]');
-        if (el) el.textContent = sc.total + '점';
-      }).catch(function(){});
-    });
+    var i = 0;
+    function step(){
+      if (i >= PRESETS.length) return;
+      var idx = i++, p = PRESETS[idx];
+      var cv = $('#presetGrid').querySelectorAll('.preset canvas')[idx];
+      if (cv){
+        loadSpace(p.sp).then(function(){
+          return ensureTextures({f:p.f, w:p.w});
+        }).then(function(){
+          var tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
+          if (renderTo(tmp, {s:p.sp, f:p.f, w:p.w, a:p.a, k:p.k})){
+            cv.getContext('2d').drawImage(tmp, 0, 0, 280, 187);
+          }
+          var sc = scoreOf({s:p.sp, f:p.f, w:p.w, a:p.a, k:p.k});
+          var el = $('#presetGrid').querySelector('[data-sc="'+p.id+'"]');
+          if (el) el.textContent = sc.total + '점';
+        }).catch(function(){}).then(function(){ setTimeout(step, 40); });
+      } else setTimeout(step, 0);
+    }
+    step();
+  }
+  function lazyPresetThumbs(){
+    var grid = $('#presetGrid');
+    if (!grid) return;
+    if (!('IntersectionObserver' in window)){ renderPresetThumbs(); return; }
+    var io = new IntersectionObserver(function(entries){
+      for (var i=0;i<entries.length;i++){
+        if (entries[i].isIntersecting){ io.disconnect(); renderPresetThumbs(); return; }
+      }
+    }, {rootMargin:'320px 0px'});
+    io.observe(grid);
   }
 
   /* ==================== 8. APPLY ==================== */
-  var renderQueued = false, pending = false;
-  function apply(spaceChanged){
+  var renderSeq = 0, pending = false;
+  /* opts.syncTabs: 바깥에서 조합이 통째로 바뀐 경우(URL·프리셋·랜덤·추천·첫 진입)에만 탭을 따라 옮긴다.
+     포인트 색·조명만 바꿀 때까지 탭을 옮기면, 카펫 탭을 보고 있던 사람의 칩 목록이
+     콘크리트 목록으로 툭 바뀌어 '누르면 다른 게 나온다'고 느끼게 된다. */
+  function apply(opts){
+    var syncTabs = !!(opts && opts.syncTabs);
     var sp = spaceById(state.s), fl = floorNow(), wl = wallNow(), ac = accentNow(), tp = tempNow();
 
-    /* tabs follow the selected item */
-    syncTabsToSelection();
+    if (syncTabs) syncTabsToSelection();
+    else { markFloor(); markWall(); }
 
+    var seq = ++renderSeq;
     var paint = function(){
+      if (seq !== renderSeq) return;          /* 더 새로운 요청이 있으면 폐기 */
       var ok = renderTo($('#stageCanvas'), state);
-      if (!ok) { pending = true; return; }
+      if (!ok){
+        /* 질감 로딩이 끝나기 전에 들어온 요청 — 한 번만 다시 시도한다 */
+        if (!pending){
+          pending = true;
+          ensureTextures(state).then(function(){
+            pending = false;
+            if (seq === renderSeq) paint();
+          }).catch(function(){ pending = false; });
+        }
+        return;
+      }
       pending = false;
       updateSide(sp, fl, wl, ac, tp);
     };
@@ -1697,7 +1841,7 @@
       return ensureTextures(state);
     }).then(function(){
       paint();
-    }).catch(function(){ toast('이미지를 불러오지 못했어요'); });
+    }).catch(function(){ if (seq === renderSeq) toast('이미지를 불러오지 못했어요'); });
 
     syncURL();
     updateSpec(sp, fl, wl, ac, tp);
@@ -1714,7 +1858,7 @@
     var fl = floorNow(), wl = wallNow();
     var fcat = (fl.cat==='special'||fl.cat==='tile') ? 'tile' : fl.cat;
     var ftab = $('#floorTabs .tab.on'), currF = ftab ? ftab.getAttribute('data-cat') : null;
-    if (!currF || !FLOOR_TAB[currF](fl)){
+    if (!currF || currF !== fcat || !FLOOR_TAB[currF](fl)){
       setTab('#floorTabs', fcat); renderFloorOpts(fcat);
     } else markFloor();
     var wtab = $('#wallTabs .tab.on'), currW = wtab ? wtab.getAttribute('data-cat') : null;
@@ -1785,6 +1929,26 @@
     $('#specScore').innerHTML = sc.total + '점 · ' + sc.grade.t + '<small>톤 '+sc.tone+' / 대비 '+sc.contrast+' / 내구 '+sc.dur+' / 확장 '+sc.expand+'</small>';
     $('#btnSms').setAttribute('href', 'sms:010-3033-0629?&body=' + encodeURIComponent(smsBody()));
     $('#btnSms2').setAttribute('href', 'sms:010-3033-0629?&body=' + encodeURIComponent(smsBody()));
+    drawZoom();
+  }
+
+  /* 바닥 질감 확인 패널 — 사진 위에서 작아도 어떤 결인지 바로 읽히게 */
+  function drawZoom(){
+    var cv = $('#zoomCanvas'); if (!cv) return;
+    var item = floorNow();
+    var im = imgCache[item.tex] && imgCache[item.tex]._img;
+    var x = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+    x.setTransform(1,0,0,1,0,0);
+    x.fillStyle = '#161914'; x.fillRect(0,0,CW,CH);
+    if (im){
+      /* 질감 원판 한 장을 3:2 로 꽉 채워 — 원근·그늘 없이 자재 자체의 결과 색만 보이게 */
+      x.drawImage(im, 0, 0, im.width, im.height, 0, 0, CW, CH);
+      var g = x.createLinearGradient(0,0,0,CH);
+      g.addColorStop(0,'rgba(0,0,0,.16)'); g.addColorStop(.55,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.10)');
+      x.fillStyle = g; x.fillRect(0,0,CW,CH);
+    }
+    var lb = $('#zoomLabel');
+    if (lb) lb.textContent = item.name + ' · ' + item.code;
   }
 
   function chip(tex, k, v, code){
@@ -1819,14 +1983,14 @@
       var on = el.getAttribute('data-k')===state.k;
       el.classList.toggle('on', on); el.setAttribute('aria-checked', on?'true':'false');
     });
-    if (ac.custom){
-      $('#accHex').value = ac.hex.toUpperCase();
-      $('#accColor').value = ac.hex;
-    }
+    /* 이름 있는 포인트 색을 골라도 직접 고르기 칸이 예전 값을 들고 있으면
+       방금 누른 색과 다른 색이 적혀 보인다 — 항상 같이 맞춰 준다 */
+    $('#accHex').value = ac.hex.toUpperCase();
+    $('#accColor').value = ac.hex;
   }
 
   /* ==================== 9. CARD + SMS ==================== */
-  var LOGO = new Image(); LOGO.src = '/mood/designlim-logo-color.png';
+  var LOGO = new Image(); LOGO.src = asset('/mood/designlim-logo-color.png');
   var FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
 
   function roundRect(ctx,x,y,w,h,r){
@@ -2016,8 +2180,8 @@
     parseURL();
     renderFloorOpts((FLOORS.filter(function(f){ return f.id===state.f; })[0]||FLOORS[0]).cat === 'special' ? 'tile' : (FLOORS.filter(function(f){ return f.id===state.f; })[0]||FLOORS[0]).cat);
     renderWallOpts((WALLS.filter(function(w){ return w.id===state.w; })[0]||WALLS[0]).cat);
-    apply(true);
-    renderPresetThumbs();
+    apply({syncTabs:true});
+    lazyPresetThumbs();
 
     $('#btnRandom').addEventListener('click', function(){
       var f = FLOORS[Math.floor(Math.random()*FLOORS.length)];
@@ -2025,7 +2189,7 @@
       var a = ACCENTS[Math.floor(Math.random()*ACCENTS.length)];
       var t = TEMPS[Math.floor(Math.random()*TEMPS.length)];
       state.f = f.id; state.w = w.id; state.a = a.k; state.k = t.k;
-      apply(); toast('무작위 조합을 적용했어요');
+      apply({syncTabs:true}); toast('무작위 조합을 적용했어요');
     });
     $('#btnAi').addEventListener('click', function(){
       try{
