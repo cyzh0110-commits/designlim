@@ -1230,7 +1230,10 @@
   var layerCache = {};   /* key -> canvas */
 
   function loadSpace(id){
-    if (spaceCache[id]) return spaceCache[id];
+    if (spaceCache[id]){
+      var c = spaceCache[id];
+      return (c && typeof c.then === 'function') ? c : Promise.resolve(c);
+    }
     var sp = spaceById(id);
     var p = Promise.all([
       loadImg(sp.img),
@@ -1690,18 +1693,10 @@
     };
 
     loadSpace(state.s).then(function(spObj){
-      var l = spaceCache[state.s];
-      l.lights = spObj.lights;
+      spObj.lights = SPACE_LIGHTS[state.s] || spObj.lights || [];
       return ensureTextures(state);
     }).then(function(){
-      var l = spaceCache[state.s];
-      l.lights = SPACE_LIGHTS[state.s] || [];
-      if (!reduceMotion && !spaceChanged){
-        /* slight fade for the new finish */
-        var c = $('#stageCanvas');
-        c.style.transition = 'opacity .12s linear';
-        paint();
-      } else paint();
+      paint();
     }).catch(function(){ toast('이미지를 불러오지 못했어요'); });
 
     syncURL();
