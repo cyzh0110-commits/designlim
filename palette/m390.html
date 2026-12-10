@@ -15,10 +15,11 @@
   </div>
 <script>
   var f = document.getElementById('f1');
+  f.src = '/palette/?s=cafe&f=dew2632&w=paint-cream&a=B8934A&k=3000&t=' + Date.now();
   f.addEventListener('load', function(){
     try{ f.contentWindow.document.getElementById('sim').scrollIntoView(); }catch(e){}
+    setTimeout(function(){ try{ f.contentWindow.document.getElementById('sim').scrollIntoView(); }catch(e){} }, 400);
   });
-  setTimeout(function(){ try{ f.contentWindow.document.getElementById('sim').scrollIntoView(); }catch(e){} }, 1200);
 </script>
 </body>
 </html>
