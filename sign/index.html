@@ -1294,7 +1294,7 @@
     if(s.old==='떼고 새로(철거)' || st.job==='remove') t.push('★철거');
     if(st.job==='refit') t.push('★천갈이');
     if(st.job==='repair') t.push('★수리');
-    if(has('big')) t.push('★특수조명');
+    if(has('big') && (st.cats.big.kind==='bar'||st.cats.big.kind==='billboard')) t.push('★특수조명');
     if(has('indoor') && st.cats.indoor.kind==='neon') t.push('★특수조명');
     var permit = (floor==='4층 이상');
     var area = widthMeters()*heightMeters();
