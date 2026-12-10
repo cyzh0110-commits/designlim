@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>소상공인 창업·인테리어 지원금 자가진단 (30초) · 디자인림 DESIGN LIM</title>
-<meta name="description" content="업종·지역·창업 단계만 고르면 소상공인시장진흥공단 정책자금, 경기·서울·인천 지자체 경영환경개선·창업자금, 희망리턴패키지까지 받을 수 있는 지원제도를 30초에 정리해 드립니다. 2026년 12월 기준 안내.">
+<title>소상공인 창업·인테리어 지원금 & 폐업 점포철거비 자가진단 (30초) · 디자인림 DESIGN LIM</title>
+<meta name="description" content="창업 단계·지역·업종만 고르면 정책자금·지자체 지원금을, 전용면적만 넣으면 폐업 점포철거비(3.3㎡당 20만원·최대 600만원) 한도를 30초에 계산해 드립니다. 2026년 12월 기준 공고 확인.">
 <meta name="theme-color" content="#142A22">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://designlim.shop/support/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="디자인림 DESIGN LIM">
-<meta property="og:title" content="소상공인 창업·인테리어 지원금 자가진단 (30초)">
-<meta property="og:description" content="업종·지역·창업 단계만 고르면 받을 수 있는 정부·지자체 지원금과 정책자금을 짚어 드립니다. 지원금으로 어디까지 공사할 수 있는지도 바로 확인.">
+<meta property="og:title" content="소상공인 지원금 & 폐업 점포철거비 자가진단 (30초)">
+<meta property="og:description" content="창업·인테리어 지원금부터 폐업 점포철거비(최대 600만원)까지, 내 조건으로 30초에 확인하세요.">
 <meta property="og:url" content="https://designlim.shop/support/">
 <meta property="og:image" content="https://designlim.shop/assets/og-designlim.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="디자인림 스튜디오에서 시공 도면과 자재를 검토하는 모습">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="소상공인 창업·인테리어 지원금 자가진단 (30초) · 디자인림">
-<meta name="twitter:description" content="업종·지역·창업 단계만 고르면 받을 수 있는 지원금과 정책자금을 30초에 정리.">
+<meta name="twitter:title" content="소상공인 지원금 & 폐업 점포철거비 자가진단 (30초) · 디자인림">
+<meta name="twitter:description" content="창업 지원금 진단 + 폐업 점포철거비 평수별 한도 계산을 한 페이지에서.">
 <meta name="twitter:image" content="https://designlim.shop/assets/og-designlim.jpg">
 
 <!-- 파비콘 -->
@@ -321,6 +321,131 @@
     .f-row{display:grid;grid-template-columns:1fr;gap:18px}
   }
 
+  /* ---------- support tabs ---------- */
+  .tabbar{padding:2px 0 12px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-sub);
+    border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:var(--shadow-sm)}
+  .tabs button{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;padding:11px 13px;
+    border-radius:13px;transition:background .22s,box-shadow .22s,transform .18s var(--ease)}
+  .tabs button:hover{background:rgba(255,255,255,.6)}
+  .tabs button .ti{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;
+    font-size:16px;flex-shrink:0;transition:background .22s}
+  .tabs button .tt{min-width:0}
+  .tabs button b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .tabs button span{display:block;font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .tabs button[aria-selected="true"]{background:var(--emerald);box-shadow:0 10px 22px rgba(20,42,34,.2)}
+  .tabs button[aria-selected="true"] .ti{background:rgba(255,255,255,.13)}
+  .tabs button[aria-selected="true"] b{color:#fff}
+  .tabs button[aria-selected="true"] span{color:var(--gold-2)}
+  @media (max-width:430px){
+    .tabbar{padding:0 0 10px}
+    .tabs{gap:5px;padding:5px}
+    .tabs button{padding:9px 10px;gap:8px}
+    .tabs button .ti{width:27px;height:27px;font-size:14px;border-radius:8px}
+    .tabs button b{font-size:12.5px}
+    .tabs button span{font-size:10px}
+  }
+
+  /* ---------- exit (폐업·철거비) pane ---------- */
+  .exitpane{position:relative;z-index:1;padding:6px 0 clamp(24px,4vw,36px);animation:resIn .4s var(--ease)}
+  .xhead h2{font-size:clamp(21px,3.2vw,28px);font-weight:800;letter-spacing:-.035em;line-height:1.32;margin-top:12px}
+  .xhead h2 em{font-style:normal;position:relative;white-space:nowrap;
+    background:linear-gradient(180deg,transparent 60%,rgba(217,190,122,.55) 60%,rgba(217,190,122,.55) 94%,transparent 94%)}
+  .xhead p{font-size:14px;line-height:1.78;color:var(--ink-2);margin-top:9px;max-width:600px}
+  .xhead p b{color:var(--emerald);font-weight:800}
+  .xstamp{display:inline-flex;align-items:center;gap:7px;background:var(--gold-soft);color:#7A5C13;
+    font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid #E4D3A8}
+  .xstamp i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+  .xq{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line-2)}
+  .xq-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .xq-h i{flex-shrink:0;width:22px;height:22px;border-radius:7px;background:var(--emerald);color:var(--gold-2);
+    display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:800}
+  .xq-h em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .xopts{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .xopt{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);
+    border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;color:var(--ink-2);
+    transition:transform .16s var(--ease),border-color .2s,background .2s,box-shadow .2s}
+  .xopt:hover{transform:translateY(-1px);border-color:var(--gold-2);box-shadow:0 8px 16px rgba(184,147,74,.14)}
+  .xopt.sel{border-color:var(--emerald);background:var(--emerald-soft);color:var(--emerald);box-shadow:0 0 0 3px rgba(20,42,34,.07)}
+  .xopt small{font-size:11px;color:var(--muted);font-weight:700}
+  .xopt.sel small{color:var(--emerald-2)}
+  .xarea{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:11px}
+  .xnum{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line-2);
+    border-radius:14px;padding:7px 8px 7px 15px;transition:border-color .2s,box-shadow .2s}
+  .xnum:focus-within{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(20,42,34,.07)}
+  .xnum input{width:92px;border:0;background:transparent;font-family:inherit;font-size:20px;font-weight:800;
+    letter-spacing:-.03em;color:var(--emerald);outline:none;-moz-appearance:textfield;appearance:textfield}
+  .xnum input::-webkit-outer-spin-button,.xnum input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .xnum input::placeholder{color:#BDB6A6;font-weight:700}
+  .xunit{display:flex;background:var(--surface-sub);border-radius:9px;padding:3px;flex-shrink:0}
+  .xunit button{font-size:12px;font-weight:800;padding:6px 9px;border-radius:7px;color:var(--muted);transition:.18s}
+  .xunit button.on{background:#fff;color:var(--emerald);box-shadow:var(--shadow-sm)}
+  .xquick{display:flex;flex-wrap:wrap;gap:6px}
+  .xquick button{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--surface-sub);
+    border:1px solid transparent;padding:7px 11px;border-radius:999px;transition:.18s}
+  .xquick button:hover{border-color:var(--gold-2);background:#fff;color:var(--emerald)}
+  .xnote{font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:8px}
+
+  .xwait{margin-top:16px;border:1.5px dashed var(--line-2);border-radius:var(--r);padding:18px 20px;text-align:center;background:#fff}
+  .xwait b{display:block;font-size:14px;font-weight:800;color:var(--emerald)}
+  .xwait span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+  .xres{margin-top:16px;background:linear-gradient(160deg,#142A22,#1E3B31 62%,#274438);color:#fff;
+    border-radius:calc(var(--r) + 4px);padding:clamp(20px,3.2vw,30px);position:relative;overflow:hidden;
+    box-shadow:var(--shadow-lg);animation:resIn .4s var(--ease)}
+  .xres::after{content:"";position:absolute;width:360px;height:360px;right:-150px;top:-210px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,190,122,.26),rgba(217,190,122,0) 66%)}
+  .xres .k{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--gold-2);text-transform:uppercase}
+  .xres .big{position:relative;z-index:1;display:flex;align-items:baseline;gap:7px;margin-top:8px}
+  .xres .big b{font-size:clamp(40px,9vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+  .xres .big span{font-size:17px;font-weight:800;color:var(--gold-2)}
+  .xres .bigsub{position:relative;z-index:1;font-size:13px;line-height:1.65;color:#C6D4CC;margin-top:6px}
+  .xrows{position:relative;z-index:1;margin-top:16px;border-top:1px solid rgba(255,255,255,.16);padding-top:13px;display:grid;gap:8px}
+  .xrows div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12.5px;color:#A9B8B0}
+  .xrows b{color:#fff;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+  .xmeta{position:relative;z-index:1;margin-top:13px;display:grid;gap:6px;list-style:none}
+  .xmeta li{position:relative;padding-left:14px;font-size:12px;line-height:1.62;color:#B9C8C0}
+  .xmeta li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--gold-2)}
+  .xmeta b{color:#fff;font-weight:800}
+  .xwarn{position:relative;z-index:1;margin-top:14px;background:rgba(247,233,228,.13);border:1px solid rgba(247,233,228,.3);
+    border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.68;color:#F7E2DB}
+  .xwarn b{color:#fff}
+  .xok{position:relative;z-index:1;margin-top:14px;background:rgba(89,192,192,.13);border:1px solid rgba(89,192,192,.32);
+    border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.68;color:#CFEDED}
+  .xok b{color:#fff}
+
+  .xplan{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:16px 17px;box-shadow:var(--shadow-sm)}
+  .xplan h4{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .xplan h4 span{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+  .xplan ol{margin-top:10px;display:grid;gap:8px;list-style:none;counter-reset:xp}
+  .xplan li{position:relative;padding-left:25px;font-size:12.5px;line-height:1.62;color:var(--ink-2);counter-increment:xp}
+  .xplan li::before{content:counter(xp);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:6px;
+    background:var(--emerald-soft);color:var(--emerald);font-size:10.5px;font-weight:800;display:grid;place-items:center}
+  .xplan li b{color:var(--emerald);font-weight:800}
+
+  .xchecks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;list-style:none;position:relative;z-index:1}
+  .xchecks li{position:relative;padding-left:18px;font-size:12px;line-height:1.55;color:#C6D4CC}
+  .xchecks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-2);font-weight:800;font-size:11px}
+  @media (max-width:560px){.xchecks{grid-template-columns:1fr}}
+
+  .xsect-sub{font-size:13.5px;line-height:1.75;color:var(--ink-2);margin-top:10px;max-width:640px}
+  .xsect-sub b{color:var(--emerald);font-weight:800}
+  .xgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+  @media (max-width:560px){.xgrid{grid-template-columns:1fr}}
+  .xcell{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:14px 15px;box-shadow:var(--shadow-sm)}
+  .xcell .t{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+  .xcell .a{font-size:12.5px;font-weight:800;color:var(--gold);margin-top:3px}
+  .xcell p{font-size:11.5px;line-height:1.6;color:var(--muted);margin-top:5px}
+  .xcell.now{border-color:#E4D3A8;background:linear-gradient(180deg,#FFFDF7,#fff)}
+  .xstatus{margin-top:14px;background:var(--gold-soft);border:1px solid #E4D3A8;border-radius:var(--r-sm);padding:15px 16px}
+  .xstatus>b{display:block;font-size:12.5px;font-weight:800;color:#7A5C13}
+  .xstatus ul{margin-top:8px;display:grid;gap:6px;list-style:none}
+  .xstatus li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:#5C4712}
+  .xstatus li::before{content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .xstatus b{color:#3F300A;font-weight:800}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
@@ -351,18 +476,37 @@
       <span class="stamp"><i></i>2026년 12월 기준 · 정부·지자체 공고 확인</span>
       <h1>우리 가게, 지원금<br><em>얼마까지</em> 받을 수 있을까요?</h1>
       <p class="hero-lead">
-        창업 단계·지역·업종만 고르면 <b>소상공인시장진흥공단 정책자금</b>부터
-        경기·서울·인천 지자체 <b>경영환경개선·창업자금</b>, 폐업·재창업 지원까지
-        지금 신청할 수 있는 것과 준비해야 할 것을 한 번에 정리해 드립니다.
+        창업 단계·지역·업종만 고르면 <b>정책자금·지자체 지원금</b>을,
+        전용면적만 넣으면 <b>폐업 점포철거비(최대 600만 원)</b> 한도를 바로 계산해 드립니다.
+        지금 신청할 수 있는 것과 준비해야 할 서류를 한 번에 정리해 보세요.
       </p>
       <ul class="hero-facts">
-        <li><b>30초</b> 5문항</li>
+        <li><b>30초</b> 자가진단</li>
+        <li>창업 지원금 5문항</li>
+        <li>폐업 철거비 3문항</li>
         <li>회원가입 없음</li>
-        <li>공식 공고 링크 포함</li>
-        <li>인테리어 견적 연결</li>
+        <li>공식 공고 링크</li>
       </ul>
     </div>
   </section>
+
+  <!-- ===================== TABS ===================== -->
+  <div class="tabbar">
+    <div class="narrow">
+      <div class="tabs" role="tablist" aria-label="지원금 진단 종류">
+        <button type="button" id="tabBiz" role="tab" aria-selected="true" aria-controls="paneBiz" tabindex="0">
+          <span class="ti" aria-hidden="true">💰</span>
+          <span class="tt"><b>창업·인테리어</b><span>지원금 5문항 진단</span></span>
+        </button>
+        <button type="button" id="tabExit" role="tab" aria-selected="false" aria-controls="paneExit" tabindex="-1">
+          <span class="ti" aria-hidden="true">🏗️</span>
+          <span class="tt"><b>폐업·점포철거</b><span>철거비 최대 600만</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="paneBiz" role="tabpanel" aria-labelledby="tabBiz">
 
   <!-- ===================== QUIZ ===================== -->
   <section class="quiz" id="quiz">
@@ -633,6 +777,242 @@
       </p>
     </div>
   </section>
+  </div><!-- /paneBiz -->
+
+  <!-- ===================== TAB 2 · 폐업·점포철거 ===================== -->
+  <div id="paneExit" role="tabpanel" aria-labelledby="tabExit" hidden>
+
+  <section class="exitpane" id="exitCalc">
+    <div class="narrow">
+      <div class="panel xpanel">
+        <div class="xhead">
+          <span class="xstamp"><i></i>2026년 공고 기준 · 2026년 접수 마감</span>
+          <h2>폐업 점포철거비,<br><em>우리 가게는 얼마까지?</em></h2>
+          <p>전용면적과 폐업 시기만 넣으면 <b>3.3㎡당 20만원</b> 기준으로 국비 지원 한도를 바로 계산해 드립니다.
+            실제 지급액은 철거 공급가액과 공단 심사로 정해집니다.</p>
+        </div>
+
+        <div class="xq">
+          <div class="xq-h"><i>1</i>폐업 시기 <em>한도가 400만 / 600만원으로 갈립니다</em></div>
+          <div class="xopts" role="group" aria-label="폐업 시기">
+            <button class="xopt" type="button" data-k="when" data-v="soon">폐업 예정 <small>· 곧 정리</small></button>
+            <button class="xopt" type="button" data-k="when" data-v="new">2025.7.11 이후 폐업</button>
+            <button class="xopt" type="button" data-k="when" data-v="old4">2023.1.1 ~ 2025.7.10 폐업</button>
+            <button class="xopt" type="button" data-k="when" data-v="pre">2023년 이전 폐업</button>
+          </div>
+        </div>
+
+        <div class="xq">
+          <div class="xq-h"><i>2</i>매장 전용면적 <em>임대차계약서·건축물대장 기준</em></div>
+          <div class="xarea">
+            <div class="xnum">
+              <input id="xArea" type="number" inputmode="decimal" min="1" max="999" step="0.5" placeholder="예: 20" aria-label="매장 전용면적">
+              <span class="xunit" role="group" aria-label="면적 단위">
+                <button type="button" class="on" data-unit="pyeong" aria-pressed="true">평</button>
+                <button type="button" data-unit="m2" aria-pressed="false">㎡</button>
+              </span>
+            </div>
+            <div class="xquick" role="group" aria-label="평수 빠른 선택">
+              <button type="button" data-quick="5">5평</button>
+              <button type="button" data-quick="10">10평</button>
+              <button type="button" data-quick="15">15평</button>
+              <button type="button" data-quick="20">20평</button>
+              <button type="button" data-quick="25">25평</button>
+              <button type="button" data-quick="30">30평</button>
+              <button type="button" data-quick="40">40평</button>
+            </div>
+          </div>
+          <p class="xnote">계약면적이 아니라 실제 영업에 쓴 <b>전용면적</b>입니다. 3.3㎡를 1평으로 계산합니다.</p>
+        </div>
+
+        <div class="xq">
+          <div class="xq-h"><i>3</i>임차 형태 <em>자가 건물·무상 임차는 지원 제외</em></div>
+          <div class="xopts" role="group" aria-label="임차 형태">
+            <button class="xopt" type="button" data-k="rent" data-v="paid">유상 임차 <small>· 월세·보증금 있음</small></button>
+            <button class="xopt" type="button" data-k="rent" data-v="free">무상 임차 <small>· 임대료 없이 사용</small></button>
+            <button class="xopt" type="button" data-k="rent" data-v="own">자가 건물</button>
+            <button class="xopt" type="button" data-k="rent" data-v="unknown">잘 모르겠어요</button>
+          </div>
+        </div>
+
+        <div class="xwait" id="xWait">
+          <b>3가지만 고르면 바로 계산됩니다</b>
+          <span>폐업 시기 · 전용면적 · 임차 형태</span>
+        </div>
+
+        <div class="xres" id="xRes" hidden aria-live="polite">
+          <div class="k" id="xResK">2026년 공고 기준 · 예상 국비 지원 한도</div>
+          <div class="big"><b id="xLimit">0</b><span id="xUnitLbl">만원</span></div>
+          <p class="bigsub" id="xLimitSub"></p>
+          <div class="xrows">
+            <div><span>면적 한도 (3.3㎡당 20만원)</span><b id="xAreaRow">-</b></div>
+            <div><span>폐업 시기 상한</span><b id="xCapRow">-</b></div>
+          </div>
+          <ul class="xmeta">
+            <li>지원액 = <b>철거 공급가액 · 면적 한도 · 폐업 시기 상한</b> 중 가장 작은 값</li>
+            <li>전자세금계산서의 <b>공급가액만</b> 지원 — 부가세 10%는 본인 부담</li>
+            <li>실제 철거비가 한도보다 적으면 <b>그 금액까지만</b> 지급됩니다</li>
+          </ul>
+          <div class="xwarn" id="xWarn" hidden></div>
+          <div class="xok" id="xOk" hidden></div>
+        </div>
+
+        <div class="xplan" id="xPlan" hidden>
+          <h4><span>Next</span>지금 할 일</h4>
+          <ol id="xPlanBody"></ol>
+        </div>
+      </div>
+
+      <div class="bridge">
+        <div class="k">디자인림 원스톱 철거</div>
+        <h3>철거 견적서부터 정산 서류까지,<br>공고 규격에 맞춰 챙겨 드립니다</h3>
+        <p>지원금 신청은 <b>대표자 본인이 온라인</b>으로 진행합니다(점포철거비는 소상공인24, 컨설팅·법률자문은 희망리턴패키지).
+          디자인림은 신청과 정산에 필요한 <b>철거 견적서 · 전자세금계산서 · 시공 전/후 사진 · 원상복구 증빙</b>을 규격에 맞게 준비해 드리고,
+          우리 가게가 해당되는지도 상담 때 같이 확인해 드립니다.</p>
+        <ul class="xchecks">
+          <li>국세청 사업자등록 철거업체 시공 (자력 철거 불가)</li>
+          <li>전자세금계산서 발급 · 계좌이체 증빙</li>
+          <li>철거 전·후 사진, 공사내역서 정리</li>
+          <li>원상복구 범위 · 철거 견적 상담</li>
+        </ul>
+        <div class="acts">
+          <a href="tel:010-3033-0629" class="btn btn-gold">📞 박태민 부장 전화 상담</a>
+          <a href="sms:010-3033-0629" class="btn btn-line">💬 문자로 문의</a>
+          <a href="/partial/" class="btn btn-line">🔨 부분 철거·원상복구</a>
+        </div>
+        <p class="note">※ 지원금 신청·대행은 하지 않습니다. 공단 심사 결과와 지급액은 디자인림이 보증할 수 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 폐업 지원 4종 ===================== -->
+  <section class="info">
+    <div class="narrow">
+      <span class="eyebrow">Hope Return</span>
+      <h2 class="sec-title" style="margin-top:10px">폐업하면 받을 수 있는 것,<br>4가지입니다</h2>
+      <p class="xsect-sub">희망리턴패키지 <b>원스톱폐업지원</b>은 네 가지를 각각 신청할 수 있고 서로 중복도 됩니다.
+        다만 <b>현금으로 나오는 건 점포철거비 하나</b>이고, 나머지는 전문가 상담·자금 지원입니다.</p>
+      <div class="xgrid">
+        <div class="xcell now">
+          <div class="t">점포철거비</div>
+          <div class="a">최대 600만원 · 실비</div>
+          <p>철거·원상복구 공급가액. 2026년 접수는 10월 21일 18시 마감.</p>
+        </div>
+        <div class="xcell">
+          <div class="t">사업정리 컨설팅</div>
+          <div class="a">무료 · 최대 3개 분야</div>
+          <p>재기전략·세무·부동산·심리·직무 중 선택. 2026년 접수 마감.</p>
+        </div>
+        <div class="xcell">
+          <div class="t">법률자문 · 채무조정</div>
+          <div class="a">무료</div>
+          <p>임대차·노무 자문, 개인파산·회생·워크아웃. 예산 소진 시까지 접수.</p>
+        </div>
+        <div class="xcell">
+          <div class="t">재기사업화 (재창업)</div>
+          <div class="a">국비 최대 2,000만원</div>
+          <p>2:1 매칭(자부담 1,000만원 기준). 2027년 1~2월 공고 예상.</p>
+        </div>
+      </div>
+
+      <div class="xstatus">
+        <b>2026년 12월 10일 기준 접수 상황</b>
+        <ul>
+          <li><b>점포철거비 · 사업정리컨설팅</b> — 2026년 접수는 10월 21일 18시 마감. 공단 안내상 2027년 사업은 <b>2027년 1월 공고 예정</b>이며 지원 요건·한도·일정은 바뀔 수 있습니다.</li>
+          <li><b>법률자문 · 채무조정</b> — 2026년 4월 3일부터 예산 소진 시까지 접수 중입니다.</li>
+          <li><b>2027년 예산</b> — 희망리턴패키지 3,153억원이 국회에서 확정됐습니다(2026.12.2). 점포철거비 단가·한도는 2027년 공고에서 다시 확인하세요.</li>
+        </ul>
+      </div>
+      <div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <a href="https://www.sbiz24.kr" target="_blank" rel="noopener" class="btn btn-emerald" style="font-size:13px;padding:11px 16px">🔎 소상공인24 공고 보기</a>
+        <a href="https://hope.sbiz.or.kr" target="_blank" rel="noopener" class="btn btn-line" style="font-size:13px;padding:11px 16px">📋 희망리턴패키지 안내</a>
+        <a href="tel:15330100" class="btn btn-line" style="font-size:13px;padding:11px 16px">☎ 1533-0100 (4번)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 철거비 체크 ===================== -->
+  <section class="info">
+    <div class="narrow">
+      <span class="eyebrow">Check First</span>
+      <h2 class="sec-title" style="margin-top:10px">철거 전에,<br>이 5가지는 꼭 확인하세요</h2>
+      <div class="tips">
+        <div class="tip">
+          <span class="no">1</span>
+          <div>
+            <b>철거 전에 신청하는 것이 원칙입니다</b>
+            <p><b>1차 신청 → 적격심사 → 철거·폐업 → 정산서류 → 지급</b> 순서입니다. 이미 철거했다면 1·2차 서류를 한꺼번에 내는 경로가 있었습니다(2026년 기준). 2027년에도 같은지는 공고에서 확인해야 합니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="no">2</span>
+          <div>
+            <b>직접 철거하면 지원되지 않습니다</b>
+            <p>국세청에 <b>사업자등록된 철거업체</b>를 통해야 하고, <b>전자세금계산서 공급가액</b>만 인정됩니다. 철거비는 부가세 포함 전액을 업체 계좌로 이체하거나 카드로 결제해야 하며 현금 거래는 인정되지 않습니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="no">3</span>
+          <div>
+            <b>자가 건물·무상 임차·주거용은 제외</b>
+            <p>유상 임대차계약서를 낼 수 있어야 합니다. 자가 건물(일부 지분 포함), 무상 임차, 건축물대장상 주거용, 비영리사업자는 대상이 아닙니다. 점포철거비는 <b>생애 1회</b>입니다.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="no">4</span>
+          <div>
+            <b>철거 전·후 사진을 먼저 남기세요</b>
+            <p>정산 때 <b>공사내역서·전자세금계산서(또는 카드전표)·이체확인증·철거 전후 사진</b>을 냅니다. 철거를 먼저 해버리면 전 사진을 다시 찍을 수 없으니, 비우기 전에 안·밖을 여러 각도로 찍어 두세요.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="no">5</span>
+          <div>
+            <b>접수는 예산 소진 시 조기 마감</b>
+            <p>2026년에는 1월 28일 시작해 <b>10월 21일 18시에 마감</b>됐습니다. 2027년 공고가 나오면 첫날 접수하는 편이 안전합니다. 폐업일이 2023년 1월 1일 이후여야 하는 점도 잊지 마세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 철거비 FAQ ===================== -->
+  <section class="info">
+    <div class="narrow">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title" style="margin-top:10px">폐업·철거비 자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>폐업지원금은 현금으로 얼마나 나오나요?</summary>
+          <div class="a">현금으로 나오는 건 <b>점포철거비</b> 하나입니다. 전용면적 3.3㎡당 20만원 이내, 폐업일이 2025년 7월 11일 이후면 최대 600만원(그 이전 2023.1.1~2025.7.10은 400만원)이고, 실제 낸 철거 공급가액이 더 적으면 그 금액까지만 지급됩니다. 부가세는 지원되지 않습니다.</div>
+        </details>
+        <details>
+          <summary>이미 가게를 비웠는데 지금도 신청할 수 있나요?</summary>
+          <div class="a">2026년 점포철거비 접수는 <b>10월 21일 18시에 마감</b>됐습니다. 2027년 사업은 공단 안내상 1월 공고 예정이라, 그때 <b>이미 철거한 경우의 인정 여부와 폐업일 기준</b>을 확인해야 합니다. 폐업일이 2023년 1월 1일 이후라면 서류를 모아 두세요 — 철거 전 사진, 임대차계약서, 건축물대장, 철거업체 공사내역서·세금계산서·이체확인증입니다.</div>
+        </details>
+        <details>
+          <summary>월세나 권리금도 지원되나요?</summary>
+          <div class="a">아니요. 점포철거비는 <b>철거·원상복구 공사비</b>만 실비로 지원합니다. 임차료·권리금·집기 처분 비용은 지원 항목이 아닙니다. 임대차 정리는 사업정리 컨설팅(부동산 분야)에서 상담받을 수 있습니다.</div>
+        </details>
+        <details>
+          <summary>600만원보다 많이 받을 수 있나요?</summary>
+          <div class="a">없습니다. 2026년 공고 기준으로 ① 전자세금계산서 공급가액 ② 전용면적 3.3㎡당 20만원 ③ 폐업 시기별 상한(400만/600만원) 중 <b>가장 작은 값</b>까지만 지급됩니다. 30평이면 면적 한도가 600만원이라 그 이상은 면적을 늘려도 오르지 않습니다.</div>
+        </details>
+        <details>
+          <summary>컨설팅·법률자문·채무조정은 어떻게 신청하나요?</summary>
+          <div class="a">점포철거비는 <b>소상공인24(sbiz24.kr)</b>, 사업정리 컨설팅·법률자문·채무조정은 <b>희망리턴패키지(hope.sbiz.or.kr)</b>에서 신청합니다. 셋은 무료이고 서로 중복 신청이 가능합니다. 2026년 기준 법률자문·채무조정은 예산 소진 시까지 접수했습니다.</div>
+        </details>
+        <details>
+          <summary>폐업하고 다시 장사하면 지원이 있나요?</summary>
+          <div class="a">희망리턴패키지 <b>재기사업화(재창업)</b>가 국비 최대 2,000만원을 지원합니다(2:1 매칭, 자부담 1,000만원 기준). 2026년 접수는 1월 30일~2월 27일이었고, 2027년 공고는 1~2월로 예상됩니다. 선정평가와 교육을 거치며, 사업계획서에 공사·집기 계획을 넣으면 유리합니다.</div>
+        </details>
+      </div>
+      <p class="disclaimer">
+        <b>자료 출처</b> — 중소벤처기업부·소상공인시장진흥공단 「2026년 희망리턴패키지 원스톱폐업지원」 모집 공고(2026.1.19, 2차 수정 2026.8.3)와 2026.10.20 마감 안내, 「2026년 희망리턴패키지 재기사업화」 공고, 중소벤처기업부 2027년 예산 보도자료(2026.12.3)를 바탕으로 정리했습니다. 확인일 2026년 12월 10일. 한도·요건은 2027년 공고에서 달라질 수 있으니 신청 전 공고문 원문을 확인하세요.
+      </p>
+    </div>
+  </section>
+  </div><!-- /paneExit -->
 
   <!-- ===================== FINAL CTA ===================== -->
   <section class="wrap" style="padding-bottom:10px">
@@ -757,7 +1137,7 @@
 
   var KIND = {cash:"현금 지원", loan:"융자(대출)", edu:"교육·컨설팅"};
   var KIND_CLS = {cash:"kind-cash", loan:"kind-loan", edu:"kind-edu"};
-  var ST_CLS = {"지금 접수":"st-open","2027년 대비":"st-next","연중·상시":"st-always","연말 마감":"st-warn"};
+  var ST_CLS = {"지금 접수":"st-open","2027년 대비":"st-next","2027 공고 대기":"st-next","연중·상시":"st-always","연말 마감":"st-warn"};
 
   var REGION_NAME = {seoul:"서울", gyeonggi:"경기", incheon:"인천", etc:"그 외 지역"};
   var STAGE_NAME = {pre:"예비 창업자", early:"창업 1년 이내", grow:"창업 1~3년", mature:"창업 3년 이상", exit:"폐업·업종전환 예정"};
@@ -773,15 +1153,15 @@
     /* 1. 폐업·업종전환 */
     if (s === "exit"){
       out.push(card({
-        kind:"cash", st:"지금 접수", title:"희망리턴패키지 원스톱폐업지원 — 점포철거비",
+        kind:"cash", st:"2027 공고 대기", title:"희망리턴패키지 원스톱폐업지원 — 점포철거비",
         org:"중소벤처기업부 · 소상공인시장진흥공단", cash:600, loan:0,
         amt:"최대 600만원", amtSub:"폐업일 2025.7.11 이후 · 3.3㎡당 20만원 이내",
         rows:[
           ["대상","폐업(예정) 소상공인 · 영업 60일 이상 · <b>유상 임대차</b> 매장 (자가·무상임차 불가)"],
-          ["접수","연중, 예산 소진 시 마감 · 점포철거비는 소상공인24에서 신청"],
+          ["접수","2026년 접수는 10월 21일 마감 → <b>2027년 1월 공고 예정</b> · 점포철거비는 소상공인24에서 신청"],
           ["팁","국세청 사업자등록 업체를 통한 철거만 인정 · 자력 철거 불가 · 전자세금계산서 공급가액만 지원"]
         ],
-        link:{t:"희망리턴패키지 안내", u:L.hope}, link2:{t:"점포철거비 신청(소상공인24)", u:L.sbiz24}
+        link:{t:"평수별 한도 계산하기 ↑", u:"#exit"}, link2:{t:"희망리턴패키지 안내", u:L.hope}
       }));
       out.push(card({
         kind:"cash", st:"2027년 대비", title:"희망리턴패키지 재기사업화(재창업)",
@@ -800,7 +1180,7 @@
         amt:"무료 (최대 3개 분야)", amtSub:"재기전략·세무·부동산·심리상담 등",
         rows:[
           ["대상","폐업(예정) 소상공인 — 점포철거비와 중복 신청 가능"],
-          ["접수","연중, 예산 소진 시 마감 (hope.sbiz.or.kr)"],
+          ["접수","2026년 접수는 10월 21일 마감 → 2027년 1월 공고 예정 (hope.sbiz.or.kr)"],
           ["팁","폐업 신고·집기 처분·임대차 정리까지 순서대로 안내받을 수 있습니다"]
         ],
         link:{t:"희망리턴패키지", u:L.hope}
@@ -1167,8 +1547,9 @@
       var rows = c.rows.map(function(r){
         return "<li><b>" + r[0] + "</b> " + r[1] + "</li>";
       }).join("");
-      var links = '<a class="cl" href="' + c.link.u + '" target="_blank" rel="noopener">' + c.link.t + ' ↗</a>';
-      if (c.link2) links += ' <a class="cl" href="' + c.link2.u + '" target="_blank" rel="noopener">' + c.link2.t + ' ↗</a>';
+      var extAttr = function(u){ return /^https?:/i.test(u) ? ' target="_blank" rel="noopener"' : ''; };
+      var links = '<a class="cl" href="' + c.link.u + '"' + extAttr(c.link.u) + '>' + c.link.t + ' ↗</a>';
+      if (c.link2) links += ' <a class="cl" href="' + c.link2.u + '"' + extAttr(c.link2.u) + '>' + c.link2.t + ' ↗</a>';
       return '<article class="card">' +
         '<div class="card-top"><span class="kind ' + KIND_CLS[c.kind] + '">' + KIND[c.kind] + '</span>' +
         '<span class="status ' + (ST_CLS[c.st] || "st-next") + '">' + c.st + '</span></div>' +
@@ -1245,8 +1626,189 @@
     window.scrollTo({top: top, behavior: "smooth"});
   });
 
+  /* ---------------- tabs ---------------- */
+  var paneBiz = $("paneBiz"), paneExit = $("paneExit");
+  var tabBiz = $("tabBiz"), tabExit = $("tabExit");
+  var heroBox = document.querySelector(".hero");
+
+  function setTab(name, scroll){
+    var exit = (name === "exit");
+    tabBiz.setAttribute("aria-selected", String(!exit));
+    tabExit.setAttribute("aria-selected", String(exit));
+    tabBiz.tabIndex = exit ? -1 : 0;
+    tabExit.tabIndex = exit ? 0 : -1;
+    paneBiz.hidden = exit;
+    paneExit.hidden = !exit;
+    if (heroBox) heroBox.hidden = exit ? false : !result.hidden;
+    try { history.replaceState(null, "", location.pathname + location.search + (exit ? "#exit" : "")); } catch(e){}
+    if (scroll){
+      var bar = document.querySelector(".tabbar");
+      var y = bar ? bar.getBoundingClientRect().top + window.pageYOffset - 62 : 0;
+      window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+    }
+  }
+  tabBiz.addEventListener("click", function(){ setTab("biz", true); });
+  tabExit.addEventListener("click", function(){ setTab("exit", true); });
+  [tabBiz, tabExit].forEach(function(t){
+    t.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var next = (t === tabBiz) ? "exit" : "biz";
+      setTab(next, false);
+      (next === "exit" ? tabExit : tabBiz).focus();
+    });
+  });
+  window.addEventListener("hashchange", function(){
+    setTab(location.hash === "#exit" ? "exit" : "biz", true);
+  });
+
+  /* ---------------- exit · 점포철거비 계산 ---------------- */
+  var XS = {when:null, rent:null, unit:"pyeong"};
+  var XCAP = {soon:600, "new":600, old4:400, pre:0};
+  var xArea = $("xArea"), xRes = $("xRes"), xWait = $("xWait");
+  var xPlan = $("xPlan"), xPlanBody = $("xPlanBody"), xUnitLbl = $("xUnitLbl");
+  var xReadyOnce = false;
+
+  function man(n){ return n.toLocaleString("ko-KR") + "만원"; }
+  function pyTxt(p){ return (Math.round(p * 10) / 10).toLocaleString("ko-KR") + "평"; }
+
+  function xSteps(excluded){
+    if (excluded){
+      return [
+        "사업정리 컨설팅(재기전략·세무·부동산)으로 폐업 정리와 임대차 마무리를 무료로 상담하세요.",
+        "재기사업화(재창업)는 국비 최대 2,000만원 — 2027년 1~2월 공고를 확인하세요.",
+        "원상복구·철거 비용은 <b>부분공사 계산기</b>로 먼저 잡아 두세요.",
+        "법률자문·채무조정은 예산 소진 시까지 별도로 접수합니다."
+      ];
+    }
+    if (XS.rent === "unknown"){
+      return [
+        "임대차계약서에서 <b>유상 임차</b>인지 확인하세요. 무상 임차·자가 건물은 지원 제외입니다.",
+        "건축물대장 용도가 주거용이 아닌 <b>상업용</b>인지 확인하세요.",
+        "철거 전에 안·밖 사진과 전용면적(㎡)을 미리 적어 두세요.",
+        "2027년 1월 공고에서 접수 기간과 요건을 확인하세요."
+      ];
+    }
+    if (XS.when === "soon"){
+      return [
+        "임대차계약서·건축물대장으로 <b>전용면적과 건물 용도</b>를 확인하세요.",
+        "철거 전 안·밖 사진을 여러 각도로 먼저 찍어 두세요 — 정산 때 필수입니다.",
+        "국세청 사업자등록 철거업체에서 견적·전자세금계산서 발행 조건을 확인하세요.",
+        "<b>2027년 1월 공고</b>에서 접수 기간·요건을 확인한 뒤 본인이 온라인으로 신청하세요."
+      ];
+    }
+    return [
+      "철거 전후 사진, 공사내역서, 전자세금계산서(또는 카드전표), 이체확인증을 모아 두세요.",
+      "<b>폐업사실증명원</b>을 발급받을 수 있는지 확인하세요 (정산 때 필요).",
+      "2027년 공고에서 <b>이미 철거한 경우</b>의 인정 여부와 폐업일 기준을 확인하세요.",
+      "세무·부동산 정리는 사업정리 컨설팅으로 함께 점검하세요."
+    ];
+  }
+
+  function xCalc(){
+    var raw = parseFloat(xArea.value);
+    var p = (isFinite(raw) && raw > 0) ? (XS.unit === "pyeong" ? raw : raw / 3.3) : 0;
+
+    if (!(XS.when && XS.rent && p)){
+      xWait.hidden = false; xRes.hidden = true; xPlan.hidden = true; xReadyOnce = false; return;
+    }
+
+    var cap = XCAP[XS.when];
+    var areaLimit = Math.floor(p * 20);
+    var limit = Math.min(areaLimit, cap);
+    var excluded = (XS.when === "pre" || XS.rent === "own" || XS.rent === "free");
+    var unknown = (XS.rent === "unknown");
+
+    xWait.hidden = true; xRes.hidden = false; xPlan.hidden = false;
+
+    $("xAreaRow").textContent = pyTxt(p) + " × 20만원 = " + man(areaLimit);
+    $("xCapRow").textContent = cap ? man(cap) : "지원 불가";
+
+    if (excluded){
+      $("xResK").textContent = "공고 기준 · 점포철거비 지원 대상 아님";
+      $("xLimit").textContent = "—";
+      xUnitLbl.hidden = true;
+      $("xLimitSub").textContent = (XS.when === "pre")
+        ? "폐업일이 2023년 1월 1일 이전이라 점포철거비를 받을 수 없습니다."
+        : "자가 건물·무상 임차는 점포철거비 지원 대상이 아닙니다.";
+    } else {
+      $("xResK").textContent = unknown
+        ? "2026년 공고 기준 · 예상 한도 (임차 형태 확인 필요)"
+        : "2026년 공고 기준 · 예상 국비 지원 한도";
+      $("xLimit").textContent = limit.toLocaleString("ko-KR");
+      xUnitLbl.hidden = false;
+      $("xLimitSub").textContent = pyTxt(p) + " × 20만원 = " + man(areaLimit) + " · 상한 " + man(cap) + " 이내";
+    }
+
+    var warn = $("xWarn"), ok = $("xOk");
+    warn.hidden = true; ok.hidden = true;
+    if (excluded){
+      warn.hidden = false;
+      warn.innerHTML = (XS.when === "pre")
+        ? "<b>폐업일 기준</b> — 2023년 1월 1일 이후 폐업만 대상입니다. 사업정리 컨설팅과 재기사업화는 별도로 신청할 수 있습니다."
+        : "<b>지원 제외</b> — 자가 건물(일부 지분 포함)·무상 임차·주거용 건물은 제외됩니다. 사업정리 컨설팅·법률자문·채무조정은 별도로 신청할 수 있습니다.";
+    } else if (unknown){
+      warn.hidden = false;
+      warn.innerHTML = "<b>확인 필요</b> — 임대차계약서(유상)와 건축물대장 용도(상업용)를 확인해야 정확한 대상 여부를 알 수 있습니다. 상담 때 같이 확인해 드립니다.";
+    } else {
+      ok.hidden = false;
+      ok.innerHTML = (XS.when === "soon")
+        ? "<b>폐업 예정</b> — 철거 전에 <b>철거 전 사진</b>과 임대차계약서·건축물대장을 준비해 두세요. 2027년 공고가 나오면 첫날 접수하는 편이 안전합니다."
+        : "<b>이미 폐업·철거</b> — 공사내역서·세금계산서·이체확인증·철거 전후 사진을 모아 두고, 2027년 공고에서 인정 여부를 확인하세요.";
+    }
+
+    xPlanBody.innerHTML = xSteps(excluded).map(function(t){ return "<li>" + t + "</li>"; }).join("");
+
+    if (!xReadyOnce){ xReadyOnce = true; setTimeout(function(){ if (!xRes.hidden) scrollToEl(xRes, 66); }, 260); }
+  }
+
+  function scrollToEl(el, offset){
+    var y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+  }
+
+  document.querySelectorAll("#paneExit .xopt").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.dataset.k;
+      XS[k] = b.dataset.v;
+      document.querySelectorAll('#paneExit .xopt[data-k="' + k + '"]').forEach(function(o){ o.classList.remove("sel"); });
+      b.classList.add("sel");
+      xCalc();
+    });
+  });
+
+  function xSetUnit(u){
+    XS.unit = u;
+    document.querySelectorAll(".xunit button").forEach(function(o){
+      var on = (o.dataset.unit === u);
+      o.classList.toggle("on", on);
+      o.setAttribute("aria-pressed", String(on));
+    });
+  }
+  document.querySelectorAll(".xunit button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var u = b.dataset.unit;
+      if (u === XS.unit) return;
+      var cur = parseFloat(xArea.value);
+      if (isFinite(cur) && cur > 0){
+        xArea.value = (u === "m2") ? Math.round(cur * 3.3 * 10) / 10 : Math.round(cur / 3.3 * 10) / 10;
+      }
+      xSetUnit(u);
+      xCalc();
+    });
+  });
+  document.querySelectorAll(".xquick button").forEach(function(b){
+    b.addEventListener("click", function(){
+      xArea.value = b.dataset.quick;
+      xSetUnit("pyeong");
+      xCalc();
+    });
+  });
+  xArea.addEventListener("input", xCalc);
+
   /* ---------------- init ---------------- */
   if (readURL()){ render(); } else { showStep(1); }
+  if (location.hash === "#exit") setTab("exit", false);
 })();
 </script>
 </body>
