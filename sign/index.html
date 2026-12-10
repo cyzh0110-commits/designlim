@@ -1115,7 +1115,7 @@
     var el = $('szArea');
     if(a>0){ el.hidden=false; el.textContent = '약 ' + (Math.round(a*10)/10) + '㎡'; }
     else { el.hidden=true; }
-    $('szUnknown').setAttribute('aria-pressed', (!st.size.w && !st.size.h)?'true':'false');
+    $('szUnknown').setAttribute('aria-pressed', (st.size.w==='모름' || st.size.h==='모름')?'true':'false');
   }
 
   function chipRow(host, opts, key, after){
