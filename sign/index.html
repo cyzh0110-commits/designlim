@@ -461,9 +461,8 @@
         { key:'board', label:'바탕판', hint:'바탕이 무엇인지에 따라 글자를 올리는 방법이 달라져요.', opts:[
           {v:'flex', label:'후렉스 판', img:'panel-plain', say:'천(후렉스)을 인쇄해 틀에 씌운 가장 흔한 판이에요.'},
           {v:'galva', label:'갈바·금속판', img:'panel-galva', say:'철판을 도장해 쓰는 판이에요. 글자를 붙이거나 뚫어서 만들어요.'},
-          {v:'osai', label:'오사이 간판(알루미늄 몰딩 틀)', img:'panel-osai', say:'알루미늄 몰딩 틀로 짜서 면을 끼우는 판이에요. 틀 금속 선이 그대로 보여 깔끔해요.'},
-          {v:'perfo', label:'갈바 레이저 타공판', img:'panel-perfo', say:'금속판에 상호를 뚫어서 만드는 판이에요. 낮에는 뚫린 글자가, 밤에는 뚫린 곳으로 빛이 나와요.'},
-          {v:'truss', label:'트러스바 프레임', img:'panel-truss', say:'철제 프레임이 겉으로 보이는 구조예요. 넓은 간판에 많이 써요.'}
+          {v:'osai', label:'알루미늄 몰딩 틀 간판(오사이)', img:'panel-osai', say:'얇은 알루미늄 몰딩으로 둘레를 마감한 판 간판이에요. 틀 금속 선이 그대로 보여 깔끔해요.'},
+          {v:'perfo', label:'갈바 레이저 타공판', img:'panel-perfo', say:'금속판에 상호를 뚫어서 만드는 판이에요. 낮에는 뚫린 글자가, 밤에는 뚫린 곳으로 빛이 나와요.'}
         ]},
         { key:'face', label:'글자 · 조명', hint:'조명을 넣는지, 어떤 글자를 올리는지 골라 주세요.', opts:[
           {v:'none', label:'비조명 인쇄면', img:'panel-plain', say:'낮에는 선명하지만 밤에는 거의 보이지 않아요.'},
@@ -489,6 +488,7 @@
           {v:'front', label:'글자 앞면이 빛남', img:'channel-front', say:'글자 앞면 전체가 빛나요. 밤에 멀리서도 잘 보이는 방식이에요.'},
           {v:'halo', label:'글자 뒤 벽이 빛남(후광)', img:'panel-halo', say:'글자 앞면은 어둡고 뒤 벽에 빛이 번져요. 벽 색·재질에 따라 느낌이 달라져요.'},
           {v:'side', label:'옆으로 빛남(측광)', img:'channel-front', say:'글자 옆면으로 빛이 나와요. 측광은 시안으로 보여 드려요.'},
+          {v:'both', label:'앞·뒤 모두 빛남', img:'panel-halo', say:'글자 앞면과 뒤쪽이 함께 빛나요. 밝고 화려한 느낌이에요.'},
           {v:'metal', label:'빛 없는 금속 글자', img:'channel-steel', say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
           {v:'reco', label:'추천 원함', img:'channel-front', say:'사진과 상호를 보내주시면 어울리는 방식으로 추천해 드려요.'}
         ]},
@@ -651,7 +651,7 @@
     { key:'zone', title:'권역', req:true, qs:'설치할 지역이 어디예요?', opts:['서울','경기 남부','경기 북부','인천','그 외'] },
     { key:'dong', title:'동네', type:'text', qs:'아시면 동네나 도로명을 적어 주세요. (선택)', ph:'예: 광주 곤지암읍' },
     { key:'floor', title:'설치 층수', req:true, qs:'간판을 다는 층이에요. 점포 계약 전이면 그것을 골라 주세요.', opts:['지하','1층','2층','3층','4층 이상','점포 계약 전'] },
-    { key:'height', title:'설치 높이(지면 기준)', qs:'간판 아래가 땅에서 얼마나 높은지예요. 사다리로 되는지, 고소작업차가 필요한지를 가르는 기준이에요.', opts:['3m 이하(사다리)','3~5m','5m 이상','모름'] },
+    { key:'height', title:'설치 높이(지면 기준)', qs:'가장 높은 간판의 윗부분이 땅에서 얼마나 높은지예요. 사다리로 되는지, 고소작업차가 필요한지를 가르는 기준이에요.', opts:['3m 이하(사다리)','3~5m','5m 이상','모름'] },
     { key:'old', title:'기존 간판', req:true, qs:'지금 달려 있는 간판은 어떻게 할까요?', opts:['떼고 새로(철거)','기존 틀 재사용','없음(신규)','판단 못함'] },
     { key:'face', title:'설치 위치', qs:'어디에 다는 간판인지 알려 주세요. 여러 곳이면 하나만 골라도 돼요.', opts:['전면(정문 위)','측면','전면+측면','유리창 안쪽','실내(카운터·벽)','기둥·모퉁이','모름'] },
     { key:'wall', title:'외벽 재질', qs:'고정 방법이 달라지는 부분이에요. 모르면 사진으로 확인해요.', opts:['유리','돌·타일','금속 판넬','스티로폼 외벽(드라이비트)','콘크리트·벽돌','모름'] },
@@ -728,9 +728,7 @@
       art.querySelector('.catbody').hidden = !open;
       if(open){
         if(!has(cat.id)){
-          st.cats[cat.id]={};
-          var g0 = cat.groups.filter(function(g){ return !g.show || g.show(st.cats[cat.id]); })[0];
-          if(g0 && !g0.multi && g0.opts && g0.opts[0]) st.cats[cat.id][g0.key] = g0.opts[0].v;
+          st.cats[cat.id]={ __on:1 };
         }
         renderCat(cat);
         var s0 = st.cats[cat.id]||{};
@@ -742,7 +740,7 @@
           var o = g.opts.filter(function(q){ return q.v===v; })[0];
           if(o) pick = o;
         });
-        paintPreview(cat, pick || cat.groups[0].opts[0]);
+        paintPreview(cat, pick || { img: cat.thumb, label: '추천 요청', say: '세부 방식을 고르지 않아도 접수돼요. 가게 사진을 보내주시면 어울리는 방식으로 골라 드려요.' });
         art.querySelector('.catbody').scrollIntoView({block:'nearest', behavior:'smooth'});
       }
       syncCards();
@@ -1255,7 +1253,7 @@
       });
       parts.push(labs.join('·'));
     });
-    return parts.join(' / ');
+    return parts.join(' / ') || '추천 요청';
   }
 
   function summaryLines(short){
@@ -1274,7 +1272,7 @@
     var high = (s.height==='3~5m' || s.height==='5m 이상');
     if(floor==='2층'||floor==='3층'||floor==='4층 이상'||high) t.push('★스카이 예상');
     if(s.old==='떼고 새로(철거)') t.push('★철거');
-    if(has('light')) t.push('★특수조명');
+    if(has('light') && st.cats.light.type) t.push('★특수조명');
     var permit = (floor==='4층 이상');
     var area = widthMeters()*heightMeters();
     if(area>=5) permit = true;
