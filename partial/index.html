@@ -1156,7 +1156,7 @@ function updateProgress(){
       '<div class="btnrow"><a class="btn btn-teal" href="' + smsHref(false) + '" id="bigSms">💬 문자로 상담</a>' +
       '<a class="btn btn-primary" href="tel:010-3033-0629" id="bigCall">📞 바로 전화</a></div></div>';
   } else if(c.count > 0 && c.count < 3){
-    lb = '<div class="locks"><span class="lk">🔒</span><div>최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다.<br><b>현재 ' + c.count + '개 선택됨</b> · 1개만 더 고르시면 모든 금액이 열립니다.</div></div>';
+    lb = '<div class="locks"><span class="lk">🔒</span><div>최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다.<br><b>현재 ' + c.count + '개 선택됨</b> · ' + (3 - c.count) + '개만 더 고르시면 모든 금액이 열립니다.</div></div>';
   }
   $('lockbox').innerHTML = lb;
   if($('bigSms')) $('bigSms').addEventListener('click', function(){ openModal(); });
@@ -1194,7 +1194,7 @@ function renderGuide(){
     if(key !== S._guideKey){ $('gcards').innerHTML = ''; }
   } else if(c.count > 0 && c.count < 3){
     var recs = recommend(c);
-    $('gtext').textContent = '1개만 더 고르시면 상세 내역이 열려요';
+    $('gtext').textContent = (3 - c.count) + '개만 더 고르시면 상세 내역이 열려요';
     $('gsub').textContent = '같이 하면 현장 기본비가 한 번만 들어갑니다.';
     $('gclear').hidden = true;
     if(key !== S._guideKey){
