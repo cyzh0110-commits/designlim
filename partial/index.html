@@ -23,6 +23,7 @@
     color-scheme:light;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;overflow-x:hidden}
   body{padding-bottom:env(safe-area-inset-bottom)}
   img{max-width:100%;display:block}
@@ -799,7 +800,17 @@ function $(id){ return document.getElementById(id); }
 function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
 function man(n){ return (Math.round(n/10000)).toLocaleString('ko-KR') + '만'; }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function tradesOf(){ return CAT.types[S.type] ? CAT.types[S.type].trades : []; }
+var ORDER = {
+  c: ['gabyeok','elec','floor','paint','film','paper','plumbing','tile','door'],
+  r: ['paper','flooring','film','bath','sink','light','paint','rgabyeok']
+};
+function tradesOf(){
+  if(!CAT.types[S.type]) return [];
+  var ord = ORDER[S.type] || [];
+  return CAT.types[S.type].trades.slice().sort(function(a,b){
+    return ord.indexOf(a.id) - ord.indexOf(b.id);
+  });
+}
 function tradeDef(id){ var a=tradesOf(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
 
 /* ---------- 상태 초기화 & 계산 ---------- */
