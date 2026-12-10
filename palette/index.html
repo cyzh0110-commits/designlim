@@ -1104,7 +1104,7 @@
   ];
 
   var PRESETS = [
-    {id:"p1", name:"웜 오크 카페", biz:"카페 · 베이커리", sp:"cafe", f:"dew2632", w:"paint-cream", a:"cream", k:"3000"},
+    {id:"p1", name:"웜 오크 카페", biz:"카페 · 베이커리", sp:"cafe", f:"dew2632", w:"paint-cream", a:"gold", k:"3000"},
     {id:"p2", name:"허니 베이커리", biz:"베이커리 · 디저트", sp:"cafe", f:"dew2632", w:"tam-oak", a:"gold", k:"2700"},
     {id:"p3", name:"세이지 브런치", biz:"브런치 · 플라워", sp:"cafe", f:"dew4608", w:"paint-sage", a:"sage", k:"4000"},
     {id:"p4", name:"크림 뷰티", biz:"뷰티 · 네일", sp:"beauty", f:"det6572", w:"paint-cream", a:"blush", k:"4000"},
@@ -1174,7 +1174,7 @@
   }
 
   /* ==================== 3. STATE ==================== */
-  var state = {s:"cafe", f:"dew2632", w:"paint-cream", a:"cream", k:"3000"};
+  var state = {s:"cafe", f:"dew2632", w:"paint-cream", a:"gold", k:"3000"};
   var customAcc = null;
 
   function parseURL(){
@@ -1319,7 +1319,7 @@
       var span = wdt;
       for (var j=0;j<xs;j++){
         var dx = l + span*j/xs;
-        x.drawImage(tex, 0, sy, tex.width, sh, dx, y0, span/xs + 1.4, bandH + 0.8);
+        x.drawImage(tex, 0, sy, tex.width, sh, dx, y0, span/xs + 1.6, bandH + 1.6);
       }
     }
     /* shading from the base photo */
