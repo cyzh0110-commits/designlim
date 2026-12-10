@@ -527,6 +527,91 @@
   }
   .opt-more:hover { color: var(--teal-dark); border-color: var(--teal); }
 
+  /* 선택 설비 단계·수량 조절 (3.5) */
+  .opt-tune {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-tune[hidden] { display: none; }
+  .tune-item {
+    border: 1.5px solid var(--teal);
+    background: var(--teal-soft);
+    border-radius: 11px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tune-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tune-head .nm { font-size: 12px; font-weight: 700; line-height: 1.3; word-break: keep-all; }
+  .tune-head .pr { font-size: 11.5px; font-weight: 800; color: var(--teal-dark); white-space: nowrap; }
+  .tune-tiers { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tier-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .tier-chip b { color: var(--teal-dark); font-weight: 800; }
+  .tier-chip.on {
+    border-color: var(--teal-dark);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--teal-dark);
+  }
+  .tune-count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .tune-count input {
+    width: 52px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 4px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+  }
+  .tune-note {
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    word-break: keep-all;
+  }
+  .min-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--accent-warn);
+    border: 1px solid var(--accent-warn);
+    border-radius: 4px;
+    padding: 0 4px;
+    margin-left: 2px;
+  }
+
   /* Variant rows (hood / hvac units) */
   .seg-row {
     margin-top: 9px;
@@ -1392,23 +1477,10 @@
         <span class="sec-title">4. 추가 설비 옵션</span>
         <span class="sec-badge" id="badgeOptCount">1개 선택</span>
       </div>
-      <p class="sec-hint">고른 업종의 <b>기본 설비는 켜 두었습니다.</b> 필요 없는 것은 눌러서 끄세요.</p>
+      <p class="sec-hint">고른 업종의 <b>기본 설비는 켜 두었습니다.</b> 필요 없는 것은 눌러서 끄고, 켠 설비는 아래에서 <b>단계·수량</b>을 고르세요. 표시 금액은 공급가(부가세 별도)입니다.</p>
       <div class="opt-grid" id="optGrid"></div>
       <button class="opt-more" id="optMore" aria-expanded="false">그 외 설비 더보기</button>
-      <div class="seg-row" id="hoodRow" hidden>
-        <span>🌀 후드 · 조리기기 대수</span>
-        <div class="seg" data-seg="hood">
-          <button data-v="2">2대 이하 · 150만</button>
-          <button data-v="3">3대 이상 · 220만</button>
-        </div>
-      </div>
-      <div class="seg-row" id="hvacRow" hidden>
-        <span>❄️ 냉난방 · 실내기 대수</span>
-        <div class="seg" data-seg="hvac">
-          <button data-v="1">1대 · 250만</button>
-          <button data-v="2">2대 · 450만</button>
-        </div>
-      </div>
+      <div class="opt-tune" id="optTune" hidden></div>
     </div>
 
     <!-- 5. 간판 -->
@@ -1425,6 +1497,13 @@
           <span class="wr">
             <input type="number" id="signWidth" min="1" max="20" step="0.5" value="4" aria-label="간판 전면 폭(m)">
             m <span id="signOver"></span>
+          </span>
+        </div>
+        <div class="mini-row" id="signCharsRow" hidden>
+          <span>상호 글자 수 <small style="font-weight:500;color:var(--ink-muted);">6자부터 자당 20만 가산</small></span>
+          <span class="wr">
+            <input type="number" id="signChars" min="2" max="20" step="1" value="5" aria-label="상호 글자 수">
+            자 <span id="signCharAdd"></span>
           </span>
         </div>
         <button class="check-row" id="signDemo" aria-pressed="true">
@@ -1450,11 +1529,11 @@
           <div class="fm-hero-sub">관공서 시공 출신 FM 정석 공정 · 기초부터 A/S까지 끝까지 책임</div>
         </div>
         <div class="quote-hero-label">
-          <span>예상 공사금액 (부가세 별도)</span>
+          <span>예상 공사금액 (공급가 기준 · 부가세 별도)</span>
           <span class="num" id="heroSummaryTag">기본 상가·매장 · 12평</span>
         </div>
-        <div class="quote-hero-amount num" id="heroAmount">2,640만 원~</div>
-        <div class="quote-hero-sub num" id="heroSub">부가세 별도 · 실측 및 마감 선택에 따라 변동</div>
+        <div class="quote-hero-amount num" id="heroAmount">-</div>
+        <div class="quote-hero-sub num" id="heroSub">공급가 기준 · 실측 및 마감 선택에 따라 변동</div>
       </div>
       <div class="warn-line" id="heroWarn" hidden></div>
 
@@ -1465,6 +1544,7 @@
         <div class="sum-row"><span class="lbl">인테리어 / 간판</span><span class="val num" id="sumSplit">인테리어 약 980만 · 간판 미선택</span></div>
         <div class="sum-row"><span class="lbl">철거 · 마감</span><span class="val" id="sumSpec">부분 철거 · 표준형</span></div>
         <div class="sum-row"><span class="lbl">선택 설비</span><span class="val" id="sumOpts">없음</span></div>
+        <div class="sum-row"><span class="lbl">선택 설비 합계 (공급가 기준)</span><span class="val num" id="sumOptTotal">없음</span></div>
         <div class="sum-row"><span class="lbl">간판 단계</span><span class="val" id="sumSign">미선택</span></div>
       </div>
 
@@ -1493,8 +1573,9 @@
       
 
       <p class="notice">
-        ※ 본 계산기는 실측 전 예비 예산 파악용 기준입니다. <b>인허가·소방필증(완비증명 150~300만)·용도변경(200~400만) 비용은 포함되지 않습니다.</b> 한전 승압(kW당 약 12~13만 원), 집기·폐기물 초과 차수(1차당 33만 원), 간판 스카이·옥외광고물 신고는 현장 여건에 따라 별도입니다.<br>
-        ※ 간판 단계가는 부가세 별도 공급가이며, 철거 63만 원과 전면 4m 초과 m당 25만 원이 별도 가산됩니다.<br>
+        ※ 본 계산기는 실측 전 예비 예산 파악용 기준입니다. <b>인허가·소방필증(완비증명 150~300만)·용도변경(200~400만) 비용은 포함되지 않습니다.</b><br>
+        ※ 별도 항목 — 창호·샷시 교체(실측 후 ㎡ 25~40만) · 한전 승압(kW당 약 12~13만) · 폐기물 1톤 초과 차수(차수당 35~45만) · 냉난방기 철거·이전(대당 30~50만) · 야간·주말 공사 노무비 할증 · 주방기기·집기·석면 해체 · <b>세차 정화조·방류 연결</b> · 간판 스카이(1일 70만)·옥외광고물 신고(15만) · 철거 후 외벽 보수.<br>
+        ※ 설비·인테리어 금액은 공급가(부가세 별도) 기준입니다. 간판 4~5단계는 상호 5자까지 기본이고 6자부터 자당 20만 원이 가산되며, 간판 철거 63만 원과 전면 4m 초과 m당 25만 원도 별도입니다.<br>
         ※ 디자인림 (경기 광주시 곤지암읍 광여로 748-16 · 담당 박태민 부장 010-3033-0629)
       </p>
     </div>
@@ -1578,7 +1659,7 @@
 
 <div class="price-bar" id="priceBar">
   <div>
-    <span class="pb-lbl">예상 공사금액 (부가세 별도)</span>
+    <span class="pb-lbl">예상 공사금액 (공급가 · 부가세 별도)</span>
     <span class="pb-val num" id="priceBarVal">-</span>
   </div>
   <a href="#resultTop">견적 자세히 보기</a>
@@ -1611,6 +1692,7 @@
 
 <script type="application/json" id="catalog">
 {
+  "version": "3.5",
   "groups": [
     {
       "id": "food",
@@ -1684,7 +1766,6 @@
     "epoxy",
     "oilsep",
     "dog_wp",
-    "dog_vent",
     "oa_floor",
     "shower",
     "hvac",
@@ -1692,141 +1773,482 @@
     "sprinkler",
     "gas",
     "sound",
-    "protect"
+    "protect",
+    "partition"
   ],
   "opts": {
     "plumb": {
       "emoji": "🚰",
       "name": "수도·배수 수전",
-      "one": "싱크대·세면대·배수구 등 기본 수도설비 공사 (30만~)",
-      "amt": 300000,
-      "p15": 800000
+      "one": "싱크대·세면대·배수구 등 기본 수도설비",
+      "tiers": [
+        {
+          "k": "one",
+          "label": "1개소",
+          "amt": 400000
+        },
+        {
+          "k": "two",
+          "label": "2~3개소",
+          "amt": 700000
+        }
+      ],
+      "default": "one",
+      "bar": "plumb"
     },
     "bath": {
       "emoji": "🚿",
       "name": "화장실 신설·방수",
-      "one": "변기·세면대·타일·방수까지 화장실을 새로 만듭니다",
-      "amt": 3000000,
-      "p20": 4200000
+      "one": "변기·세면대·타일·방수까지 화장실을 새로",
+      "tiers": [
+        {
+          "k": "p2",
+          "label": "2평 리모델링",
+          "amt": 3000000
+        },
+        {
+          "k": "p3",
+          "label": "3평",
+          "amt": 4200000
+        },
+        {
+          "k": "two",
+          "label": "2개소",
+          "amt": 6500000
+        },
+        {
+          "k": "new",
+          "label": "신설 2평",
+          "amt": 4500000
+        }
+      ],
+      "default": "p2",
+      "note": "기존 배관 자리 기준 · 배관을 새로 빼면 '신설'을 고르세요",
+      "bar": "plumb"
     },
     "hood": {
       "emoji": "🌀",
       "name": "주방 후드·덕트",
       "one": "조리 열기와 냄새를 바깥으로 빼냅니다",
-      "amt": 1500000,
-      "amtHigh": 2200000
+      "tiers": [
+        {
+          "k": "two",
+          "label": "2대 이하",
+          "amt": 1500000
+        },
+        {
+          "k": "three",
+          "label": "3대 이상",
+          "amt": 2200000
+        },
+        {
+          "k": "over2",
+          "label": "2대·덕트 10m 초과",
+          "amt": 2300000
+        },
+        {
+          "k": "over3",
+          "label": "3대·덕트 10m 초과",
+          "amt": 3000000
+        }
+      ],
+      "default": "two",
+      "bar": "plumb"
     },
     "kitchen": {
       "emoji": "🍳",
       "name": "식당 주방설비",
-      "one": "주방 바닥 방수·배수와 스텐 작업대까지 넣습니다",
-      "amt": 4000000,
-      "p20": 6000000
+      "one": "주방 바닥 방수·배수와 스텐 작업대까지",
+      "tiers": [
+        {
+          "k": "std",
+          "label": "주방 면적 기준",
+          "amt": 1500000,
+          "perUnit": 450000
+        }
+      ],
+      "count": {
+        "label": "주방 면적",
+        "suffix": "평",
+        "auto": 0.3,
+        "def": 1,
+        "step": 0.5,
+        "min": 1,
+        "max": 60
+      },
+      "default": "std",
+      "bar": "plumb"
     },
     "glassdoor": {
       "emoji": "🚪",
-      "name": "외부 강화도어",
-      "one": "매장 출입문을 유리문으로 새로 답니다",
-      "amt": 1100000
+      "name": "출입문",
+      "one": "매장 출입문을 새로 답니다",
+      "tiers": [
+        {
+          "k": "glass",
+          "label": "강화도어",
+          "amt": 1100000
+        },
+        {
+          "k": "auto",
+          "label": "자동문",
+          "amt": 2800000
+        }
+      ],
+      "default": "glass",
+      "bar": "wood"
     },
     "folding": {
       "emoji": "🪟",
       "name": "전면 폴딩도어",
-      "one": "전면을 접이식 유리문으로 열리게 만듭니다",
-      "amt": 2200000
+      "one": "전면을 접이식 유리문으로 열리게",
+      "tiers": [
+        {
+          "k": "new",
+          "label": "신규 설치",
+          "amt": 2200000
+        },
+        {
+          "k": "re",
+          "label": "탈거·재설치",
+          "amt": 1000000
+        }
+      ],
+      "default": "new",
+      "bar": "wood"
     },
     "facade": {
       "emoji": "⛺",
       "name": "외부 파사드·어닝",
       "one": "건물 전면을 꾸미고 차양을 답니다",
-      "amt": 3000000,
-      "p20": 4500000
+      "tiers": [
+        {
+          "k": "part",
+          "label": "부분(도장·필름·어닝)",
+          "amt": 1500000
+        },
+        {
+          "k": "m6",
+          "label": "1면 6m 이하",
+          "amt": 3000000
+        },
+        {
+          "k": "over",
+          "label": "6m 초과·코너",
+          "amt": 5000000
+        }
+      ],
+      "default": "m6",
+      "bar": "wood"
     },
     "leveling": {
       "emoji": "🧱",
       "name": "바닥 수평몰탈",
       "one": "울퉁불퉁한 바닥을 평평하게 잡아 줍니다",
-      "amt": 900000,
-      "p15": 1200000
+      "tiers": [
+        {
+          "k": "part",
+          "label": "부분 보수",
+          "amt": 800000
+        },
+        {
+          "k": "all",
+          "label": "전체 (평당 6.5)",
+          "perP": 65000,
+          "min": 800000
+        }
+      ],
+      "default": "part",
+      "bar": "floor"
     },
     "epoxy": {
       "emoji": "🧪",
       "name": "바닥 에폭시·배수",
-      "one": "물 쓰는 바닥에 구배를 잡고 배수구를 만듭니다",
-      "perP": 130000
+      "one": "물 쓰는 바닥에 구배를 잡고 배수구까지",
+      "tiers": [
+        {
+          "k": "kitchen",
+          "label": "주방·작업장만",
+          "perP": 90000,
+          "pct": 0.3,
+          "min": 1200000
+        },
+        {
+          "k": "all",
+          "label": "전체 코팅 (평당 9)",
+          "perP": 90000,
+          "min": 0
+        },
+        {
+          "k": "lining",
+          "label": "전체 라이닝+구배 (평당 13)",
+          "perP": 130000,
+          "min": 0
+        }
+      ],
+      "default": "kitchen",
+      "note": "매장 전체에 깔면 ②③ · 물 쓰는 구역만이면 ①",
+      "bar": "floor"
     },
     "oilsep": {
       "emoji": "🛢️",
       "name": "유수분리조",
-      "one": "기름 섞인 물을 걸러서 내보내는 설비입니다",
-      "amt": 2500000
+      "one": "기름 섞인 물을 걸러서 내보냅니다",
+      "tiers": [
+        {
+          "k": "trap",
+          "label": "주방 그리스 트랩",
+          "amt": 600000
+        },
+        {
+          "k": "buried",
+          "label": "세차 매립형",
+          "amt": 2500000
+        },
+        {
+          "k": "large",
+          "label": "대형",
+          "amt": 4000000
+        }
+      ],
+      "default": "trap",
+      "note": "정화조·방류 연결 공사는 별도입니다",
+      "bar": "plumb"
     },
     "dog_wp": {
       "emoji": "🐾",
-      "name": "애견 바닥 방수·드레인",
-      "one": "소변·세척수 대비 방수·구배·논슬립 마감",
-      "amt": 2500000,
-      "p15": 3800000
-    },
-    "dog_vent": {
-      "emoji": "🌬️",
-      "name": "애견 환기·탈취·펜스",
-      "one": "탈취 환기와 펜스·샤워존 급배수까지 넣습니다",
-      "amt": 3500000,
-      "p15": 5000000
+      "name": "애견 위생설비",
+      "one": "방수·드레인에 환기·탈취까지 한 번에",
+      "tiers": [
+        {
+          "k": "wash",
+          "label": "세척구역만",
+          "amt": 2000000
+        },
+        {
+          "k": "all",
+          "label": "전체 방수 (평당 20)",
+          "perP": 200000,
+          "min": 2500000
+        },
+        {
+          "k": "vent",
+          "label": "+환기·탈취",
+          "amt": 4000000
+        },
+        {
+          "k": "hotel",
+          "label": "호텔·유치원",
+          "amt": 7500000
+        }
+      ],
+      "default": "all",
+      "bar": "floor"
     },
     "oa_floor": {
       "emoji": "🔌",
       "name": "OA플로어 (이중바닥)",
       "one": "바닥 배선을 덮는 이중바닥, 좌석 배선 정리",
-      "perP": 120000
+      "tiers": [
+        {
+          "k": "std",
+          "label": "평당 12",
+          "perP": 120000
+        }
+      ],
+      "default": "std",
+      "bar": "floor"
     },
     "shower": {
       "emoji": "🚿",
       "name": "샤워·탈의실",
-      "one": "샤워실·탈의실 방수와 급배수까지 만듭니다",
-      "amt": 4500000
+      "one": "샤워실·탈의실 방수와 급배수까지",
+      "tiers": [
+        {
+          "k": "one",
+          "label": "1실 (1~2구)",
+          "amt": 2800000
+        },
+        {
+          "k": "two",
+          "label": "남녀 2실",
+          "amt": 5800000
+        },
+        {
+          "k": "big",
+          "label": "각 3구↑ + 락커",
+          "amt": 8000000
+        }
+      ],
+      "default": "one",
+      "bar": "plumb"
     },
     "hvac": {
       "emoji": "❄️",
       "name": "천장형 냉난방기",
-      "one": "천장에 매립하는 에어컨, 제품값 포함입니다",
-      "amt": 2500000,
-      "amtHigh": 4500000
+      "one": "천장 매립 에어컨, 제품값 포함",
+      "tiers": [
+        {
+          "k": "15",
+          "label": "15평형",
+          "perUnit": 2300000
+        },
+        {
+          "k": "23",
+          "label": "23평형",
+          "perUnit": 2900000
+        },
+        {
+          "k": "30",
+          "label": "30평형",
+          "perUnit": 3600000
+        }
+      ],
+      "count": {
+        "label": "실내기",
+        "suffix": "대",
+        "auto": 0,
+        "def": 1,
+        "step": 1,
+        "min": 1,
+        "max": 12
+      },
+      "default": "15",
+      "bar": "elec"
     },
     "panel": {
       "emoji": "⚡",
-      "name": "분전반 신설",
-      "one": "매장 전용 두꺼비집을 새로 답니다 (승압 별도)",
-      "amt": 800000,
-      "p20": 1200000
+      "name": "분전반",
+      "one": "매장 전용 두꺼비집 (한전 승압 별도)",
+      "tiers": [
+        {
+          "k": "repl",
+          "label": "교체",
+          "amt": 800000
+        },
+        {
+          "k": "add",
+          "label": "회로 증설",
+          "amt": 1500000
+        }
+      ],
+      "default": "repl",
+      "bar": "elec"
     },
     "sprinkler": {
       "emoji": "🧯",
       "name": "소방·스프링클러",
-      "one": "감지기·스프링클러를 옮기거나 새로 답니다",
-      "amt": 1800000,
-      "p20": 2800000
+      "one": "감지기·스프링클러 이설·신설",
+      "tiers": [
+        {
+          "k": "std",
+          "label": "기본 100 + 평당 5",
+          "amt": 1000000,
+          "perP": 50000
+        }
+      ],
+      "default": "std",
+      "note": "소방필증·완비증명 대행은 별도",
+      "bar": "plumb"
     },
     "gas": {
       "emoji": "🔥",
       "name": "온수기·가스배관",
-      "one": "온수기 설치와 도시가스 배관을 잇습니다",
-      "amt": 1200000
+      "one": "온수기 설치와 도시가스 배관 연결",
+      "tiers": [
+        {
+          "k": "std",
+          "label": "온수기+배관",
+          "amt": 1200000
+        }
+      ],
+      "default": "std",
+      "bar": "plumb"
     },
     "sound": {
       "emoji": "🔇",
-      "name": "방음·흡음 보강",
-      "one": "옆 가게·위층으로 소리가 새지 않게 막습니다",
-      "amt": 1800000,
-      "p20": 2800000
+      "name": "방음·흡음",
+      "one": "옆 가게·위층으로 소리가 새지 않게",
+      "tiers": [
+        {
+          "k": "absorb",
+          "label": "흡음 (평당 4)",
+          "perP": 40000
+        },
+        {
+          "k": "room",
+          "label": "실 방음",
+          "perUnit": 2500000
+        },
+        {
+          "k": "vibe",
+          "label": "바닥 방진 (평당 15)",
+          "perP": 150000
+        }
+      ],
+      "count": {
+        "label": "방음 실수",
+        "suffix": "실",
+        "auto": 0,
+        "def": 1,
+        "step": 1,
+        "min": 1,
+        "max": 12
+      },
+      "default": "absorb",
+      "bar": "wood"
     },
     "protect": {
       "emoji": "🛡️",
-      "name": "엘리베이터·보양",
-      "one": "자재 옮길 때 건물이 상하지 않게 보호합니다",
-      "amt": 400000,
-      "p25": 700000
+      "name": "양중·보양",
+      "one": "자재 양중과 건물 보양 작업",
+      "tiers": [
+        {
+          "k": "cover",
+          "label": "보양",
+          "amt": 500000
+        },
+        {
+          "k": "ladder",
+          "label": "계단·사다리차",
+          "amt": 900000
+        },
+        {
+          "k": "under",
+          "label": "지하·협소 반입",
+          "amt": 1300000
+        }
+      ],
+      "default": "cover",
+      "bar": "setup"
+    },
+    "partition": {
+      "emoji": "🧱",
+      "name": "칸막이 (실 추가)",
+      "one": "석고+ABS도어+도장 기준, 실당",
+      "tiers": [
+        {
+          "k": "gypsum",
+          "label": "석고+도어",
+          "perUnit": 1300000
+        },
+        {
+          "k": "glass",
+          "label": "유리 파티션",
+          "perUnit": 2200000
+        }
+      ],
+      "count": {
+        "label": "칸막이",
+        "suffix": "실",
+        "auto": 0,
+        "def": 1,
+        "step": 1,
+        "min": 1,
+        "max": 20
+      },
+      "default": "gypsum",
+      "bar": "wood"
     }
   },
   "biz": {
@@ -1855,6 +2277,7 @@
         "facade",
         "leveling"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "food": {
@@ -1883,6 +2306,9 @@
         "gas",
         "facade"
       ],
+      "tier": {
+        "bath": "p2"
+      },
       "defaultDemo": "part"
     },
     "takeout": {
@@ -1911,6 +2337,7 @@
         "glassdoor",
         "bath"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "shop": {
@@ -1936,6 +2363,7 @@
         "panel",
         "glassdoor"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "retail": {
@@ -1961,6 +2389,7 @@
         "leveling",
         "glassdoor"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "flower": {
@@ -1988,6 +2417,7 @@
         "hvac",
         "leveling"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "unmanned": {
@@ -2015,6 +2445,7 @@
         "sprinkler",
         "glassdoor"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "pc": {
@@ -2042,8 +2473,12 @@
       ],
       "rec": [
         "sound",
-        "bath"
+        "bath",
+        "partition"
       ],
+      "tier": {
+        "hvac": "23"
+      },
       "defaultDemo": "part"
     },
     "karaoke": {
@@ -2069,8 +2504,12 @@
       ],
       "rec": [
         "hvac",
-        "bath"
+        "bath",
+        "partition"
       ],
+      "tier": {
+        "sound": "room"
+      },
       "defaultDemo": "part"
     },
     "study": {
@@ -2096,8 +2535,12 @@
       ],
       "rec": [
         "bath",
-        "sound"
+        "sound",
+        "partition"
       ],
+      "tier": {
+        "hvac": "23"
+      },
       "defaultDemo": "part"
     },
     "beauty": {
@@ -2125,6 +2568,7 @@
         "gas",
         "hvac"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "dog": {
@@ -2148,10 +2592,13 @@
         "dog_wp"
       ],
       "rec": [
-        "dog_vent",
         "bath",
-        "sound"
+        "sound",
+        "partition"
       ],
+      "tier": {
+        "dog_wp": "all"
+      },
       "defaultDemo": "part"
     },
     "carwash": {
@@ -2172,14 +2619,17 @@
       "minCost": 22800000,
       "risk": "폐수 배출시설 신고 + 유수분리조 · 지자체 기준 확인",
       "on": [
-        "epoxy",
+        "oilsep",
         "panel"
       ],
       "rec": [
-        "oilsep",
-        "hood",
-        "shower"
+        "shower",
+        "epoxy",
+        "hood"
       ],
+      "tier": {
+        "oilsep": "buried"
+      },
       "defaultDemo": "part"
     },
     "gym": {
@@ -2208,6 +2658,10 @@
         "hvac",
         "leveling"
       ],
+      "tier": {
+        "sound": "vibe",
+        "shower": "one"
+      },
       "defaultDemo": "part"
     },
     "clinic": {
@@ -2234,8 +2688,10 @@
       ],
       "rec": [
         "sound",
-        "gas"
+        "gas",
+        "partition"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "academy": {
@@ -2261,8 +2717,10 @@
       "rec": [
         "sound",
         "hvac",
-        "bath"
+        "bath",
+        "partition"
       ],
+      "tier": {},
       "defaultDemo": "part"
     },
     "home": {
@@ -2282,15 +2740,13 @@
       "minP": 10,
       "minCost": 11700000,
       "risk": "관리사무소 공사 신고 · 엘리베이터 보양",
-      "on": [
-        "bath",
-        "hvac"
-      ],
+      "on": [],
       "rec": [
-        "leveling",
-        "protect",
-        "gas"
+        "bath",
+        "hvac",
+        "leveling"
       ],
+      "tier": {},
       "defaultDemo": "part"
     }
   },
@@ -2302,13 +2758,13 @@
     },
     "part": {
       "label": "부분 철거",
-      "perPyeong": 80000,
-      "baseFee": 330000
+      "perPyeong": 40000,
+      "baseFee": 1000000
     },
     "full": {
       "label": "전체 철거",
-      "perPyeong": 160000,
-      "baseFee": 660000
+      "perPyeong": 80000,
+      "baseFee": 2300000
     }
   },
   "grades": {
@@ -2363,7 +2819,13 @@
     ],
     "drag": 630000,
     "extraPerM": 250000,
-    "min": 300000
+    "min": 300000,
+    "charFrom": 6,
+    "charAmt": 200000,
+    "charStages": [
+      4,
+      5
+    ]
   },
   "bars": [
     {
@@ -2422,10 +2884,11 @@
     demo: PREFIX + 'demo',
     grade: PREFIX + 'grade',
     opt: function (id) { return PREFIX + 'opt_' + id; },
-    hood: PREFIX + 'hood_units',
-    hvac: PREFIX + 'hvac_units',
+    tier: function (id) { return PREFIX + 'tier_' + id; },
+    count: function (id) { return PREFIX + 'count_' + id; },
     stage: PREFIX + 'sign_stage',
     width: PREFIX + 'sign_width',
+    chars: PREFIX + 'sign_chars',
     signDemo: PREFIX + 'sign_demo',
     more: PREFIX + 'opt_more',
     expense: PREFIX + 'expense',
@@ -2460,24 +2923,37 @@
     area: savedArea,
     demo: getStr(K.demo, 'part'),
     grade: getStr(K.grade, 'std'),
-    hoodUnits: getNum(K.hood, 2),
-    hvacUnits: getNum(K.hvac, 0) || (savedArea >= 22 ? 2 : 1),
     stage: getNum(K.stage, 0),
     width: getNum(K.width, 4),
+    chars: getNum(K.chars, 5),
     signDemo: getStr(K.signDemo, '1') === '1',
     more: getStr(K.more, '0') === '1',
     opts: {},
+    tiers: {},
+    counts: {},
     expense: getNum(K.expense, 8),
     profit: getNum(K.profit, 12)
   };
   if (!BIZ[state.biz]) state.biz = 'shop';
   state.group = groupOfBiz(state.biz);
+  if (!DEMO[state.demo]) state.demo = 'part';
+  if (!GRADES[state.grade]) state.grade = 'std';
+
+  function bizTier(bid, oid) {
+    var bt = BIZ[bid] && BIZ[bid].tier;
+    return (bt && bt[oid]) || OPTS[oid].default;
+  }
+
   OPT_ORDER.forEach(function (id) {
     state.opts[id] = getStr(K.opt(id), BIZ[state.biz].on.indexOf(id) >= 0 ? '1' : '0') === '1';
+    state.tiers[id] = getStr(K.tier(id), bizTier(state.biz, id));
+    state.counts[id] = getNum(K.count(id), 0);
   });
 
   var mode = 'client';
   
+
+  var lastR = null;
 
   var $ = function (id) { return document.getElementById(id); };
   function fmtMan(won) {
@@ -2492,6 +2968,7 @@
     if (n > 150) n = 150;
     return Math.round(n * 10) / 10;
   }
+  function pyeongNow() { return clampArea(state.area); }
 
   /* ---------- 계산 코어 ---------- */
   function scaleFactor(p) {
@@ -2502,62 +2979,104 @@
     return 0.94;
   }
 
-  function optAmount(id, p) {
-    var o = OPTS[id];
-    if (!o) return 0;
-    if (id === 'hood') return state.hoodUnits >= 3 ? o.amtHigh : o.amt;
-    if (id === 'hvac') return state.hvacUnits >= 2 ? o.amtHigh : o.amt;
-    if (o.perP) return Math.round(o.perP * p);
-    if (o.p20 && p >= 20) return o.p20;
-    if (o.p15 && p >= 15) return o.p15;
-    if (o.p25 && p >= 25) return o.p25;
-    return o.amt;
+  /* 규모보정 구간 경계 역전 수정 — 직전 구간 마지막 평수 금액을 하한으로(단조 증가) */
+  function areaFactor(p) {
+    var best = p * scaleFactor(p);
+    [5, 9, 15, 35].forEach(function (b) {
+      if (p > b) best = Math.max(best, b * scaleFactor(b));
+    });
+    return best / p;
   }
 
+  function defaultCount(id) {
+    var c = OPTS[id].count;
+    if (!c) return 1;
+    var p = pyeongNow();
+    if (c.auto) {
+      var step = c.step || 1;
+      var v = Math.round(p * c.auto / step) * step;
+      return Math.max(c.min || 1, v);
+    }
+    if (id === 'hvac') return Math.max(c.min || 1, p >= 22 ? 2 : 1);
+    return c.def || 1;
+  }
+  function optCount(id) {
+    var v = state.counts[id];
+    return v && v > 0 ? v : defaultCount(id);
+  }
+  function optTier(id) {
+    var o = OPTS[id];
+    var key = state.tiers[id] || o.default;
+    for (var i = 0; i < o.tiers.length; i++) {
+      if (o.tiers[i].k === key) return o.tiers[i];
+    }
+    return o.tiers[0];
+  }
+  function tierAmount(id, tier) {
+    var t = tier || optTier(id);
+    var p = pyeongNow();
+    var amt = t.amt || 0;
+    if (t.perP) amt += t.perP * p * (t.pct || 1);
+    if (t.perUnit) amt += t.perUnit * optCount(id);
+    if (typeof t.min === 'number') amt = Math.max(amt, t.min);
+    return Math.round(amt);
+  }
+  function optAmount(id) { return tierAmount(id); }
+
   function signCalc() {
-    if (!state.stage) return { stage: 0, base: 0, drag: 0, over: 0, total: 0, width: state.width };
+    var out = { stage: 0, name: '', base: 0, drag: 0, over: 0, char: 0, total: 0 };
+    if (!state.stage) return out;
     var st = null;
     for (var i = 0; i < SIGN.stages.length; i++) {
       if (SIGN.stages[i].stage === state.stage) st = SIGN.stages[i];
     }
-    if (!st) return { stage: 0, base: 0, drag: 0, over: 0, total: 0, width: state.width };
-    var base = st.amt;
-    var over = Math.max(0, state.width - 4) * SIGN.extraPerM;
-    var drag = (state.stage >= 2 && state.signDemo) ? SIGN.drag : 0;
-    var total = base + over + drag;
-    if (total < SIGN.min) total = SIGN.min;
-    return { stage: state.stage, name: st.name, base: base, drag: drag, over: over, total: total, width: state.width };
+    if (!st) return out;
+    out.stage = state.stage;
+    out.name = st.name;
+    out.base = st.amt;
+    out.over = Math.max(0, state.width - 4) * SIGN.extraPerM;
+    out.drag = (state.stage >= 2 && state.signDemo) ? SIGN.drag : 0;
+    if (SIGN.charStages.indexOf(state.stage) >= 0) {
+      out.char = Math.max(0, state.chars - (SIGN.charFrom - 1)) * SIGN.charAmt;
+    }
+    out.total = out.base + out.over + out.drag + out.char;
+    if (out.total < SIGN.min) out.total = SIGN.min;
+    return out;
   }
 
   function compute() {
-    var p = clampArea(state.area);
+    var p = pyeongNow();
     var biz = BIZ[state.biz];
-    var scale = scaleFactor(p);
     var grade = GRADES[state.grade].mult;
-    var baseDirect = p * biz.perPyeong * grade * scale;
+    var baseDirect = p * biz.perPyeong * grade * areaFactor(p);
     var demo = DEMO[state.demo];
     var demoDirect = p * demo.perPyeong + demo.baseFee;
 
-    var optRows = [];
-    var optDirect = 0;
-    OPT_ORDER.forEach(function (id) {
-      if (!state.opts[id]) return;
-      var amt = optAmount(id, p);
-      optRows.push({ id: id, amt: amt });
-      optDirect += amt;
-    });
-
-    var direct = baseDirect + demoDirect + optDirect;
     var expRate, profRate;
     
     
     expRate = 0.08;
     profRate = 0.12;
     
-    var margin = direct * (expRate + profRate);
-    var interiorRaw = direct + margin;
-    var minApplied = interiorRaw < biz.minCost;
-    var interior = minApplied ? biz.minCost : interiorRaw;
+    var mk = 1 + expRate + profRate;
+
+    /* 최소공사비는 (면적분 + 철거)에만 적용하고, 옵션은 그 위에 더한다 */
+    var areaRaw = baseDirect + demoDirect;
+    var areaSupplyRaw = areaRaw * mk;
+    var minApplied = areaSupplyRaw < biz.minCost;
+    var areaSupply = minApplied ? biz.minCost : areaSupplyRaw;
+
+    var optRows = [];
+    var optDirect = 0;
+    OPT_ORDER.forEach(function (id) {
+      if (!state.opts[id]) return;
+      var t = optTier(id);
+      var amt = tierAmount(id, t);
+      optRows.push({ id: id, tier: t.k, label: t.label, amt: amt, count: optCount(id) });
+      optDirect += amt;
+    });
+    var optSupply = optDirect * mk;
+    var interior = areaSupply + optSupply;
 
     var sign = signCalc();
     var supply = interior + sign.total;
@@ -2566,10 +3085,11 @@
     var high = supply * 1.25;
 
     return {
-      p: p, biz: biz, scale: scale, grade: grade,
-      baseDirect: baseDirect, demoDirect: demoDirect, optDirect: optDirect,
-      direct: direct, margin: margin, interior: interior, minApplied: minApplied,
-      optRows: optRows, sign: sign, supply: supply, vat: vat,
+      p: p, biz: biz, grade: grade, mk: mk,
+      baseDirect: baseDirect, demoDirect: demoDirect, areaRaw: areaRaw,
+      areaSupply: areaSupply, minApplied: minApplied,
+      optRows: optRows, optDirect: optDirect, optSupply: optSupply,
+      interior: interior, sign: sign, supply: supply, vat: vat,
       low: low, high: high, expRate: expRate, profRate: profRate
     };
   }
@@ -2635,10 +3155,51 @@
     return out;
   }
 
+  /* 선택한 설비의 단계·수량 조절 줄 */
+  function buildTune(mk) {
+    var rows = OPT_ORDER.filter(function (id) {
+      if (!state.opts[id]) return false;
+      return OPTS[id].tiers.length > 1 || !!OPTS[id].count;
+    }).map(function (id) {
+      var o = OPTS[id];
+      var cur = optTier(id);
+      var html = '<div class="tune-item" data-opt="' + id + '">' +
+        '<div class="tune-head"><span class="nm">' + o.emoji + ' ' + o.name + '</span>' +
+        '<span class="pr num">+' + fmtMan(tierAmount(id) * mk) + '</span></div>';
+      if (o.tiers.length > 1) {
+        html += '<div class="tune-tiers">' + o.tiers.map(function (t) {
+          return '<button class="tier-chip' + (t.k === cur.k ? ' on' : '') + '" type="button" ' +
+            'data-tune="' + id + '" data-tier="' + t.k + '">' + t.label +
+            ' <b class="num">' + fmtMan(tierAmount(id, t) * mk) + '</b></button>';
+        }).join('') + '</div>';
+      }
+      if (o.count) {
+        html += '<div class="tune-count"><span>' + o.count.label + '</span>' +
+          '<input type="number" inputmode="decimal" min="' + (o.count.min || 1) + '" max="' + (o.count.max || 20) + '" ' +
+          'step="' + (o.count.step || 1) + '" value="' + optCount(id) + '" data-count="' + id + '" ' +
+          'aria-label="' + o.count.label + '"><span>' + o.count.suffix + '</span></div>';
+      }
+      if (o.note) html += '<p class="tune-note">' + o.note + '</p>';
+      return html + '</div>';
+    });
+    var box = $('optTune');
+    box.innerHTML = rows.join('');
+    box.hidden = rows.length === 0;
+  }
+
+  function optNamesText(r) {
+    if (!r.optRows.length) return '없음';
+    return r.optRows.map(function (o) {
+      return OPTS[o.id].name + (OPTS[o.id].tiers.length > 1 || OPTS[o.id].count ? ' [' + o.label + ']' : '');
+    }).join(', ') + ' (' + r.optRows.length + '개)';
+  }
+
   function render() {
     var r = compute();
+    lastR = r;
     var biz = r.biz;
     var visibleBiz = bizVisibleIds();
+    var mk = r.mk;
 
     /* mode (mini only) */
     
@@ -2661,6 +3222,7 @@
     $('bizInfo').innerHTML =
       '<b>' + biz.name + '</b> · <span class="tag ' + (biz.badge === '실적' ? 'real' : 'est') + '">' + biz.badge + ' 기준</span> · 평당 ' + fmtMan(biz.perPyeong) +
       '<br>최소 ' + biz.minP + '평 · 최소 공사비 ' + fmtMan(biz.minCost) +
+      (r.minApplied ? ' <span class="min-tag">최소공사비 적용</span>' : '') +
       (biz.risk ? '<span class="risk">⚠ ' + biz.risk + '</span>' : '');
 
     /* area */
@@ -2685,7 +3247,7 @@
     });
     $('gradeHint').textContent = GRADES[state.grade].materials;
 
-    /* options */
+    /* options — 칩에는 판매가(공급가)를 표시한다 */
     var primary = primaryOptIds();
     var all = OPT_ORDER;
     var shownIds = state.more ? all : primary;
@@ -2696,7 +3258,7 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       var pr = b.querySelector('[data-price]');
-      if (pr) pr.textContent = '+' + fmtMan(optAmount(id, r.p));
+      if (pr) pr.textContent = '+' + fmtMan(optAmount(id) * mk);
     });
     var folded = all.length - primary.length;
     $('optMore').textContent = state.more ? '접기' : '그 외 설비 더보기 (' + folded + '개)';
@@ -2705,15 +3267,7 @@
     var activeCount = OPT_ORDER.filter(function (id) { return state.opts[id]; }).length;
     $('badgeOptCount').textContent = activeCount + '개 선택';
 
-    /* hood / hvac variant */
-    $('hoodRow').hidden = !state.opts.hood;
-    $('hvacRow').hidden = !state.opts.hvac;
-    Array.prototype.forEach.call(document.querySelectorAll('#hoodRow .seg button'), function (b) {
-      b.classList.toggle('on', Number(b.dataset.v) === state.hoodUnits);
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('#hvacRow .seg button'), function (b) {
-      b.classList.toggle('on', Number(b.dataset.v) === state.hvacUnits);
-    });
+    buildTune(mk);
 
     /* sign */
     Array.prototype.forEach.call(document.querySelectorAll('#signList .sign-step'), function (b) {
@@ -2732,17 +3286,26 @@
       demoRow.classList.toggle('on', demoOn);
       demoRow.setAttribute('aria-pressed', demoOn ? 'true' : 'false');
       demoRow.style.display = state.stage >= 2 ? 'flex' : 'none';
+      var hasChar = SIGN.charStages.indexOf(state.stage) >= 0;
+      $('signCharsRow').hidden = !hasChar;
+      if (hasChar) {
+        $('signChars').value = state.chars;
+        $('signCharAdd').textContent = r.sign.char > 0 ? '· 자수 가산 ' + fmtMan(r.sign.char) : '· 5자까지 기본';
+      }
       var parts = ['기본 ' + fmtMan(r.sign.base)];
       if (r.sign.drag) parts.push('철거 ' + fmtMan(r.sign.drag));
       if (r.sign.over) parts.push('4m 초과 ' + fmtMan(r.sign.over));
+      if (r.sign.char) parts.push('자수 ' + fmtMan(r.sign.char));
       $('signSummary').innerHTML = '<b>' + state.stage + '단계 ' + (r.sign.name || '') + '</b> · ' + parts.join(' + ') + ' = <b>' + fmtMan(r.sign.total) + ' 원</b> (부가세 별도)';
+    } else {
+      $('signCharsRow').hidden = true;
     }
 
-    /* hero */
+    /* hero — 기준 공급가. 칩(판매가)을 켜면 이 숫자가 그 금액만큼 오른다 */
     $('heroSummaryTag').textContent = biz.name + ' · ' + r.p + '평';
-    $('heroAmount').innerHTML = '<span>' + fmtMan(r.low) + ' 원~</span>' +
-      '<span class="quote-hero-max">(현장 조건 시 최대 ' + fmtMan(r.high) + ' 원)</span>';
-    $('heroSub').textContent = '기준 공급가 ' + fmtMan(r.supply) + ' 원 · 부가세 ' + fmtMan(r.vat) + ' 원 별도';
+    $('heroAmount').innerHTML = '<span>' + fmtMan(r.supply) + ' 원</span>' +
+      '<span class="quote-hero-max">(실측 전 ' + fmtMan(r.low) + '~' + fmtMan(r.high) + ' 원)</span>';
+    $('heroSub').textContent = '공급가 기준 · 부가세 ' + fmtMan(r.vat) + ' 원 별도 · 실측 후 확정';
     $('perPyeongBadge').textContent = '평당 약 ' + fmtMan(r.supply / r.p);
 
     var warn = $('heroWarn');
@@ -2761,27 +3324,29 @@
       ? '인테리어 약 ' + fmtMan(r.interior) + ' · 간판 약 ' + fmtMan(r.sign.total) + ' (VAT 별도)'
       : '인테리어 약 ' + fmtMan(r.interior) + ' (간판 미선택 · VAT 별도)';
     $('sumSpec').textContent = DEMO[state.demo].label + ' · ' + GRADES[state.grade].label;
-    $('sumOpts').textContent = r.optRows.length
-      ? r.optRows.map(function (o) { return OPTS[o.id].name; }).join(', ') + ' (' + r.optRows.length + '개)'
-      : '없음';
+    $('sumOpts').textContent = optNamesText(r);
+    $('sumOptTotal').textContent = r.optRows.length ? fmtMan(r.optSupply) + ' 원' : '없음';
     $('sumSign').textContent = r.sign.total
       ? r.sign.stage + '단계 ' + (r.sign.name || '') + ' · ' + fmtMan(r.sign.total) + ' 원'
       : '미선택 (5단계 중 선택)';
 
-    /* bars */
-    var multInt = 1 + r.expRate + r.profRate;
+    /* bars — 합계가 표시 금액(공급가)과 일치하도록 */
     var w = biz.w;
-    /* 최소 공사비 하한이 적용되면 막대도 같은 비율로 맞춰 합계가 표시 금액과 일치하게 한다 */
-    var barFactor = r.minApplied ? r.interior / (r.direct * multInt) : 1;
-    /* 간판은 마진 포함 판매가이므로 multInt를 곱하지 않고 마지막에 그대로 더한다 */
-    var val = {
-      setup: (r.demoDirect + r.baseDirect * w.etc + (state.opts.protect ? optAmount('protect', r.p) : 0)) * multInt * barFactor,
-      wood: (r.baseDirect * w.wood + (state.opts.glassdoor ? optAmount('glassdoor', r.p) : 0) + (state.opts.folding ? optAmount('folding', r.p) : 0) + (state.opts.facade ? optAmount('facade', r.p) : 0) + (state.opts.sound ? optAmount('sound', r.p) : 0)) * multInt * barFactor,
-      paint: (r.baseDirect * w.paint) * multInt * barFactor,
-      floor: (r.baseDirect * w.floor + (state.opts.leveling ? optAmount('leveling', r.p) : 0) + (state.opts.epoxy ? optAmount('epoxy', r.p) : 0) + (state.opts.dog_wp ? optAmount('dog_wp', r.p) : 0) + (state.opts.oa_floor ? optAmount('oa_floor', r.p) : 0)) * multInt * barFactor,
-      elec: (r.baseDirect * w.elec + (state.opts.hvac ? optAmount('hvac', r.p) : 0) + (state.opts.panel ? optAmount('panel', r.p) : 0)) * multInt * barFactor,
-      plumb: (r.baseDirect * w.plmb + (state.opts.plumb ? optAmount('plumb', r.p) : 0) + (state.opts.bath ? optAmount('bath', r.p) : 0) + (state.opts.hood ? optAmount('hood', r.p) : 0) + (state.opts.kitchen ? optAmount('kitchen', r.p) : 0) + (state.opts.sprinkler ? optAmount('sprinkler', r.p) : 0) + (state.opts.gas ? optAmount('gas', r.p) : 0) + (state.opts.oilsep ? optAmount('oilsep', r.p) : 0) + (state.opts.dog_vent ? optAmount('dog_vent', r.p) : 0) + (state.opts.shower ? optAmount('shower', r.p) : 0)) * multInt * barFactor + r.sign.total
-    };
+    var areaF = r.minApplied ? biz.minCost / (r.areaRaw * mk) : 1;
+    var val = { setup: 0, wood: 0, paint: 0, floor: 0, elec: 0, plumb: 0 };
+    BAR_DEF.forEach(function (b) { val[b.id] = 0; });
+    val.setup += (r.demoDirect + r.baseDirect * w.etc) * areaF * mk;
+    val.wood += r.baseDirect * w.wood * areaF * mk;
+    val.paint += r.baseDirect * w.paint * areaF * mk;
+    val.floor += r.baseDirect * w.floor * areaF * mk;
+    val.elec += r.baseDirect * w.elec * areaF * mk;
+    val.plumb += r.baseDirect * w.plmb * areaF * mk;
+    r.optRows.forEach(function (o) {
+      var bar = OPTS[o.id] && OPTS[o.id].bar;
+      if (!bar) bar = 'plumb';
+      val[bar] += o.amt * mk;
+    });
+    val.plumb += r.sign.total;
 
     var totalBar = 0;
     BAR_DEF.forEach(function (b) { totalBar += val[b.id] || 0; });
@@ -2802,19 +3367,22 @@
 
     /* public sticky bar */
     
-    if ($('priceBarVal')) $('priceBarVal').textContent = fmtMan(r.low) + ' 원~';
+    if ($('priceBarVal')) $('priceBarVal').textContent = fmtMan(r.supply) + ' 원';
     
   }
 
   function buildSummaryText() {
+    var r = lastR;
+    if (!r) return '';
     var lines = [];
     lines.push('[디자인림 간이 견적 문의]');
-    lines.push('- 업종/규모: ' + $('sumSpace').textContent);
-    lines.push('- 조건: ' + $('sumSpec').textContent);
-    lines.push('- 선택 설비: ' + $('sumOpts').textContent);
-    lines.push('- 간판: ' + $('sumSign').textContent);
-    lines.push('- 내역: ' + $('sumSplit').textContent);
-    lines.push('- 예상 공사금액(부가세 별도): ' + $('heroAmount').textContent.replace(/\(현장 조건 시 최대 (.*?)\)/, '~ $1'));
+    lines.push('- 업종/규모: ' + r.biz.name + ' · ' + r.p + '평');
+    lines.push('- 조건: ' + DEMO[state.demo].label + ' · ' + GRADES[state.grade].label);
+    lines.push('- 선택 설비: ' + optNamesText(r));
+    if (r.optRows.length) lines.push('- 선택 설비 합계(공급가): ' + fmtMan(r.optSupply) + ' 원');
+    lines.push('- 간판: ' + (r.sign.total ? r.sign.stage + '단계 ' + (r.sign.name || '') + ' · ' + fmtMan(r.sign.total) + ' 원' : '미선택'));
+    lines.push('- 내역: 인테리어 약 ' + fmtMan(r.interior) + (r.sign.total ? ' · 간판 약 ' + fmtMan(r.sign.total) : ''));
+    lines.push('- 예상 공사금액(공급가 · 부가세 별도): ' + fmtMan(r.supply) + ' 원 (실측 전 ' + fmtMan(r.low) + '~' + fmtMan(r.high) + ' 원)');
     lines.push('* 실측 전 예비 예산 기준이며, 현장 확인 후 정식 견적서로 확정됩니다.');
     return lines.join('\n');
   }
@@ -2840,9 +3408,12 @@
       var on = BIZ[id].on.indexOf(o) >= 0;
       state.opts[o] = on;
       save(K.opt(o), on ? '1' : '0');
+      var tk = bizTier(id, o);
+      state.tiers[o] = tk;
+      save(K.tier(o), tk);
+      state.counts[o] = 0;
+      save(K.count(o), 0);
     });
-    if (BIZ[id].on.indexOf('hvac') >= 0) { state.hvacUnits = state.area >= 22 ? 2 : 1; save(K.hvac, state.hvacUnits); }
-    if (BIZ[id].on.indexOf('hood') >= 0) { state.hoodUnits = 2; save(K.hood, 2); }
     if (BIZ[id].defaultDemo) { state.demo = BIZ[id].defaultDemo; save(K.demo, state.demo); }
     state.more = false; save(K.more, 0);
     render();
@@ -2870,9 +3441,9 @@
     var id = btn.dataset.opt;
     state.opts[id] = !state.opts[id];
     save(K.opt(id), state.opts[id] ? '1' : '0');
-    if (id === 'hvac' && state.opts.hvac && !state.hvacUnits) {
-      state.hvacUnits = state.area >= 22 ? 2 : 1;
-      save(K.hvac, state.hvacUnits);
+    if (state.opts[id] && !state.tiers[id]) {
+      state.tiers[id] = bizTier(state.biz, id);
+      save(K.tier(id), state.tiers[id]);
     }
     render();
   });
@@ -2883,15 +3454,26 @@
     render();
   });
 
-  ['hoodRow', 'hvacRow'].forEach(function (rowId) {
-    $(rowId).addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-v]');
-      if (!b) return;
-      var v = Number(b.dataset.v);
-      if (rowId === 'hoodRow') { state.hoodUnits = v; save(K.hood, v); }
-      else { state.hvacUnits = v; save(K.hvac, v); }
-      render();
-    });
+  $('optTune').addEventListener('click', function (e) {
+    var b = e.target.closest('.tier-chip');
+    if (!b) return;
+    var id = b.dataset.tune;
+    state.tiers[id] = b.dataset.tier;
+    save(K.tier(id), b.dataset.tier);
+    render();
+  });
+
+  $('optTune').addEventListener('change', function (e) {
+    var inp = e.target.closest('input[data-count]');
+    if (!inp) return;
+    var id = inp.dataset.count;
+    var c = OPTS[id].count || {};
+    var v = Number(inp.value);
+    if (!v || v < (c.min || 1)) v = c.min || 1;
+    if (v > (c.max || 20)) v = c.max || 20;
+    state.counts[id] = v;
+    save(K.count(id), v);
+    render();
   });
 
   $('signList').addEventListener('click', function (e) {
@@ -2909,6 +3491,15 @@
     if (v > 20) v = 20;
     state.width = Math.round(v * 2) / 2;
     save(K.width, state.width);
+    render();
+  });
+
+  $('signChars').addEventListener('change', function (e) {
+    var v = Number(e.target.value);
+    if (!v || v < 2) v = 2;
+    if (v > 20) v = 20;
+    state.chars = Math.round(v);
+    save(K.chars, state.chars);
     render();
   });
 
@@ -3009,12 +3600,14 @@
     L.push('[디자인림 간편 상담 · 정밀견적 신청]');
     L.push('');
     L.push('· 희망 견적 조건');
-    L.push('- 업종/규모: ' + $('sumSpace').textContent);
+    var r = lastR;
+    L.push('- 업종/규모: ' + (r ? r.biz.name + ' · ' + r.p + '평' : $('sumSpace').textContent));
     L.push('- 조건: ' + $('sumSpec').textContent);
     L.push('- 선택 설비: ' + $('sumOpts').textContent);
+    if (r && r.optRows.length) L.push('- 선택 설비 합계(공급가): ' + fmtMan(r.optSupply) + ' 원');
     L.push('- 간판: ' + $('sumSign').textContent);
     L.push('- 내역: ' + $('sumSplit').textContent);
-    L.push('- 예상 공사금액(부가세 별도): ' + $('heroAmount').textContent.replace(/\s*\(현장 조건 시 최대 (.*?)\)/, ' (최대 $1)'));
+    L.push('- 예상 공사금액(공급가 · 부가세 별도): ' + (r ? fmtMan(r.supply) + ' 원 (실측 전 ' + fmtMan(r.low) + '~' + fmtMan(r.high) + ' 원)' : ''));
     L.push('');
     L.push('· 상담 신청 정보');
     L.push('- 이름/상호: ' + cfVal('cfName'));
@@ -3095,6 +3688,7 @@
   buildSign();
   render();
 })();
+</script>
 </script>
 </body>
 </html>
