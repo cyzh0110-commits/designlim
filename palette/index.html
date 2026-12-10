@@ -2035,9 +2035,11 @@
     $('#btnAi').addEventListener('click', function(){
       var b = bestCompletion(state);
       if (!b) return;
+      var same = (b.a === state.a && b.k === state.k);
       state.a = b.a; state.k = b.k;
       apply();
-      toast('추천 조합 적용 · ' + b.score + '점 (' + b.name + ')');
+      toast(same ? '지금 조합이 이 공간의 추천 조합이에요 · ' + b.score + '점'
+                 : '추천 조합 적용 · ' + b.score + '점 (' + b.name + ' ' + b.k + 'K)');
     });
     $('#btnCard').addEventListener('click', function(){ openCard(false); });
     $('#btnShare').addEventListener('click', function(){ openCard(true); });
