@@ -1239,7 +1239,7 @@
       loadImg(sp.box+'accent.png'),
       loadImg(sp.box+'shade.jpg')
     ]).then(function(imgs){
-      var o = {base:imgs[0], floorMask:imgs[1], wallMask:imgs[2], accMask:imgs[3], shade:imgs[4]};
+      var o = {id:id, base:imgs[0], floorMask:imgs[1], wallMask:imgs[2], accMask:imgs[3], shade:imgs[4]};
       o.floorRows = rowsFromMask(imgs[1]);
       o.wallBox = boxFromMask(imgs[2]);
       o.floorBox = boxFromMask(imgs[1]);
