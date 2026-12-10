@@ -1451,9 +1451,21 @@ function refreshTradeAmount(id){
   for(var i=0;i<c.rows.length;i++){ if(c.rows[i].id === id) row = c.rows[i]; }
   var node = document.querySelector('.trade[data-id="' + id + '"]');
   if(!node) return;
-  var am = node.querySelector('.tam');
-  if(row && am) am.textContent = approx(row.amount);
-  else if(!row && am) am.remove();
+  var head = node.querySelector('.thead');
+  if(!head) return;
+  var am = head.querySelector('.tam');
+  if(row){
+    /* 입력 도중 0이 됐다가 다시 값이 들어오면 금액 요소가 사라져 있으므로 되살린다 */
+    if(!am){
+      am = document.createElement('span');
+      am.className = 'tam n';
+      var tick = head.querySelector('.tick');
+      if(tick) head.insertBefore(am, tick); else head.appendChild(am);
+    }
+    am.textContent = approx(row.amount);
+  } else if(am){
+    am.textContent = '';
+  }
 }
 
 function selectTrade(id, opt){
