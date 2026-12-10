@@ -205,10 +205,10 @@
   .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
   .tag{font-size:11px;font-weight:800;color:#7A4A1E;background:#FFF1D6;border:1px solid #F0DCA8;border-radius:999px;padding:4px 9px}
   .sumlist{margin:0;padding:0;list-style:none;display:grid;gap:0}
-  .sumlist li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0;font-size:12.5px}
+  .sumlist li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0;font-size:12.5px;flex-wrap:wrap}
   .sumlist li:last-child{border-bottom:0}
   .sumlist .k{color:var(--muted);flex-shrink:0}
-  .sumlist .v{text-align:right;font-weight:700;color:var(--ink);line-height:1.45}
+  .sumlist .v{text-align:right;font-weight:700;color:var(--ink);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;flex:1 1 55%}
   .check{margin:14px 0 0;background:var(--teal-soft);border:1px solid #CFE9E9;border-radius:12px;padding:12px 13px}
   .check b{display:block;font-size:12.5px;margin-bottom:6px;color:var(--teal-ink)}
   .check p{margin:0;font-size:11.5px;line-height:1.8;color:var(--ink-soft)}
@@ -368,7 +368,7 @@
       <button class="btn btn-line btn-sm" type="button" data-go="3">← 크기·상호</button>
       <a class="btn btn-line btn-sm" href="tel:010-3033-0629">📞 전화로 바로 상담</a>
     </div>
-    <p class="fine">예시 이미지는 방식을 이해하기 위한 참고용이에요. 견적과 시공은 회신 때 안내드리는 시안과 사양을 기준으로 해요. 이름·전화번호는 이 화면에서 받지 않아요.</p>
+    <p class="fine">예시 이미지는 방식을 이해하기 위한 참고용이에요. 견적과 시공은 회신 때 안내드리는 시안과 사양을 기준으로 해요. 이름·전화번호는 이 화면에서 받지 않아요. 인테리어도 함께 보신다면 <a href="/quote/" style="text-decoration:underline;font-weight:700;color:var(--teal-ink)">30초 간이 견적</a>으로 이어서 보실 수 있어요.</p>
   </section>
 
 </main>
