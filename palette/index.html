@@ -187,8 +187,10 @@
   .mc .k{display:block;font-size:8.5px;letter-spacing:.12em;color:#D9BE7A;font-weight:800;line-height:1.2}
   .mc .v{display:block;font-size:11.5px;font-weight:700;color:#F9F5E9;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px}
   @media (max-width:560px){
-    .matbar{gap:4px;padding:5px;border-radius:12px;left:8px;right:8px;bottom:8px}
-    .mc{padding:3px 6px 3px 3px;gap:5px}
+    .matbar{gap:4px;padding:5px;border-radius:12px;left:8px;right:8px;bottom:8px;
+      flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .matbar::-webkit-scrollbar{display:none}
+    .mc{flex:0 0 auto;padding:3px 6px 3px 3px;gap:5px}
     .mc .th{width:26px;height:26px;border-radius:6px}
     .mc .v{font-size:10.5px;max-width:86px}
     .mc .k{font-size:8px}
