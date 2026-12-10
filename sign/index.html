@@ -689,7 +689,7 @@
             }
           }
           renderCat(cat);
-          paintPreview(cat, o);
+          if(o.img) paintPreview(cat, o);
           syncCards();
         });
         chips.appendChild(b);
