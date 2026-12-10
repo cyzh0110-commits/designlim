@@ -20,7 +20,6 @@ html.dl-anim .dl-rev{
   transition:opacity .58s var(--dl-ease) var(--dl-d,0s),
              transform .58s var(--dl-ease) var(--dl-d,0s);
   will-change:opacity,transform;
-  backface-visibility:hidden;
 }
 html.dl-anim .reveal.dl-in,
 html.dl-anim .dl-rev.dl-in,
