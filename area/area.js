@@ -345,6 +345,8 @@
     document.body.classList.remove("lock");
     sheetBody.innerHTML = "";
     backRegion = null;
+    /* 모달을 닫으면 지도의 선택·흐림 상태를 풀어 '전체'처럼 100% 선명한 지도로 되돌린다 */
+    if (selected !== "all") selectRegion("all", true);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   on("#sheetClose", "click", closeSheet);

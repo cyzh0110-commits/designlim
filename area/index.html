@@ -160,7 +160,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
   .dists .dist:hover{fill:url(#tgOn);stroke:#0B3B31;stroke-opacity:.35;}
 }
 .dists .dist.on{fill:url(#tgOn);stroke:#0B3B31;stroke-width:1.6;stroke-opacity:.6;}
-.dists .dist.dim{fill:#E6F1EB;stroke-opacity:.6;stroke-width:.8;}
+/* 선택 지역 외 블록은 원래 색·테두리 그대로 둔다 — 지도가 뿌옇게 죽어 에러처럼 보이던 원인 제거 */
+.dists .dist.dim{fill:url(#tgC);}
+.dists .dist.dim.svc{fill:url(#tgS);}
+.dists .dist.dim.hqarea{fill:url(#tgH);}
 .dists .dist:focus-visible{outline:none;stroke:#0B3B31;stroke-width:1.6;}
 .pinlayer{position:absolute;inset:0;pointer-events:none;}
 .mapfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
@@ -222,8 +225,10 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 .pin-label em{font-style:normal;color:var(--mint-dark);}
 .pin-label.hide{opacity:0;pointer-events:none;}
 .pin-label.up{top:auto;bottom:50px;}
-.pin.active .pin-head{box-shadow:0 0 0 4px rgba(89,192,192,.32),0 8px 18px rgba(31,108,107,.36);}
-.pin.dim{opacity:.35;}
+.pin.active{z-index:6;}
+.pin.active .pin-head{box-shadow:0 0 0 4px rgba(89,192,192,.45),0 10px 22px rgba(31,108,107,.4);transform:translateX(-50%) scale(1.06);}
+/* 선택 지역 외 핀도 불투명도를 낮추지 않는다 (흐릿한 지도 = 고장처럼 보임) */
+.pin.dim{opacity:1;}
 .maphint{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:-2px;}
 .maphint b{color:var(--ink-2);}
 
@@ -972,6 +977,6 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 }
 </script>
 
-<script src="/area/area.js?v=20261211l" defer></script>
+<script src="/area/area.js?v=20261211m" defer></script>
 </body>
 </html>
