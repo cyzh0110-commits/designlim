@@ -502,12 +502,12 @@
         <div class="totals">
           <div class="tot">
             <div class="l">받을 수 있는 보조금(현금)</div>
-            <div class="v">최대 <b id="totCash">0만원</b></div>
+            <div class="v"><span id="preCash">최대 </span><b id="totCash">0만원</b></div>
             <div class="s" id="totCashSub">공고 기준 한도 합계</div>
           </div>
           <div class="tot">
             <div class="l">이용 가능한 융자(대출)</div>
-            <div class="v">최대 <b id="totLoan">없음</b></div>
+            <div class="v"><span id="preLoan">최대 </span><b id="totLoan">없음</b></div>
             <div class="s" id="totLoanSub">갚아야 하는 자금</div>
           </div>
           <p class="tot-note">보조금과 융자는 성격이 다릅니다. 같은 해 비슷한 사업에 <b>중복 수혜는 대부분 제한</b>되니, 한 가지를 골라 신청하는 편이 안전합니다.</p>
@@ -1125,8 +1125,10 @@
     $("resTitle").innerHTML = "조건에 맞는 지원 <b style=\"color:var(--gold-2)\">" + list.length + "건</b>을 찾았습니다<small>아래 카드의 접수 시기를 보고 지금 할 일과 준비할 일을 나눠 보세요.</small>";
 
     $("totCash").textContent = cash ? fmt(cash) : "해당 없음";
+    $("preCash").hidden = !cash;
     $("totCashSub").textContent = cash ? "보조금 1건 기준 최대 · 여러 건 동시 수령은 제한" : "이 조건에 바로 해당되는 현금 지원은 없습니다 — 지자체 경영환경개선은 보통 창업 1~3년 이상부터 대상입니다";
     $("totLoan").textContent = loan ? fmt(loan) : "없음";
+    $("preLoan").hidden = !loan;
     $("totLoanSub").textContent = loan ? "가장 큰 융자 한도 1건 기준" : "해당 조건의 융자 없음";
 
     var budgetText = {
