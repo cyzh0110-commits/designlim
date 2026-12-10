@@ -189,7 +189,7 @@
   .opts{display:grid;gap:6px}
   .opts.c2{grid-template-columns:1fr 1fr}
   .opts.c4{grid-template-columns:repeat(4,1fr)}
-  .opt{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;border-radius:10px;
+  .opt{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;border-radius:10px;
     border:1px solid var(--line);background:#fff;transition:.18s var(--ease);min-width:0}
   .opt:hover{border-color:var(--line-2);background:#FCFAF4}
   .opt.on{border-color:var(--emerald);background:#F3F6F1;box-shadow:0 0 0 1px var(--emerald) inset}
@@ -776,7 +776,7 @@
     return '<span class="pv" style="background:'+wl.sw+'">'+
       '<i class="pv-w"></i><i class="pv-a" style="background:'+ac.hex+'"></i>'+
       '<span class="pv-g" style="background:radial-gradient(circle,'+tp.dot+',transparent 70%)"></span>'+
-      '<span class="pv-t" style="background:'+tp.sw+'"></span>'+
+
       '<span class="pv-f" style="background:'+fl.sw+'"></span></span>';
   }
   function buildPresets(){
