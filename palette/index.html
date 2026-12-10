@@ -1449,7 +1449,9 @@
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
     var box = sp.wallBox;
-    var scale = (item.ys || 1.2) * 300;         /* 한 타일이 차지하는 화면 크기(px) */
+    /* 템바보드 슬랫은 120mm 기준이 실제 시공감에 가깝다 — 질감이 너무 촘촘하면 멀리서 회색 띠로 뭉개진다 */
+    var sMul = (item.cat === 'tambour') ? 1.6 : 1;
+    var scale = (item.ys || 1.2) * 300 * sMul;   /* 한 타일이 차지하는 화면 크기(px) */
     var tw = scale, th = scale;
     var startX = box.x - ((box.x % tw) + tw) % tw;
     var startY = box.y - ((box.y % th) + th) % th;
@@ -1942,7 +1944,9 @@
     x.fillStyle = '#161914'; x.fillRect(0,0,CW,CH);
     if (im){
       /* 질감 원판 한 장을 3:2 로 꽉 채워 — 원근·그늘 없이 자재 자체의 결과 색만 보이게 */
+      if ('filter' in x) x.filter = 'contrast(1.14) saturate(1.04)';
       x.drawImage(im, 0, 0, im.width, im.height, 0, 0, CW, CH);
+      if ('filter' in x) x.filter = 'none';
       var g = x.createLinearGradient(0,0,0,CH);
       g.addColorStop(0,'rgba(0,0,0,.16)'); g.addColorStop(.55,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.10)');
       x.fillStyle = g; x.fillRect(0,0,CW,CH);
