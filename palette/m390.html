@@ -4,13 +4,21 @@
 <meta charset="UTF-8">
 <title>390 검수 하네스 (임시)</title>
 <style>
-  body{margin:0;background:#222;font-family:sans-serif;display:flex;gap:20px;padding:20px}
+  body{margin:0;background:#222;font-family:sans-serif;padding:12px}
   .dev p{color:#ddd;font-size:12px;margin:0 0 6px}
-  iframe{width:390px;height:844px;border:1px solid #555;background:#fff}
+  iframe{width:390px;height:900px;border:1px solid #555;background:#fff}
 </style>
 </head>
 <body>
-  <div class="dev"><p>390 × 844 · 시뮬레이터(#sim)</p><iframe src="/palette/?s=cafe&amp;f=dew2632&amp;w=paint-cream&amp;a=B8934A&amp;k=3000#sim" title="palette 390"></iframe></div>
-  <div class="dev"><p>390 × 844 · 처음</p><iframe src="/palette/" title="palette 390 top"></iframe></div>
+  <div class="dev"><p>390 × 900 · 시뮬레이터</p>
+    <iframe id="f1" src="/palette/?s=cafe&amp;f=dew2632&amp;w=paint-cream&amp;a=B8934A&amp;k=3000" title="palette 390"></iframe>
+  </div>
+<script>
+  var f = document.getElementById('f1');
+  f.addEventListener('load', function(){
+    try{ f.contentWindow.document.getElementById('sim').scrollIntoView(); }catch(e){}
+  });
+  setTimeout(function(){ try{ f.contentWindow.document.getElementById('sim').scrollIntoView(); }catch(e){} }, 1200);
+</script>
 </body>
 </html>
