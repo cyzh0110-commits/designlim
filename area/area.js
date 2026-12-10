@@ -50,11 +50,12 @@
     cullPins();
   }
   function cullPins() {
-    var pad = 42;
+    var pad = 21;
     Array.prototype.forEach.call(layer.children, function (p) {
       var px = parseFloat(p.style.left) * k * z + tx;
       var py = parseFloat(p.style.top) * k * z + ty;
-      p.style.visibility = (px < -pad || px > cw + pad || py < -pad || py > ch + pad) ? "hidden" : "";
+      // 핀 동그라미가 잘리지 않는 범위만 보여준다
+      p.style.visibility = (px < pad || px > cw - pad || py < 4 || py > ch) ? "hidden" : "";
     });
   }
   function reset(keepRegion) {
