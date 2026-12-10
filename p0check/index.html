@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 검수 하네스</title>
+<style>html,body{margin:0;padding:0;background:#d6d2c8}#ph{width:390px;border:0;display:block;background:#fff}</style>
+</head>
+<body>
+<iframe id="ph" src="/partial/" title="390px 미리보기"></iframe>
+<script>
+var f=document.getElementById('ph');
+function fit(){ try{ var h=f.contentDocument.documentElement.scrollHeight; if(h>300) f.style.height=h+'px'; }catch(e){} }
+f.addEventListener('load', function(){ fit(); setInterval(fit,600); });
+</script>
+</body>
+</html>
