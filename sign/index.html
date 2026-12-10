@@ -481,7 +481,8 @@
   var REAL = {'panel-fluo':1,'wood-sign':1,'project-round':1,'stand':1,'film-cut':1,'film-print':1,'channel-steel':1,'indoor-wall':1,
               'channel-truss':1,'channel-front':1,'panel-channel':1,'indoor-nameplate':1,'banner':1,'cloth':1,'film-print-real':1,
               'case-truss2':1,'case-truss3':1,'case-front2':1,'case-front3':1,'case-panel1':1,'case-banner2':1,
-              'case-film1':1,'case-film2':1,'case-stand':1,'case-steel2':1,'case-round2':1};
+              'case-film1':1,'case-film2':1,'case-stand':1,'case-steel2':1,'case-round2':1,
+              'case-wall2':1,'case-wall3':1,'case-menu':1,'case-film3':1};
   var CASE_CAP = '디자인림 시공 사례';
   var REAL_CAP = '디자인림 시공 사진 · 실제 현장';
   var EX_CAP = '방식 참고용 예시 이미지 · 실제 시공 사진이 아니에요';
@@ -573,7 +574,7 @@
       groups:[
         { key:'kind', label:'어떤 시트인가요', opts:[
           {v:'door',  label:'출입문 글자·시트', img:'film-cut', more:['case-film2'], say:'출입문 유리에 상호·영업시간·안내 글자를 붙여요.'},
-          {v:'print', label:'유리창 그림·사진', img:'film-print', more:['case-film1','film-print-real'], say:'사진·그래픽을 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
+          {v:'print', label:'유리창 그림·사진', img:'film-print', more:['case-film1','film-print-real','case-film3'], say:'사진·그래픽을 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
           {v:'frost', label:'안 보이게(안개)', img:'film-frost', say:'빛은 들어오고 안은 뿌옇게 가려요. 밤에 불을 켜면 그림자는 비쳐요.'},
           {v:'oneway',label:'밖엔 광고·안에선 밖이 보이게', img:'film-oneway', say:'유리 전체에 인쇄하고 미세한 구멍으로 안에서 밖을 봐요. 낮에 효과가 좋아요.'},
           {v:'part',  label:'실내 유리 칸막이', img:'film-frost', say:'회의실·상담실 칸막이 유리에 반투명 시트를 붙여요.'}
@@ -596,9 +597,9 @@
       id:'indoor', letter:'E', name:'가게 안', tag:'벽 로고 · 현판 · 메뉴판', thumb:'indoor-wall',
       groups:[
         { key:'kind', label:'무엇을 놓나요', opts:[
-          {v:'wall',  label:'벽 로고·입체 글자', img:'indoor-wall', say:'벽에 글자를 직접 붙이거나 띄워서 달아요.'},
-          {v:'plate', label:'현판', img:'indoor-nameplate', say:'판을 벽에 고정하는 안내판·현판이에요.'},
-          {v:'menu',  label:'메뉴판·라이트 패널', img:'panel-fluo', say:'빛이 들어오는 얇은 패널에 메뉴를 인쇄해요.'},
+          {v:'wall',  label:'벽 로고·입체 글자', img:'indoor-wall', more:['case-wall2','case-wall3'], say:'벽에 글자를 직접 붙이거나 띄워서 달아요.'},
+          {v:'plate', label:'현판', img:'indoor-nameplate', more:['case-wall3'], say:'판을 벽에 고정하는 안내판·현판이에요.'},
+          {v:'menu',  label:'메뉴판·라이트 패널', img:'panel-fluo', more:['case-menu'], say:'빛이 들어오는 얇은 패널에 메뉴를 인쇄해요.'},
           {v:'neon',  label:'네온·포토존', img:'neon', say:'가느다란 LED 선으로 로고·문구를 그려요.'},
           {v:'floor', label:'층·호실 안내', img:'indoor-nameplate', more:['case-round2'], say:'건물 공용부의 층·호실 안내판이에요.'}
         ]},
