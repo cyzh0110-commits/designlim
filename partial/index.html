@@ -1016,7 +1016,8 @@ function renderTrades(){
     html += '<button class="thead" type="button" aria-expanded="' + (st.on ? 'true' : 'false') + '">';
     html += '<span class="tem" aria-hidden="true">' + t.emoji + '</span>';
     html += '<span class="tinfo"><b>' + t.name + (st.via ? ' <span class="yomi-tag">요미 추천</span>' : '') + '</b><small>' + t.desc + '</small></span>';
-    if(st.on && !c.locked){
+    var hideMoney = c.count < 3;
+    if(st.on && !hideMoney){
       var row = null;
       for(var i=0;i<c.rows.length;i++){ if(c.rows[i].id === t.id) row = c.rows[i]; }
       if(row) html += '<span class="tam n">' + man(row.amount) + '</span>';
@@ -1026,7 +1027,7 @@ function renderTrades(){
     html += '<p class="olabel">시공 방식</p><div class="ochips">';
     t.items.forEach(function(it){
       var on = (st.primary || t.items[0].k) === it.k;
-      html += '<button class="ochip' + (on ? ' on' : '') + '" type="button" data-act="primary" data-k="' + it.k + '">' + it.label + '<span class="pr n">' + fmt(it.price) + '원 / ' + (it.unit || t.unit) + '</span></button>';
+      html += '<button class="ochip' + (on ? ' on' : '') + '" type="button" data-act="primary" data-k="' + it.k + '">' + it.label + (hideMoney ? '' : '<span class="pr n">' + fmt(it.price) + '원 / ' + (it.unit || t.unit) + '</span>') + '</button>';
     });
     html += '</div>';
     if(!t.fixed){
@@ -1041,7 +1042,7 @@ function renderTrades(){
       t.extras.forEach(function(ex){
         var on = !!(st.extras && st.extras[ex.k]);
         var q = ex.qtyArea ? S.area : (ex.qty || 1);
-        html += '<button class="extra' + (on ? ' on' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '">' + (on ? '✓ ' : '+ ') + ex.label + ' <span class="pr n">' + fmt(ex.price * q) + '원</span></button>';
+        html += '<button class="extra' + (on ? ' on' : '') + '" type="button" data-act="extra" data-k="' + ex.k + '">' + (on ? '✓ ' : '+ ') + ex.label + (hideMoney ? '' : ' <span class="pr n">' + fmt(ex.price * q) + '원</span>') + '</button>';
       });
       html += '</div>';
     }
