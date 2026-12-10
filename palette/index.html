@@ -1054,6 +1054,7 @@
   var ASSET_VER = "20261210a";
   function asset(u){
     if (!u) return u;
+    if (/[?&]v=/.test(u)) return u;          /* 이미 붙은 주소는 그대로 */
     return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + ASSET_VER;
   }
   MAT.floors.forEach(function(f){ f.tex = asset(f.tex); f.sw = asset(f.sw); });
