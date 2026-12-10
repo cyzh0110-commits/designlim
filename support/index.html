@@ -93,11 +93,10 @@
   .sec-title{font-size:clamp(23px,3.4vw,34px);font-weight:800;line-height:1.3;letter-spacing:-.035em}
 
   /* ---------- hero ---------- */
-  .hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,52px) 0 clamp(20px,3vw,30px)}
-  .hero::before{content:"";position:absolute;width:760px;height:760px;right:-300px;top:-380px;border-radius:50%;
-    background:radial-gradient(circle,rgba(184,147,74,.20),rgba(184,147,74,0) 64%);pointer-events:none}
-  .hero::after{content:"";position:absolute;width:560px;height:560px;left:-260px;bottom:-320px;border-radius:50%;
-    background:radial-gradient(circle,rgba(89,192,192,.16),rgba(89,192,192,0) 66%);pointer-events:none}
+  .hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,52px) 0 clamp(22px,3.4vw,34px);
+    background:
+      radial-gradient(120% 90% at 88% -12%,rgba(184,147,74,.16),rgba(184,147,74,0) 62%),
+      radial-gradient(85% 75% at 2% 104%,rgba(89,192,192,.10),rgba(89,192,192,0) 64%);}
   .hero-in{position:relative;z-index:1}
   .stamp{display:inline-flex;align-items:center;gap:8px;background:var(--emerald);color:var(--gold-soft);
     font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:7px 13px;border-radius:999px;
@@ -861,8 +860,9 @@
           rows:[
             ["대상","수출·2년 연속 매출 10%↑·스마트공장·강한소상공인 등 <b>혁신형</b>, 또는 백년소상공인·스마트기술·신사업창업사관학교 수료 등 <b>일반형</b>"],
             ["한도","혁신형 운전 2억·시설 10억 / 일반형 운전 1억·시설 5억 (시설 8년, 거치 3년)"],
-            ["팁","인테리어·설비를 '시설자금'으로 인정받을 수 있는 몇 안 되는 축입니다. 요건에 하나라도 걸리면 신청 가능"]
+            ["팁","인테리어·설비를 '시설자금'으로 인정받는 축입니다. 다만 혁신형·일반형 요건 중 하나에 해당돼야 해서 일반 카페·음식점은 해당되지 않는 경우가 많습니다"]
           ],
+          cond:true,
           link:{t:"소상공인정책자금", u:L.policy}
         }));
       }
@@ -1083,8 +1083,13 @@
 
   function render(){
     var list = build();
+    // 보조금 → 융자 → 교육 순으로 보여준다
+    var rank = {cash:0, loan:1, edu:2};
+    list.sort(function(a,b){ return (rank[a.kind] - rank[b.kind]) || (b.cash - a.cash) || (b.loan - a.loan); });
+
     var cash = 0, loan = 0;
     list.forEach(function(c){
+      if (c.cond) return;
       if (c.kind === "cash") cash = Math.max(cash, c.cash);
       if (c.kind === "loan") loan = Math.max(loan, c.loan);
     });
