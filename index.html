@@ -201,6 +201,18 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 .hero-support .hs-txt b{display:block;font-size:14px;font-weight:800;color:#fff;letter-spacing:-.02em;}
 .hero-support .hs-arrow{margin-left:auto;font-size:16px;color:var(--mint);flex-shrink:0;}
 @media (max-width:520px){.hero-support{padding:12px 13px;gap:10px;}.hero-support .hs-txt{font-size:12px;}.hero-support .hs-txt b{font-size:13.5px;}}
+/* 실사 컬러 시뮬레이터 진입 배너 */
+.hero-palette{margin-top:14px;display:flex;align-items:center;gap:12px;max-width:520px;
+  background:linear-gradient(135deg,#FFFDF8,#F6EEDB);border:1.5px solid #E4D3A9;border-radius:16px;padding:9px 14px 9px 9px;
+  box-shadow:0 10px 26px rgba(184,147,74,.18);transition:transform .2s var(--ease),box-shadow .25s,border-color .2s;}
+.hero-palette:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 16px 34px rgba(184,147,74,.26);}
+.hero-palette .hp-thumb{width:66px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 2px 8px rgba(20,42,34,.20);}
+.hero-palette .hp-txt{min-width:0;font-size:12.5px;line-height:1.5;color:#6E5320;font-weight:600;}
+.hero-palette .hp-txt b{display:block;font-size:14.5px;font-weight:800;color:#142A22;letter-spacing:-.02em;}
+.hero-palette .hp-new{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--teal-d);
+  border-radius:99px;padding:1px 6px;margin-right:5px;vertical-align:1px;}
+.hero-palette .hp-arrow{margin-left:auto;font-size:17px;color:var(--gold);flex-shrink:0;font-weight:800;}
+@media (max-width:520px){.hero-palette{padding:8px 12px 8px 8px;gap:10px;}.hero-palette .hp-thumb{width:54px;height:40px;}.hero-palette .hp-txt{font-size:11.5px;}.hero-palette .hp-txt b{font-size:13.5px;}}
 
 .hero-visual{position:relative;}
 .studio{position:relative;border-radius:28px;overflow:hidden;background:#E8E2D5;box-shadow:var(--shadow-lg);
@@ -1004,6 +1016,12 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
           <a href="tel:010-3033-0629" class="btn btn-line">📞 전화 상담</a>
           <a href="sms:010-3033-0629" class="btn btn-line">💬 문자 문의</a>
         </div>
+
+        <a class="hero-palette" href="/palette/" aria-label="매장 컬러·자재 실사 렌더링 시뮬레이터 열기">
+          <img class="hp-thumb" src="assets/palette/concept-01.jpg" alt="웜 우드 베이지 카페 매장 실사 렌더링" width="66" height="48" loading="lazy">
+          <span class="hp-txt"><b><span class="hp-new">NEW</span>컬러·자재, 실사 렌더링으로 먼저</b>바닥·벽·조명을 눌러 8가지 매장을 사진처럼 확인</span>
+          <span class="hp-arrow" aria-hidden="true">→</span>
+        </a>
 
         <ul class="trust">
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>직영 책임 시공</li>
