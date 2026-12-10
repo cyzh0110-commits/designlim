@@ -136,6 +136,7 @@
   .pv .pv-g{position:absolute;left:50%;top:12px;width:34px;height:34px;margin-left:-17px;border-radius:50%;
     background:radial-gradient(circle,rgba(255,230,180,.95),rgba(255,230,180,0) 70%)}
   .pv .pv-f{position:absolute;left:0;right:0;bottom:0;height:26%}
+  .pv .pv-t{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply}
   .preset .ph{display:block;margin-top:9px;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
   .preset .pp{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.45}
   .preset .pnum{position:absolute;right:12px;top:12px;font-size:10px;font-weight:800;letter-spacing:.06em;
@@ -646,7 +647,7 @@
 
   /* ---------------- build option UI ---------------- */
   function optHTML(item, extraClass){
-    return '<button type="button" class="opt" role="radio" aria-checked="false" data-k="'+item.k+'">'+
+    return '<button type="button" class="opt" role="radio" aria-checked="false" aria-label="'+item.n+'" data-k="'+item.k+'">'+
       '<span class="sw" style="background:'+(item.sw||item.hex)+'"></span>'+
       '<span class="tx"><b>'+item.n+'</b><small>'+item.s+'</small></span>'+
       '<span class="tick" aria-hidden="true">✓</span></button>';
@@ -655,7 +656,7 @@
     el.innerHTML = list.map(function(it){ return optHTML(it); }).join('');
   }
   function accOptHTML(a){
-    return '<button type="button" class="opt col" role="radio" aria-checked="false" data-k="'+a.k+'" title="'+a.n+'">'+
+    return '<button type="button" class="opt col" role="radio" aria-checked="false" aria-label="'+a.n+'" title="'+a.n+'" data-k="'+a.k+'">'+
       '<span class="sw" style="background:'+a.hex+'"></span>'+
       '<span class="tx"><b style="font-size:10.5px">'+a.n.replace(' ','<br>')+'</b></span>'+
       '<span class="tick" aria-hidden="true">✓</span></button>';
@@ -746,7 +747,8 @@
     var fl = byKey(FLOORS,p.f), wl = byKey(WALLS,p.w), ac = byKey(ACCENTS,p.a), tp = byKey(TEMPS,p.k);
     return '<span class="pv" style="background:'+wl.sw+'">'+
       '<i class="pv-w"></i><i class="pv-a" style="background:'+ac.hex+'"></i>'+
-      '<span class="pv-g"></span>'+
+      '<span class="pv-g" style="background:radial-gradient(circle,'+tp.dot+',transparent 70%)"></span>'+
+      '<span class="pv-t" style="background:'+tp.sw+'"></span>'+
       '<span class="pv-f" style="background:'+fl.sw+'"></span></span>';
   }
   function buildPresets(){
