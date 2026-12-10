@@ -451,6 +451,7 @@
 
   var PHONE = '010-3033-0629';
   var IMG = '/assets/sign/';
+  var IMG_V = '?v=20261210d';
 
   /* ---------- catalog ---------- */
   var CATS = [
@@ -462,7 +463,7 @@
           {v:'flex', label:'후렉스 판', img:'panel-plain', say:'천(후렉스)을 인쇄해 틀에 씌운 가장 흔한 판이에요.'},
           {v:'galva', label:'갈바·금속판', img:'panel-galva', say:'철판을 도장해 쓰는 판이에요. 글자를 붙이거나 뚫어서 만들어요.'},
           {v:'osai', label:'알루미늄 몰딩 틀 간판(오사이)', img:'panel-osai', say:'얇은 알루미늄 몰딩으로 둘레를 마감한 판 간판이에요. 틀 금속 선이 그대로 보여 깔끔해요.'},
-          {v:'perfo', label:'갈바 레이저 타공판', img:'panel-perfo', say:'금속판에 상호를 뚫어서 만드는 판이에요. 낮에는 뚫린 글자가, 밤에는 뚫린 곳으로 빛이 나와요.'}
+          {v:'perfo', label:'갈바 레이저 타공판', img:'panel-perfo', say:'금속판에 상호 모양으로 구멍을 뚫고 뒤에서 빛을 넣어요. 낮에는 판 전체 타공 무늬 속에서 글자가 보이고, 밤에는 글자 구멍마다 빛이 새어 나와요.'}
         ]},
         { key:'face', label:'글자 · 조명', hint:'조명을 넣는지, 어떤 글자를 올리는지 골라 주세요.', opts:[
           {v:'none', label:'비조명 인쇄면', img:'panel-plain', say:'낮에는 선명하지만 밤에는 거의 보이지 않아요.'},
@@ -470,7 +471,7 @@
           {v:'flood', label:'LED 투광', img:'panel-flood', say:'판은 비조명이고 위에서 투광기로 비춰요. 빛이 고르지 않을 수 있어요.'},
           {v:'channel', label:'후렉스+전면채널', img:'panel-channel', say:'후렉스 판 위에 글자 앞면이 빛나는 입체 글자를 올린 방식이에요.'},
           {v:'halo', label:'후렉스+후광채널', img:'panel-halo', say:'후렉스 판 위에 글자 뒤로 빛이 번지는 입체 글자를 올린 방식이에요.'},
-          {v:'rubber', label:'후렉스+고무스카시', img:'panel-rubber', say:'후렉스 판 위에 무광 고무 재질 입체 글자를 올려요. 빛은 없어요.'},
+          {v:'rubber', label:'후렉스+고무스카시', img:'panel-rubber', say:'무광 고무스카시 입체 글자예요. 후렉스 판에 올리기도 하지만 실제로는 갈바·알루미늄(복합판) 판 위에 많이 올려요. 조명 없이 차분한 느낌이에요.'},
           {v:'acrylic', label:'후렉스+아크릴', img:'panel-acrylic', say:'후렉스 판 위에 아크릴 글자를 올려요. 유광이라 낮에도 반짝여요.'}
         ]}
       ]
@@ -696,7 +697,7 @@
   }
   function imgSrc(key, size){
     // size: 'full' | 's' | 't'
-    return IMG + key + (size==='full' ? '.jpg' : '-' + size + '.jpg');
+    return IMG + key + (size==='full' ? '.jpg' : '-' + size + '.jpg') + IMG_V;
   }
 
   /* ---------- build category cards ---------- */
