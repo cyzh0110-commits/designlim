@@ -1927,8 +1927,6 @@
       x.beginPath(); x.moveTo(px, ry + 15); x.lineTo(cw-60, ry + 15); x.stroke();
       ry += 48;
     });
-    x.fillStyle = ac.hex; roundRect(x, cw-60-26, ry - 62, 26, 26, 7); x.fill();
-    x.strokeStyle = 'rgba(0,0,0,.14)'; roundRect(x, cw-60-26, ry - 62, 26, 26, 7); x.stroke();
 
     var price = '바닥 자재+시공 약 ' + Math.round(sc.matP/1000) + '천원/평 · 벽 마감 ' + wl.cost.toLocaleString() + '원/㎡ (' + sc.tier + ')';
     x.fillStyle = '#1E1E1C'; x.font = '800 17px ' + FONT;
