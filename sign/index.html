@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>30초 간판 문의 | 디자인림 DESIGN LIM</title>
-<meta name="description" content="간판 종류·바탕판과 글자 조합·층수·철거·경관바·시트지까지 골라 문자로 접수하는 디자인림 30초 간판 문의. 금액 대신 현장 조건으로 접수하고 박태민 부장이 직접 회신합니다.">
+<meta name="description" content="새로 달기·판만 교체(천갈이)·수리·철거까지, 설치 위치 6가지로 골라 문자로 접수하는 디자인림 30초 간판 문의. 실제 시공 사진으로 확인하고 금액 대신 현장 조건으로 접수합니다.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://designlim.shop/sign/">
 <meta name="theme-color" content="#FAF8F2">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="디자인림 DESIGN LIM">
 <meta property="og:title" content="30초 간판 문의 | 디자인림">
-<meta property="og:description" content="간판 방식·바탕판과 글자 조합·층수·철거·경관바·시트지까지 조건만 골라 문자로. 금액 대신 현장 조건으로 접수합니다.">
+<meta property="og:description" content="새로 달기·천갈이·수리·철거까지, 설치 위치로 골라 문자로. 실제 시공 사진으로 확인하고 금액 대신 현장 조건으로 접수합니다.">
 <meta property="og:image" content="https://designlim.shop/assets/sign/og-sign-20261210.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
@@ -267,8 +267,25 @@
   .sizehero .chip[aria-pressed="true"]{background:var(--teal-d);border-color:var(--teal-d)}
   .sizehero .numwrap{margin:9px 0 0 35px}
   .sizehero .shNote{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
-  .sizehero .trussbox{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px}
-  .sizehero .trussbox h4{margin:0 0 7px;font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+  /* ---- step 1: 일의 종류 ---- */
+  .jobseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+  .jobseg button{appearance:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 8px 10px;text-align:center;box-shadow:var(--shadow);transition:.16s;line-height:1.25;color:var(--ink)}
+  .jobseg button b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .jobseg button small{display:block;margin-top:2px;font-size:10.5px;color:var(--muted);font-weight:600}
+  .jobseg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(41,41,41,.18)}
+  .jobseg button[aria-pressed="true"] small{color:rgba(255,255,255,.72)}
+  @media (max-width:520px){ .jobseg{gap:6px} .jobseg button{padding:9px 4px 8px;border-radius:12px} .jobseg button b{font-size:12px} .jobseg button small{font-size:9.5px} }
+
+  .jobpanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);margin:0 0 16px}
+  .jobpanel h3{margin:0 0 3px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .jobpanel p.jpnote{margin:0 0 9px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .jobpanel .chips{margin-top:2px}
+
+  /* ---- real photo badge ---- */
+  .catbtn .th,.catprev .ph,.livecard .ph{position:relative}
+  .realbadge{position:absolute;left:8px;bottom:8px;z-index:2;font-size:10px;font-weight:800;letter-spacing:.01em;color:#0B3535;background:var(--yellow);border-radius:999px;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .catprev .realbadge,.livecard .realbadge{left:10px;bottom:10px;font-size:10.5px;padding:4px 9px}
+  .cap.real{color:var(--teal-ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -302,9 +319,16 @@
   <section class="step on" id="step1">
     <div class="sec">
       <p class="eyebrow">SIGN INQUIRY · 30 SEC</p>
-      <h1>간판, 어떤 방식인가요?</h1>
-      <p class="lead">카드를 누르면 바로 선택되고 그 자리에서 예시 사진이 열려요. 여러 개 골라도 되고, 잘 모르면 맨 아래 ‘잘 모르겠어요’를 누르면 바로 다음으로 넘어가요.</p>
+      <div class="jobseg" id="jobSeg" role="group" aria-label="일의 종류">
+        <button type="button" data-job="new" aria-pressed="true"><b>새로 달기</b><small>새 간판 제작</small></button>
+        <button type="button" data-job="refit" aria-pressed="false"><b>판만 교체</b><small>천갈이</small></button>
+        <button type="button" data-job="repair" aria-pressed="false"><b>고치기</b><small>수리</small></button>
+        <button type="button" data-job="remove" aria-pressed="false"><b>떼기</b><small>철거</small></button>
+      </div>
+      <h1 id="step1Title">간판, 어떤 방식인가요?</h1>
+      <p class="lead" id="step1Lead">카드를 누르면 바로 선택되고 그 자리에서 예시 사진이 열려요. 여러 개 골라도 되고, 잘 모르면 맨 아래 ‘잘 모르겠어요’를 누르면 바로 다음으로 넘어가요.</p>
       <p class="policy">금액은 화면에 나오지 않아요 · 조건만 접수하고 부장님이 직접 회신</p>
+      <div class="jobpanel" id="jobPanel" hidden></div>
     </div>
 
     <div class="wizard">
@@ -312,7 +336,7 @@
         <div class="catgrid" id="catgrid"></div>
         <button class="unknown" type="button" id="unknownBtn" aria-pressed="false">
           <span class="uicon" aria-hidden="true">🤔</span>
-          <span><b>잘 모르겠어요</b><small>가게 정면 사진을 보내주시면 어울리는 방식을 추천해 드려요</small></span>
+          <span><b>잘 모르겠어요</b><small>사진을 보내주시면 확인해서 안내해 드려요</small></span>
         </button>
         <div class="btnrow">
           <span class="fine" style="margin:0" id="s1note">방식을 하나 골라 주세요</span>
@@ -322,12 +346,12 @@
 
       <aside class="live" aria-label="선택한 방식 예시">
         <div class="livecard">
-          <div class="ph"><img id="liveImg" src="/assets/sign/panel-plain.jpg" alt="간판 방식 예시 이미지" width="1200" height="750"></div>
+          <div class="ph"><img id="liveImg" src="/assets/sign/panel-fluo.jpg" alt="간판 방식 예시 이미지" width="1200" height="750"><span class="realbadge" id="liveBadge">디자인림 시공</span></div>
           <div class="livebody">
             <p class="lk" id="liveKicker">예시 보기</p>
             <h3 id="liveTitle">방식을 골라 주세요</h3>
             <p class="say" id="liveSay">방식이나 바탕판을 누르면 여기에 예시 사진과 설명이 바로 바뀌어요.</p>
-            <p class="cap">방식 참고용 예시 이미지 · 실제 시공 사진이 아니에요</p>
+            <p class="cap real" id="liveCap">디자인림 시공 사진 · 실제 현장</p>
             <div class="livesel">
               <h4>지금까지 고른 것</h4>
               <ul id="liveList"><li class="empty">아직 없어요</li></ul>
@@ -368,15 +392,6 @@
       <div class="shRow"><label>세로</label><div class="chips" id="szHChips"></div></div>
       <div class="numwrap" id="szCustomWrap" hidden><input type="number" min="0.5" max="30" step="0.1" id="wCustom" inputmode="decimal" aria-label="가로 길이(m)"><span>m</span></div>
       <p class="shNote">가로 길이만 알아도 대부분 접수돼요. 모르면 ‘크기 모름’을 누르고 사진을 보내주세요.</p>
-      <div class="trussbox" id="trussBox" hidden>
-        <h4>가로 4m가 넘어요 · 트러스바(보강 프레임)</h4>
-        <div class="chips" id="trussChips">
-          <button type="button" class="chip" data-v="포함"><span class="dot"></span>포함</button>
-          <button type="button" class="chip" data-v="별도"><span class="dot"></span>별도</button>
-          <button type="button" class="chip" data-v="모름"><span class="dot"></span>모름</button>
-        </div>
-        <p class="shNote">후렉스 판이 처지지 않게 보강 프레임을 넣는 경우가 많아요. 기존 틀이 있으면 그 틀을 쓰기도 해요.</p>
-      </div>
     </div>
     <div class="qgrid" id="sizeQs"></div>
     <div class="btnrow">
@@ -451,152 +466,99 @@
 
   var PHONE = '010-3033-0629';
   var IMG = '/assets/sign/';
-  var IMG_V = '?v=20261210d';
+  var IMG_V = '?v=20261211a';
 
   /* ---------- catalog ---------- */
+  var REAL = {'panel-fluo':1,'wood-sign':1,'project-round':1,'stand':1,'film-cut':1,'film-print':1,'channel-steel':1,'indoor-wall':1};
+  var REAL_CAP = '디자인림 시공 사진 · 실제 현장';
+  var EX_CAP = '방식 참고용 예시 이미지 · 실제 시공 사진이 아니에요';
+
+  var JOBS = {
+    new:    { label:'새로 달기', title:'간판, 어떤 방식인가요?',
+              lead:'카드를 누르면 바로 선택되고 그 자리에서 예시 사진이 열려요. 여러 개 골라도 되고, 잘 모르면 맨 아래 ‘잘 모르겠어요’를 누르면 바로 다음으로 넘어가요.' },
+    refit:  { label:'판만 교체(천갈이)', title:'판만 새로 교체하시나요?',
+              lead:'기존 틀과 바탕은 그대로 두고 판(천)만 새로 씌우는 방식이에요. 어떤 간판인지 골라 주세요. 틀 상태는 사진으로 확인해요.' },
+    repair: { label:'고치기(수리)', title:'어떤 간판이 고장 났나요?',
+              lead:'고장 난 간판 종류를 고르고 증상을 알려 주세요. 사진을 보내주시면 수리 가능 여부와 범위부터 확인해 드려요.' },
+    remove: { label:'떼기(철거)', title:'철거할 간판이 있나요?',
+              lead:'철거할 간판 종류를 골라 주세요. 벽면 마감까지 필요한지도 함께 접수돼요.' }
+  };
+
   var CATS = [
     {
-      id:'panel', name:'판 간판', tag:'후렉스 · 갈바 · 오사이 · 타공',
-      thumb:'panel-plain',
+      id:'front', letter:'A', name:'가게 이름 간판', tag:'정면 벽에 다는 간판', thumb:'panel-fluo',
       groups:[
-        { key:'board', label:'바탕판', hint:'바탕이 무엇인지에 따라 글자를 올리는 방법이 달라져요.', opts:[
-          {v:'flex', label:'후렉스 판', img:'panel-plain', say:'천(후렉스)을 인쇄해 틀에 씌운 가장 흔한 판이에요.'},
-          {v:'galva', label:'갈바·금속판', img:'panel-galva', say:'철판을 도장해 쓰는 판이에요. 글자를 붙이거나 뚫어서 만들어요.'},
-          {v:'osai', label:'알루미늄 몰딩 틀 간판(오사이)', img:'panel-osai', say:'얇은 알루미늄 몰딩으로 둘레를 마감한 판 간판이에요. 틀 금속 선이 그대로 보여 깔끔해요.'},
-          {v:'perfo', label:'갈바 레이저 타공판', img:'panel-perfo', say:'금속판에 상호 모양으로 구멍을 뚫고 뒤에서 빛을 넣어요. 낮에는 판 전체 타공 무늬 속에서 글자가 보이고, 밤에는 글자 구멍마다 빛이 새어 나와요.'}
+        { key:'kind', label:'어떤 판인가요', hint:'가게 정면에 다는 대표 간판이에요. 사진과 비슷한 걸 고르면 돼요.', opts:[
+          {v:'fluo',   label:'불 들어오는 판', img:'panel-fluo', say:'판 안쪽 조명으로 면 전체가 고르게 빛나요. 밤에도 상호가 또렷하게 보여요.'},
+          {v:'plain',  label:'불 없는 판', img:'panel-galva', say:'조명 없이 도장 마감한 판이에요. 낮에는 선명하고 밤에는 투광기로 비춰요.'},
+          {v:'flood',  label:'불 없이 위에서 비춤', img:'panel-flood', say:'판은 비조명이고 위에서 투광기로 비춰요. 빛이 고르지 않을 수 있어요.'},
+          {v:'channel',label:'입체 글자', img:'channel-truss', say:'판 없이 벽에 글자만 올리는 방식이에요. 요즘 가장 많이 해요.'},
+          {v:'perfo',  label:'타공 금속판', img:'panel-perfo', say:'금속판에 상호 모양으로 구멍을 뚫고 뒤에서 빛을 넣어요.'},
+          {v:'wood',   label:'우드 사인', img:'wood-sign', say:'나무 결 위에 금속 글자를 올려요. 따뜻하고 차분한 느낌이에요.'},
+          {v:'awning', label:'어닝(차양)', img:'awning', say:'접이식 차양 앞면에 상호를 인쇄해요. 햇빛을 가리면서 간판 역할도 해요.'}
         ]},
-        { key:'face', label:'글자 · 조명', hint:'조명을 넣는지, 어떤 글자를 올리는지 골라 주세요.', opts:[
-          {v:'none', label:'비조명 인쇄면', img:'panel-plain', say:'낮에는 선명하지만 밤에는 거의 보이지 않아요.'},
-          {v:'fluo', label:'내부조명(형광)', img:'panel-fluo', say:'판 안쪽 형광등으로 면 전체가 고르게 빛나요.'},
-          {v:'flood', label:'LED 투광', img:'panel-flood', say:'판은 비조명이고 위에서 투광기로 비춰요. 빛이 고르지 않을 수 있어요.'},
-          {v:'channel', label:'후렉스+전면채널', img:'panel-channel', say:'후렉스 판 위에 글자 앞면이 빛나는 입체 글자를 올린 방식이에요.'},
-          {v:'halo', label:'후렉스+후광채널', img:'panel-halo', say:'후렉스 판 위에 글자 뒤로 빛이 번지는 입체 글자를 올린 방식이에요.'},
-          {v:'rubber', label:'후렉스+고무스카시', img:'panel-rubber', say:'무광 고무스카시 입체 글자예요. 갈바·알루미늄(복합판) 판 위에 주로 올리고, 후렉스 판에도 올릴 수 있어요. 조명 없이 차분한 느낌이에요.'},
-          {v:'acrylic', label:'후렉스+아크릴', img:'panel-acrylic', say:'후렉스 판 위에 아크릴 글자를 올려요. 유광이라 낮에도 반짝여요.'}
+        { key:'light', label:'글자 빛', show:function(s){ return s.kind==='channel'; }, opts:[
+          {v:'front', label:'앞면이 빛남', img:'channel-front', say:'글자 앞면 전체가 빛나요. 밤에 멀리서도 잘 보이는 방식이에요.'},
+          {v:'halo',  label:'뒤 벽으로 번짐', img:'panel-halo', say:'글자 앞면은 어둡고 뒤 벽에 빛이 번져요. 벽 색과 재질에 따라 느낌이 달라져요.'},
+          {v:'none',  label:'빛 없음', img:'channel-steel', say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
+          {v:'reco',  label:'추천 원함', img:'channel-front', say:'사진과 상호를 보내주시면 어울리는 방식으로 추천해 드려요.'}
+        ]},
+        { key:'base', label:'글자를 올리는 곳', show:function(s){ return s.kind==='channel'; }, opts:[
+          {v:'truss', label:'트러스바 위', img:'channel-truss', say:'벽에 알루미늄·갈바 바를 대고 그 위에 글자를 올려요. 벽면이 그대로 보여요.'},
+          {v:'plate', label:'판 위', img:'panel-channel', say:'판을 먼저 깔고 그 위에 글자를 올려요. 판 색으로 배경을 만들 수 있어요.'},
+          {v:'wall',  label:'벽에 바로', img:'channel-steel', say:'판 없이 벽에 글자만 붙여요. 마감이 깔끔한 벽에 잘 맞아요.'},
+          {v:'reco',  label:'추천 원함', img:'channel-truss', say:'벽 사진을 보내주시면 고정 방법까지 함께 골라 드려요.'}
+        ]},
+        { key:'finish', label:'글자 느낌', show:function(s){ return s.kind==='channel'; }, opts:[
+          {v:'basic', label:'기본 도장', img:'channel-front', say:'가장 일반적인 도장 마감이에요.'},
+          {v:'metal', label:'금속 느낌', img:'channel-steel', say:'스텐·티타늄 같은 금속 결이 살아 있어요.'},
+          {v:'gloss', label:'매끈하게 빛남', img:'channel-epoxy', say:'글자 앞면을 수지로 채워 색이 깊고 광이 나요.'}
+        ]},
+        { key:'extra', label:'상호 외에 넣을 문구', multi:true, hint:'전화번호·영업시간·메뉴는 판 옆이나 아래에 작게 넣어요.', opts:[
+          {v:'tel',    label:'전화번호'},
+          {v:'hours',  label:'영업시간'},
+          {v:'menu',   label:'메뉴'},
+          {v:'slogan', label:'슬로건·한 줄 소개'},
+          {v:'none',   label:'없음'}
         ]}
       ]
     },
     {
-      id:'channel', name:'입체 글자 간판', tag:'트러스바 채널 · 빛 · 재질',
-      thumb:'channel-truss',
-      groups:[
-        { key:'base', label:'바탕 방식 (가장 많이 함)', hint:'현장에서 가장 많이 하는 건 판 없이 트러스바 위에 글자만 올리는 방식이에요.', opts:[
-          {v:'truss', label:'트러스바 채널간판(판 없이 바 위에 글자)', img:'channel-truss', say:'벽에 알루미늄·갈바 트러스 바를 대고 그 위에 LED 글자를 올려요. 판이 없어 벽면이 그대로 보이고, 넓은 정면에 가장 많이 쓰는 방식이에요.'},
-          {v:'panel', label:'판 위에 올림', img:'channel-front', say:'후렉스·갈바 판을 먼저 깔고 그 위에 글자를 올려요. 판 색으로 배경을 만들 수 있어요.'},
-          {v:'wall', label:'벽에 바로 붙임', img:'channel-steel', say:'판 없이 벽에 직접 글자만 붙여요. 마감이 깔끔한 벽에 잘 맞아요.'}
-        ]},
-        { key:'light', label:'빛 방식', opts:[
-          {v:'front', label:'글자 앞면이 빛남', img:'channel-front', say:'글자 앞면 전체가 빛나요. 밤에 멀리서도 잘 보이는 방식이에요.'},
-          {v:'halo', label:'글자 뒤 벽이 빛남(후광)', img:'panel-halo', say:'글자 앞면은 어둡고 뒤 벽에 빛이 번져요. 벽 색·재질에 따라 느낌이 달라져요.'},
-          {v:'side', label:'옆으로 빛남(측광)', img:'channel-front', say:'글자 옆면으로 빛이 나와요. 측광은 시안으로 보여 드려요.'},
-          {v:'both', label:'앞·뒤 모두 빛남', img:'panel-halo', say:'글자 앞면과 뒤쪽이 함께 빛나요. 밝고 화려한 느낌이에요.'},
-          {v:'metal', label:'빛 없는 금속 글자', img:'channel-steel', say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
-          {v:'reco', label:'추천 원함', img:'channel-front', say:'사진과 상호를 보내주시면 어울리는 방식으로 추천해 드려요.'}
-        ]},
-        { key:'material', label:'글자 재질', opts:[
-          {v:'galva', label:'갈바(철) 도장', img:'channel-front', say:'철판으로 만들어 도장해요. 가장 일반적이에요.'},
-          {v:'stan', label:'스텐 미러·헤어라인', img:'channel-steel', say:'스텐 결이 살아 있어 낮에도 고급스러워요. 도장을 따로 하는 경우가 많아요.'},
-          {v:'ti', label:'티타늄 골드', img:'channel-steel', say:'금색 광택이 나는 금속 글자예요. 후광과 잘 어울려요.'},
-          {v:'osai', label:'오사이 몰딩(알루미늄 틀)', img:'panel-osai', say:'알루미늄 몰딩 틀로 글자 테두리를 잡고 면을 끼우는 방식이에요. 틀 선이 또렷해요.'},
-          {v:'epoxy', label:'에폭시(색을 채운 글자)', img:'channel-epoxy', say:'글자 앞면을 수지로 채워 색이 깊고 광이 나요. 로고·카페 간판에 많이 써요.'},
-          {v:'acryl', label:'아크릴', img:'panel-acrylic', say:'유광이라 낮에도 반짝여요. 색을 넣기 쉬워요.'},
-          {v:'3d', label:'3D(두께 있는 입체)', img:'channel-front', say:'글자 두께를 크게 주는 방식이에요. 측면이 잘 보이는 각도에서 특히 좋아요.'}
-        ]}
-      ]
-    },
-    {
-      id:'project', name:'돌출간판', tag:'원형 · 사각 · 세로 · 큐브',
-      thumb:'project-round',
+      id:'project', letter:'B', name:'돌출간판', tag:'벽에서 튀어나온 간판', thumb:'project-round',
       groups:[
         { key:'shape', label:'모양', opts:[
-          {v:'round', label:'원형', img:'project-round'},
-          {v:'rect', label:'사각', img:'project-round'},
-          {v:'vert', label:'세로형', img:'project-round'},
-          {v:'cube', label:'큐브형(정육면체·직육면체)', img:'project-cube', say:'상자 모양으로 튀어나오는 돌출간판이에요. 요즘 카페·뷰티·디저트 매장에서 많이 해요.'},
-          {v:'bracket', label:'작은 브라켓형(까치발)', img:'project-bracket', say:'출입문 옆에 작게 다는 방식이에요. 폭이 좁아도 돼요.'}
-        ]},
-        { key:'side', label:'면', opts:[
-          {v:'one', label:'한 면'},
-          {v:'both', label:'양 면', img:'project-round'}
+          {v:'round', label:'원형', img:'project-round', say:'동그란 라이트박스가 벽에서 튀어나와요. 멀리서도 눈에 띄어요.'},
+          {v:'rect',  label:'사각', img:'project-bracket', say:'네모난 판이 벽에서 튀어나오는 가장 흔한 모양이에요.'},
+          {v:'cube',  label:'큐브형', img:'project-cube', say:'상자 모양으로 튀어나와요. 카페·뷰티 매장에서 많이 해요.'},
+          {v:'vert',  label:'세로형', img:'project-bracket', say:'세로로 긴 판을 다는 방식이에요. 골목에서 잘 보여요.'}
         ]},
         { key:'light', label:'조명', opts:[
-          {v:'on', label:'조명 있음'},
-          {v:'off', label:'조명 없음'}
+          {v:'on', label:'불 들어옴'},
+          {v:'off', label:'불 없음'},
+          {v:'unknown', label:'모름'}
         ]}
       ]
     },
     {
-      id:'ground', name:'지주·옥상 간판', tag:'세우는 간판 · 배너 · 현수막',
-      thumb:'pole',
+      id:'promo', letter:'C', name:'세워두는·거는 홍보물', tag:'입간판 · 배너 · 현수막', thumb:'stand',
       groups:[
-        { key:'type', label:'종류', opts:[
-          {v:'pole', label:'지주간판(땅에 기둥)', img:'pole', say:'기둥 높이에 따라 신고·허가가 갈리고, 땅에 기초 공사가 필요해요.'},
-          {v:'roof', label:'옥상 간판', img:'roof', say:'옥상 간판은 허가 대상이고 건물 층수 조건이 있어요.'},
-          {v:'stand', label:'입간판(A형·철제)', img:'stand', say:'길에 세우는 간판은 지역에 따라 내 땅 안에서만 돼요.'},
-          {v:'banner', label:'배너(X·철제)', img:'stand', say:'배너도 내 땅 안에서만 세울 수 있는 지역이 많아요.'},
-          {v:'led', label:'LED 배너', img:'stand', say:'빛이 나는 배너는 표시 방법 기준이 따로 있어요.'},
-          {v:'cloth', label:'현수막', img:'awning', say:'외벽에 거는 현수막은 게시틀 고정 상태를 사진으로 확인해요.'}
-        ]}
+        { key:'kind', label:'종류', hint:'배너·현수막은 사진을 보내주시면 크기와 거는 방법을 확인해요.', opts:[
+          {v:'stand', label:'입간판·메뉴판(A형)', img:'stand', say:'가게 앞 내 땅에 세우는 A형 메뉴판이에요. 메뉴 사진과 상호를 넣어요.'},
+          {v:'banner', label:'배너(X·철제)'},
+          {v:'cloth', label:'현수막'}
+        ]},
+        { key:'count', label:'개수', opts:['1개','2~3개','4개 이상','모름']}
       ]
     },
     {
-      id:'light', name:'빛 포인트', tag:'경관바 · 네온 · 전광판',
-      thumb:'bar',
+      id:'glass', letter:'D', name:'유리·출입문', tag:'시트 · 글자 · 안개', thumb:'film-print',
       groups:[
-        { key:'type', label:'종류', opts:[
-          {v:'bar', label:'경관바(건물 테두리 조명)', img:'bar', say:'건물 외벽을 따라 다는 조명이라 건물주·관리단 동의가 먼저예요.'},
-          {v:'neon', label:'LED 네온사인', img:'neon', say:'네온은 제작처에 따로 견적을 받아 회신드려요. 로고·문구 이미지를 보내주시면 한 번에 확인돼요.'},
-          {v:'billboard', label:'전광판(글자가 흐르는)', img:'bar', say:'화면이 바뀌는 방식은 지역 제한과 빛 밝기 기준이 있어요.'},
-          {v:'panel', label:'라이트 패널', img:'neon', say:'얇은 액자형 발광면이에요.'},
-          {v:'line', label:'LED 라인·바 간판(선으로 그린 글자)', img:'bar', say:'글자 대신 가는 LED 선으로 상호·그림을 그려요. 단색이 많고 색을 바꾸는 제품도 있어요.'},
-          {v:'flood', label:'투광기', img:'bar', say:'간판 위에서 아래로 비추는 작은 조명이에요.'}
-        ]},
-        { key:'barPos', label:'경관바 위치', show:function(s){ return s.type==='bar'; }, opts:[
-          {v:'out', label:'외벽 · 처마', img:'bar'},
-          {v:'in', label:'실내 천장 · 벽'}
-        ]},
-        { key:'barColor', label:'경관바 색', show:function(s){ return s.type==='bar'; }, opts:[
-          {v:'one', label:'단색', img:'bar'},
-          {v:'rgb', label:'RGB(색이 바뀜)', img:'bar-rgb', say:'색을 바꾸는 장치(컨트롤러)가 따로 들어가요.'}
-        ]},
-        { key:'barThick', label:'경관바 굵기', show:function(s){ return s.type==='bar'; }, hint:'건물 높이와 선이 보이는 거리에 따라 달라져요.', opts:[
-          {v:'slim', label:'슬림형 15~20mm'},
-          {v:'std', label:'표준형 30~40mm (추천)'},
-          {v:'wide', label:'와이드 50mm 이상'}
-        ]},
-        { key:'neonType', label:'네온 종류', show:function(s){ return s.type==='neon'; }, opts:[
-          {v:'flex', label:'LED 플렉스', img:'neon'},
-          {v:'glass', label:'유리 네온'},
-          {v:'reco', label:'추천 원함'}
-        ]},
-        { key:'neonPlace', label:'놓을 곳', show:function(s){ return s.type==='neon'; }, opts:[
-          {v:'wall', label:'실내 벽', img:'neon'},
-          {v:'window', label:'유리창 안쪽(밖에서 보이게)'},
-          {v:'out', label:'외부'}
-        ]},
-        { key:'neonSize', label:'네온 크기(가로)', show:function(s){ return s.type==='neon'; }, opts:[
-          {v:'s', label:'50cm 이하'},
-          {v:'m', label:'1m 이하'},
-          {v:'l', label:'2m 이하'},
-          {v:'xl', label:'더 큼'}
-        ]},
-        { key:'neonColor', label:'색 수', show:function(s){ return s.type==='neon'; }, opts:[
-          {v:'1', label:'1색'},
-          {v:'2', label:'2색'},
-          {v:'3', label:'3색 이상'}
-        ]}
-      ]
-    },
-    {
-      id:'window', name:'유리창 시트', tag:'실사 · 커팅 · 안개 · 원웨이',
-      thumb:'film-frost',
-      groups:[
-        { key:'type', label:'시트 종류', opts:[
-          {v:'print', label:'실사출력', img:'film-print', say:'사진·메뉴를 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
-          {v:'cut', label:'커팅 시트(글자)', img:'film-cut', say:'글자·로고 모양대로 오려 붙여요. 글자만 남고 나머지는 투명해요. 반컷·캘컷은 가공 방식과 원단을 부르는 말인데, 접수는 커팅 시트로 해요.'},
-          {v:'frost', label:'안개', img:'film-frost', say:'빛은 들어오고 안은 뿌옇게 가려요. 밤에 불을 켜면 사람 그림자는 비쳐요.'},
-          {v:'oneway', label:'원웨이 타공', img:'film-oneway', say:'낮에는 밖에서 그림만 보이고 안에서는 밖이 보여요. 밤에 실내 불을 켜면 밖에서 안이 비쳐요.'},
-          {v:'reflect', label:'썬팅·반사', img:'film-reflect', say:'낮에는 거울처럼 보여요. 밤에는 효과가 뒤집혀요.'}
+        { key:'kind', label:'어떤 시트인가요', opts:[
+          {v:'door',  label:'출입문 글자·시트', img:'film-cut', say:'출입문 유리에 상호·영업시간·안내 글자를 붙여요.'},
+          {v:'print', label:'유리창 그림·사진', img:'film-print', say:'사진·그래픽을 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
+          {v:'frost', label:'안 보이게(안개)', img:'film-frost', say:'빛은 들어오고 안은 뿌옇게 가려요. 밤에 불을 켜면 그림자는 비쳐요.'},
+          {v:'oneway',label:'밖엔 광고·안에선 밖이 보이게', img:'film-oneway', say:'유리 전체에 인쇄하고 미세한 구멍으로 안에서 밖을 봐요. 낮에 효과가 좋아요.'},
+          {v:'part',  label:'실내 유리 칸막이', img:'film-frost', say:'회의실·상담실 칸막이 유리에 반투명 시트를 붙여요.'}
         ]},
         { key:'purpose', label:'목적 (여러 개 가능)', multi:true, opts:[
           {v:'ad', label:'밖에서 잘 보이게(광고)'},
@@ -613,36 +575,46 @@
       ]
     },
     {
-      id:'indoor', name:'실내 사인', tag:'아크릴 · 고무 · 현판',
-      thumb:'indoor-acryl',
+      id:'indoor', letter:'E', name:'가게 안', tag:'벽 로고 · 현판 · 메뉴판', thumb:'indoor-wall',
       groups:[
-        { key:'material', label:'재질 · 느낌', opts:[
-          {v:'acryl', label:'반짝이는 아크릴 글자', img:'indoor-acryl', say:'유광이라 낮에도 반짝여요. 뒤에 간접 조명을 넣기도 해요.'},
-          {v:'rubber', label:'무광 두께감 글자(고무)', img:'panel-rubber', say:'무광 도장이라 차분하고 두께감이 있어요. 조명은 보통 없어요.'},
-          {v:'foam', label:'포맥스 안내판', img:'indoor-nameplate', say:'가볍고 무광이에요. 임시 사인이나 안내판에 많이 써요.'},
-          {v:'brass', label:'금색 금속 글자(신주)', img:'indoor-nameplate', say:'금색 광택이 나는 금속 글자예요. 변색 방지 코팅 여부를 확인해요.'},
-          {v:'steel', label:'은색·골드 금속 글자', img:'panel-galva', say:'금속 결이 살아 있는 글자예요.'},
-          {v:'dado', label:'벽에서 띄운 현판(다보)', img:'indoor-nameplate', say:'판을 벽에서 띄워 모서리 볼트로 고정해요.'},
-          {v:'cube', label:'큐브 박스 사인(입체 사각)', img:'project-cube', say:'상자 형태로 매달거나 세우는 입체 사인이에요. 카운터·로비에 많이 써요.'}
+        { key:'kind', label:'무엇을 놓나요', opts:[
+          {v:'wall',  label:'벽 로고·입체 글자', img:'indoor-wall', say:'벽에 글자를 직접 붙이거나 띄워서 달아요.'},
+          {v:'plate', label:'현판', img:'indoor-nameplate', say:'판을 벽에 고정하는 안내판·현판이에요.'},
+          {v:'menu',  label:'메뉴판·라이트 패널', img:'panel-fluo', say:'빛이 들어오는 얇은 패널에 메뉴를 인쇄해요.'},
+          {v:'neon',  label:'네온·포토존', img:'neon', say:'가느다란 LED 선으로 로고·문구를 그려요.'},
+          {v:'floor', label:'층·호실 안내', img:'indoor-nameplate', say:'건물 공용부의 층·호실 안내판이에요.'}
         ]},
-        { key:'place', label:'자리', opts:[
-          {v:'wall', label:'사인월'},
-          {v:'menu', label:'메뉴판'},
-          {v:'floor', label:'층별 · 호실'},
-          {v:'ceil', label:'천장 매달기'},
-          {v:'picto', label:'픽토그램'},
-          {v:'column', label:'바닥 · 기둥'}
+        { key:'place', label:'놓을 곳', opts:[
+          {v:'signwall', label:'사인월(로비·카운터 뒤)'},
+          {v:'counter', label:'카운터'},
+          {v:'menuboard', label:'메뉴판 자리'},
+          {v:'wall', label:'벽면'},
+          {v:'floor', label:'층·호실'},
+          {v:'unknown', label:'모름'}
         ]}
       ]
     },
     {
-      id:'awning', name:'어닝 · 외벽', tag:'차양 · 셔터 시트',
-      thumb:'awning',
+      id:'big', letter:'F', name:'큰 구조물·건물 조명', tag:'지주 · 옥상 · 경관바 · 전광판', thumb:'pole',
       groups:[
-        { key:'type', label:'종류', opts:[
-          {v:'awning', label:'어닝(차양, 글자 인쇄 포함)', img:'awning', say:'차양(어닝)은 접힘 구조와 인쇄 면을 함께 봐요.'},
-          {v:'shutter', label:'셔터 시트', img:'awning', say:'셔터 골에 붙는 시트라 골의 굴곡을 확인해요.'},
-          {v:'facade', label:'외벽 마감도 같이 상담', img:'awning', say:'외벽 마감은 인테리어 공사라서 간이 견적 쪽에서 함께 봐 드려요.'}
+        { key:'kind', label:'종류', opts:[
+          {v:'pole', label:'지주간판(땅에 기둥)', img:'pole', say:'땅에 기초를 만들고 기둥을 세워요. 높이에 따라 신고·허가가 갈려요.'},
+          {v:'roof', label:'옥상간판', img:'roof', say:'옥상에 철골 틀을 세우고 글자를 올려요. 허가 대상인 경우가 많아요.'},
+          {v:'bar',  label:'경관바(건물 테두리 조명)', img:'bar', say:'건물 외벽을 따라 빛줄을 이어 붙여요. 건물주·관리단 동의가 먼저예요.'},
+          {v:'billboard', label:'전광판(화면이 바뀜)', img:'bar', say:'화면이 바뀌는 방식은 지역 제한과 밝기 기준이 있어요.'}
+        ]},
+        { key:'barPlace', label:'경관바 위치', show:function(s){ return s.kind==='bar'; }, opts:[
+          {v:'out', label:'외벽 · 처마', img:'bar'},
+          {v:'in', label:'실내 천장 · 벽'}
+        ]},
+        { key:'barColor', label:'경관바 색', show:function(s){ return s.kind==='bar'; }, opts:[
+          {v:'one', label:'단색', img:'bar'},
+          {v:'rgb', label:'RGB(색이 바뀜)', img:'bar-rgb', say:'색을 바꾸는 장치(컨트롤러)가 따로 들어가요.'}
+        ]},
+        { key:'barThick', label:'경관바 굵기', show:function(s){ return s.kind==='bar'; }, hint:'건물 높이와 보이는 거리에 따라 달라져요.', opts:[
+          {v:'slim', label:'슬림형 15~20mm'},
+          {v:'std', label:'표준형 30~40mm (추천)'},
+          {v:'wide', label:'와이드 50mm 이상'}
         ]}
       ]
     }
@@ -654,7 +626,6 @@
     { key:'floor', title:'설치 층수', req:true, qs:'간판을 다는 층이에요. 점포 계약 전이면 그것을 골라 주세요.', opts:['지하','1층','2층','3층','4층 이상','점포 계약 전'] },
     { key:'height', title:'설치 높이(지면 기준)', qs:'가장 높은 간판의 윗부분이 땅에서 얼마나 높은지예요. 사다리로 되는지, 고소작업차가 필요한지를 가르는 기준이에요.', opts:['3m 이하(사다리)','3~5m','5m 이상','모름'] },
     { key:'old', title:'기존 간판', req:true, qs:'지금 달려 있는 간판은 어떻게 할까요?', opts:['떼고 새로(철거)','기존 틀 재사용','없음(신규)','판단 못함'] },
-    { key:'face', title:'설치 위치', qs:'어디에 다는 간판인지 알려 주세요. 여러 곳이면 하나만 골라도 돼요.', opts:['전면(정문 위)','측면','전면+측면','유리창 안쪽','실내(카운터·벽)','기둥·모퉁이','모름'] },
     { key:'wall', title:'외벽 재질', qs:'고정 방법이 달라지는 부분이에요. 모르면 사진으로 확인해요.', opts:['유리','돌·타일','금속 판넬','스티로폼 외벽(드라이비트)','콘크리트·벽돌','모름'] },
     { key:'road', title:'앞 도로', show:function(s){ return s.floor==='2층'||s.floor==='3층'||s.floor==='4층 이상'||s.old==='떼고 새로(철거)'; }, qs:'장비 차가 들어올 수 있는 곳인가요?', opts:['차를 세울 수 있음','인도·골목이 좁음','모름'] },
     { key:'power', title:'간판 자리 전원', qs:'간판 달 자리 근처에 전원이 있나요?', opts:['있음','없음','모름'] },
@@ -672,10 +643,61 @@
   /* ---------- state ---------- */
   var st = {
     step:1,
+    job:'new', jobInfo:{ symptoms:[], refit:'', remove:'' },
     cats:{}, open:{}, unknown:false,
     site:{}, size:{}, etc:{},
     nameManual:false
   };
+
+  /* ---------- 일의 종류 ---------- */
+  function jobChips(k, list, multi){
+    return list.map(function(v){
+      return '<button type="button" class="chip" data-k="'+k+'" data-v="'+v+'" data-multi="'+(multi?'1':'0')+'"><span class="dot"></span>'+v+'</button>';
+    }).join('');
+  }
+  function renderJob(){
+    var def = JOBS[st.job];
+    $('step1Title').textContent = def.title;
+    $('step1Lead').textContent = def.lead;
+    $$('#jobSeg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.job===st.job ? 'true' : 'false');
+    });
+    var p = $('jobPanel'), html = '';
+    if(st.job==='refit'){
+      html = '<h3>천갈이 범위</h3><p class="jpnote">기존 판을 뜯어내고 새 판만 씌우는지, 글자까지 바꾸는지 알려 주세요.</p>'+
+        '<div class="chips">'+jobChips('refit', ['천갈이만','천갈이 + 글자 교체','모름'])+'</div>';
+    } else if(st.job==='repair'){
+      html = '<h3>증상 <span class="opt">여러 개</span></h3><p class="jpnote">고장 난 부분을 골라 주세요. 전기·배선 수리는 자격이 필요한 경우가 있어 현장 확인 후 안내드려요.</p>'+
+        '<div class="chips">'+jobChips('symptoms', ['불이 안 들어와요','일부만 들어와요','판이 찢어지거나 처졌어요','기울었어요','소리가 나요','기타'], true)+'</div>';
+    } else if(st.job==='remove'){
+      html = '<h3>철거 범위</h3><p class="jpnote">철거 뒤 벽면 상태까지 함께 봐 드려요. 마감까지 원하시면 골라 주세요.</p>'+
+        '<div class="chips">'+jobChips('remove', ['간판만 철거','철거 + 벽면 마감','철거 + 새 간판','모름'])+'</div>';
+    }
+    p.innerHTML = html;
+    p.hidden = !html;
+    $$('#jobPanel .chip').forEach(function(b){
+      var k = b.dataset.k, v = b.dataset.v, multi = b.dataset.multi==='1';
+      var on = multi ? (st.jobInfo[k]||[]).indexOf(v)>=0 : st.jobInfo[k]===v;
+      b.setAttribute('aria-pressed', on?'true':'false');
+      b.addEventListener('click', function(){
+        if(multi){
+          var arr = (st.jobInfo[k]||[]).slice(), i = arr.indexOf(v);
+          if(i>=0) arr.splice(i,1); else arr.push(v);
+          st.jobInfo[k] = arr;
+        } else {
+          st.jobInfo[k] = st.jobInfo[k]===v ? '' : v;
+        }
+        renderJob(); syncCards();
+      });
+    });
+  }
+  $$('#jobSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      st.job = b.dataset.job;
+      st.jobInfo = { symptoms:[], refit:'', remove:'' };
+      renderJob(); syncCards();
+    });
+  });
 
   function cs(id){ if(!st.cats[id]) st.cats[id]={}; return st.cats[id]; }
   function has(id){ return !!st.cats[id] && Object.keys(st.cats[id]).length>0; }
@@ -710,12 +732,14 @@
       '<button class="catbtn" type="button" aria-expanded="false" aria-controls="body-'+cat.id+'">' +
         '<span class="chk" aria-hidden="true">✓</span>' +
         '<span class="pick" hidden>선택</span>' +
-        '<span class="th"><img src="'+imgSrc(cat.thumb,'t')+'" alt="'+cat.name+' 예시 이미지" width="348" height="218" loading="eager"></span>' +
-        '<span class="nm"><b>'+cat.name+'</b><small>'+cat.tag+'</small></span>' +
+        '<span class="th"><img src="'+imgSrc(cat.thumb,'t')+'" alt="'+cat.name+' 예시 이미지" width="348" height="218" loading="eager">' +
+          '<span class="realbadge"'+(REAL[cat.thumb]?'':' hidden')+'>디자인림 시공</span></span>' +
+        '<span class="nm"><b>'+cat.name+'</b><small>'+cat.letter+' · '+cat.tag+'</small></span>' +
       '</button>' +
       '<div class="catbody" id="body-'+cat.id+'" hidden>' +
-        '<div class="catprev"><div class="ph"><img alt="'+cat.name+' 예시 이미지" width="716" height="448"></div>' +
-          '<p class="cap">방식 참고용 예시 이미지 · 실제 시공 사진이 아니에요</p>' +
+        '<div class="catprev"><div class="ph"><img alt="'+cat.name+' 예시 이미지" width="716" height="448">' +
+            '<span class="realbadge"'+(REAL[cat.thumb]?'':' hidden')+'>디자인림 시공</span></div>' +
+          '<p class="cap'+(REAL[cat.thumb]?' real':'')+'">'+(REAL[cat.thumb]?REAL_CAP:EX_CAP)+'</p>' +
           '<p class="say"></p></div>' +
         '<div class="cat-groups"></div>' +
       '</div>';
@@ -776,9 +800,6 @@
           } else {
             s[g.key] = (s[g.key]===o.v) ? undefined : o.v;
             if(s[g.key]===undefined) delete s[g.key];
-            if(cat.id==='panel' && g.key==='face' && s[g.key] && s[g.key]!=='none' && !s.board){
-              s.board = 'flex';
-            }
           }
           renderCat(cat);
           if(o.img) paintPreview(cat, o);
@@ -793,29 +814,24 @@
       }
       box.appendChild(wrap);
     });
-    // window film warning
-    if(cat.id==='window'){
-      var t = s.type, p = Array.isArray(s.purpose)?s.purpose:[];
-      if((t==='oneway'||t==='reflect') && p.indexOf('night')>=0){
+    // one-way at night warning
+    if(cat.id==='glass'){
+      var t = s.kind, p = Array.isArray(s.purpose)?s.purpose:[];
+      if(t==='oneway' && p.indexOf('night')>=0){
         var w = document.createElement('p'); w.className='warn';
-        w.textContent = '이 필름은 밤에 실내 불을 켜면 밖에서 안이 비쳐요. 블라인드를 같이 쓰는 경우가 많아요. 그대로 접수해도 됩니다.';
+        w.textContent = '이 시트는 밤에 실내 불을 켜면 밖에서 안이 비쳐요. 블라인드를 같이 쓰는 경우가 많아요. 그대로 접수해도 됩니다.';
         box.appendChild(w);
       }
     }
-    if(cat.id==='panel'){
+    if(cat.id==='front'){
       var w2 = document.createElement('p'); w2.className='tip';
-      w2.innerHTML = '<b>바탕판과 글자·조명은 따로 골라요.</b> 예를 들어 후렉스 판에 전면채널 글자를 올리면, 낮에는 글자 두께가 보이고 밤에는 글자 앞면만 빛나요.';
+      w2.innerHTML = '<b>입체 글자를 고르면 빛·바탕·느낌을 이어서 골라요.</b> 예를 들어 트러스바 위에 앞면 발광 글자를 올리면, 낮에는 글자 두께가 보이고 밤에는 글자 앞면만 빛나요.';
       box.appendChild(w2);
     }
-    if(has('light')){
+    if(has('big')){
       var w3 = document.createElement('p'); w3.className='law';
       w3.textContent = '※ 일반 기준 안내예요. 실제 신고·허가 여부와 크기 기준은 설치 지역 시·군·구 조례에 따라 달라서, 접수 후 디자인림이 해당 지역 기준으로 확인해 드려요.';
       box.appendChild(w3);
-    }
-    if(cat.id==='channel'){
-      var t4 = document.createElement('p'); t4.className='tip';
-      t4.innerHTML = '<b>요즘 가장 많이 하는 건 트러스바 채널간판이에요.</b> 판을 깔지 않고 벽에 트러스 바를 대고 그 위에 LED 글자만 올리는 방식이라, 벽면이 넓고 깔끔하게 보여요.';
-      box.appendChild(t4);
     }
     if(has(cat.id)){
       var cl = document.createElement('button');
@@ -842,6 +858,7 @@
     var prev = art.querySelector('.catprev');
     var key = opt.img || cat.thumb;
     var say = opt.say || '';
+    var isReal = !!REAL[key];
     if(mqMobile.matches){
       var im = prev.querySelector('img');
       im.src = imgSrc(key,'s');
@@ -849,8 +866,15 @@
       prev.querySelector('.say').textContent = say;
       prev.querySelector('.say').hidden = !say;
     }
+    var cap = prev.querySelector('.cap');
+    cap.textContent = isReal ? REAL_CAP : EX_CAP;
+    cap.classList.toggle('real', isReal);
+    prev.querySelector('.realbadge').hidden = !isReal;
     $('liveImg').src = imgSrc(key,'full');
     $('liveImg').alt = cat.name + ' ' + opt.label + ' 예시 이미지';
+    $('liveBadge').hidden = !isReal;
+    $('liveCap').textContent = isReal ? REAL_CAP : EX_CAP;
+    $('liveCap').classList.toggle('real', isReal);
     $('liveKicker').textContent = cat.name;
     $('liveTitle').textContent = opt.label;
     $('liveSay').textContent = say || '이 방식의 예시예요. 사진 아래 설명을 참고해 주세요.';
@@ -866,7 +890,7 @@
     var ub = $('unknownBtn');
     ub.setAttribute('aria-pressed', st.unknown?'true':'false');
     var n = selCount();
-    $('s1note').textContent = n ? ('방식 ' + n + '개 선택됨') : '방식을 하나 골라 주세요';
+    $('s1note').textContent = n ? (JOBS[st.job].label + ' · 방식 ' + n + '개 선택됨') : '방식을 하나 골라 주세요';
     renderLiveList();
     updateNextBar();
   }
@@ -920,7 +944,7 @@
     if(st.step===1){
       kick = 'STEP 1 · 무엇을';
       var n = selCount();
-      if(n){ hint = '방식 ' + n + '개 골랐어요. 더 골라도 돼요.'; }
+      if(n){ hint = JOBS[st.job].label + ' · 방식 ' + n + '개 골랐어요.'; }
       else { hint = '방식을 하나만 골라도 넘어가요.'; empty = true; }
     } else if(st.step===2){
       kick = 'STEP 2 · 현장';
@@ -1052,7 +1076,9 @@
   }
   function siteTip(){
     var s = st.site, msg='2층부터는 고소작업차가 필요한 경우가 많아요. 사진이 있으면 확인이 빨라져요.';
-    if(s.floor==='4층 이상') msg='4층 이상 벽면 간판은 신고 대상이고, 지역에 따라 입체 글자만 허용돼요.';
+    if(st.job==='repair') msg='불이 안 들어오는 부분과 판 상태가 보이는 사진을 보내주시면 수리 범위를 바로 확인해요.';
+    else if(st.job==='remove') msg='철거할 간판과 벽면이 함께 보이는 사진이 있으면 범위를 정확히 잡을 수 있어요.';
+    else if(s.floor==='4층 이상') msg='4층 이상 벽면 간판은 신고 대상인 경우가 많고, 지역에 따라 입체 글자만 허용돼요.';
     else if(s.old==='떼고 새로(철거)') msg='떼고 나면 벽에 구멍이나 자국이 남아요. 마감까지 원하시면 요청란에 적어 주세요.';
     else if(s.old==='기존 틀 재사용') msg='기존 틀의 녹·처짐 상태에 따라 교체가 안 될 수도 있어요. 틀 사진이 필요해요.';
     else if(s.wall==='유리'||s.wall==='스티로폼 외벽(드라이비트)') msg='고정 방법이 달라지는 벽이에요. 사진이 꼭 필요해요.';
@@ -1080,9 +1106,15 @@
   /* ---------- step 3 ---------- */
   var SIZE_DEFS = [
     { key:'name', title:'상호', type:'text', qs:'상호를 넣으면 한글·영문 글자 수를 자동으로 세어 드려요. (공백·기호 제외)', ph:'예: 모노커피 MONO COFFEE' },
+    { key:'extraText', title:'상호 외 문구', type:'text', qs:'고른 부가 문구의 내용을 적어 주세요. 전화번호·영업시간·메뉴 등이에요.', ph:'예: 11:00~21:00 · 주차 가능', show:function(){ return extraOn(); } },
     { key:'logo', title:'로고', qs:'로고 파일이 있는지 알려 주세요.', opts:['원본 파일 있음(AI·PDF)','이미지 파일만(JPG·PNG)','없음','모름'] },
     { key:'font', title:'서체', qs:'정해 둔 서체가 있으면 알려 주세요.', opts:['정해 둔 서체 있음','추천 원함','모름'] }
   ];
+  function extraOn(){
+    var s = st.cats.front || {};
+    var arr = Array.isArray(s.extra) ? s.extra : [];
+    return arr.some(function(v){ return v!=='none'; });
+  }
 
   var W_OPTS = ['2m 이하','3m 이하','4m 이하','5m 이하','5m 넘음','직접 입력','모름'];
   var H_OPTS = ['40cm 이하','60cm 이하','90cm 이하','1m 넘음','모름'];
@@ -1138,7 +1170,7 @@
   function renderSize(){
     chipRow($('szWChips'), W_OPTS, 'w', function(){
       if(st.size.w==='직접 입력') return $('szCustomWrap');
-      return (widthMeters()>=4 && !$('trussBox').hidden) ? $('trussBox') : $('szHChips');
+      return $('szHChips');
     });
     chipRow($('szHChips'), H_OPTS, 'h', function(){
       var c = null;
@@ -1154,20 +1186,7 @@
       inp.oninput = function(){ st.size.wCustom = inp.value; updateSizeRead(); sizeMeta(); };
     }
 
-    var tb = $('trussBox');
-    tb.hidden = !(widthMeters()>=4);
-    if(!tb.hidden){
-      $$('#trussChips button').forEach(function(b){
-        b.setAttribute('aria-pressed', (st.size.truss===b.dataset.v)?'true':'false');
-        b.onclick = function(){
-          st.size.truss = (st.size.truss===b.dataset.v)?'':b.dataset.v;
-          $$('#trussChips button').forEach(function(x){ x.setAttribute('aria-pressed', st.size.truss===x.dataset.v?'true':'false'); });
-          sizeMeta();
-        };
-      });
-    } else {
-      st.size.truss = '';
-    }
+    var tb = null;
 
     updateSizeRead();
 
@@ -1213,8 +1232,8 @@
     if(!st.size.nameManual){ st.size.kr = c.kr; st.size.en = c.en; }
     var area = widthMeters()*heightMeters();
     var note = '';
-    if(area>=5) note = '간판 면적이 5㎡ 이상이면 신고 대상이에요. 지역에 따라 더 엄격해요.';
-    else if(widthMeters()>=4 && st.size.truss) note = '트러스바 ' + st.size.truss + '으로 접수돼요.';
+    if(area>=5) note = '면적이 넓으면 신고·허가 대상이 될 수 있어요. 지역 조례에 따라 달라요.';
+    else if(widthMeters()>=4) note = '가로가 넓은 간판은 뒤쪽 보강 방식이 달라질 수 있어요. 사진을 보면 확인돼요.';
     var t = $('sizeQs').parentNode.querySelector('.sizeTip');
     if(!t){
       t = document.createElement('p'); t.className='tip sizeTip';
@@ -1272,21 +1291,22 @@
     var floor=s.floor||'';
     var high = (s.height==='3~5m' || s.height==='5m 이상');
     if(floor==='2층'||floor==='3층'||floor==='4층 이상'||high) t.push('★스카이 예상');
-    if(s.old==='떼고 새로(철거)') t.push('★철거');
-    if(has('light') && st.cats.light.type) t.push('★특수조명');
+    if(s.old==='떼고 새로(철거)' || st.job==='remove') t.push('★철거');
+    if(st.job==='refit') t.push('★천갈이');
+    if(st.job==='repair') t.push('★수리');
+    if(has('big')) t.push('★특수조명');
+    if(has('indoor') && st.cats.indoor.kind==='neon') t.push('★특수조명');
     var permit = (floor==='4층 이상');
     var area = widthMeters()*heightMeters();
     if(area>=5) permit = true;
-    if(has('project') || (has('ground') && (st.cats.ground.type==='pole'||st.cats.ground.type==='roof'))) permit = true;
-    if(has('light') && (st.cats.light.type==='billboard'||st.cats.light.type==='neon')) permit = true;
+    if(has('project') || (has('big') && (st.cats.big.kind==='pole'||st.cats.big.kind==='roof'))) permit = true;
+    if(has('big') && st.cats.big.kind==='billboard') permit = true;
     if(permit) t.push('★신고·허가 검토');
-    var out = has('light') && (st.cats.light.type==='neon'||st.cats.light.type==='bar');
+    var out = (has('big') && (st.cats.big.kind==='bar'||st.cats.big.kind==='billboard')) || (has('indoor') && st.cats.indoor.kind==='neon');
     if(out) t.push('★외주 확인');
     if(floor==='점포 계약 전') t.push('★점포 계약 전');
     var reco = st.unknown;
-    CATS.forEach(function(c){ if(st.cats[c.id] && st.cats[c.id].reco) reco=true; });
-    if(has('channel') && st.cats.channel.light==='reco') reco=true;
-    if(has('light') && st.cats.light.neonType==='reco') reco=true;
+    CATS.forEach(function(c){ var x=st.cats[c.id]||{}; if(x.reco) reco=true; });
     if(reco) t.push('★추천 요청');
     return t;
   }
@@ -1299,8 +1319,10 @@
 
   function photoLines(){
     var a=['정면','간판 자리'];
-    if(has('window')) a.push('유리창');
-    if(has('light') && st.cats.light.type==='neon') a.push('네온 로고');
+    if(st.job==='repair') a.push('고장 난 부분');
+    if(has('glass')) a.push('유리·출입문');
+    if(has('indoor')) a.push('안쪽 벽·설치 자리');
+    if(has('big')) a.push('건물 전체');
     return a;
   }
 
@@ -1311,6 +1333,12 @@
     L.push('[디자인림 간판문의] 접수 '+code);
     var tg = tags();
     if(tg.length) L.push(tg.join(' '));
+    L.push('▶일: ' + JOBS[st.job].label);
+    var ji = [];
+    if(st.job==='refit' && st.jobInfo.refit) ji.push(st.jobInfo.refit);
+    if(st.job==='repair' && (st.jobInfo.symptoms||[]).length) ji.push('증상 ' + st.jobInfo.symptoms.join('·'));
+    if(st.job==='remove' && st.jobInfo.remove) ji.push(st.jobInfo.remove);
+    if(ji.length) L.push('▶상세: ' + ji.join(' / '));
     var zone = st.site.zone||'모름';
     var dong = (st.site.dong||'').trim();
     L.push('▶지역: ' + zone + (dong? ' / '+dong : ''));
@@ -1331,40 +1359,25 @@
     L.push('▶현장: ' + env.join(' / '));
     if(st.site.work && st.site.work!=='모름') L.push('▶작업: '+st.site.work);
 
-    // external (panel/channel/project/ground/awning)
-    var ext=[];
-    ['panel','channel','project','ground','awning'].forEach(function(id){
-      if(has(id)){
-        var c = catById(id);
-        ext.push(c.name+'('+chosenText(c)+')');
-      }
+    // 선택한 간판
+    var sel=[];
+    CATS.forEach(function(cat){
+      if(has(cat.id)) sel.push(cat.letter + '.' + cat.name + '(' + chosenText(cat) + ')');
     });
-    if(ext.length) L.push('▶외부: '+ext.join(', '));
+    if(sel.length) L.push('▶간판: '+sel.join(' / '));
 
-    if(has('light')){
-      var ls = st.cats.light;
-      if(ls.type==='bar'){
-        var bp=[];
-        bp.push(ls.barPos==='in'?'실내':'외벽·처마');
-        bp.push(ls.barColor==='rgb'?'RGB':'단색');
-        if(ls.barThick) bp.push(ls.barThick);
-        L.push('▶경관바: '+bp.join(' / '));
-      } else if(ls.type==='neon'){
-        var np=[];
-        if(ls.neonType) np.push(ls.neonType==='flex'?'LED 플렉스':(ls.neonType==='glass'?'유리 네온':'추천'));
-        if(ls.neonPlace) np.push(ls.neonPlace==='wall'?'실내 벽':(ls.neonPlace==='window'?'유리창 안쪽':'외부'));
-        if(ls.neonSize) np.push('가로 '+ls.neonSize);
-        if(ls.neonColor) np.push(ls.neonColor+'색');
-        L.push('▶네온: '+np.join(' / '));
-      } else {
-        L.push('▶빛 포인트: '+chosenText(catById('light')));
-      }
+    if(has('big') && st.cats.big.kind==='bar'){
+      var bs = st.cats.big, bp=[];
+      bp.push(bs.barPlace==='in'?'실내':'외벽·처마');
+      bp.push(bs.barColor==='rgb'?'RGB':'단색');
+      if(bs.barThick) bp.push(bs.barThick);
+      L.push('▶경관바: '+bp.join(' / '));
     }
 
-    if(has('window')){
-      var ws = st.cats.window;
+    if(has('glass')){
+      var ws = st.cats.glass;
       var wn=[];
-      var wt = catById('window').groups[0].opts.filter(function(o){return o.v===ws.type;})[0];
+      var wt = catById('glass').groups[0].opts.filter(function(o){return o.v===ws.kind;})[0];
       if(wt) wn.push(wt.label);
       var pu = Array.isArray(ws.purpose)?ws.purpose:[];
       var pl = pu.map(function(v){
@@ -1381,8 +1394,9 @@
     var sz=[];
     sz.push('가로 '+won());
     sz.push('세로 '+(st.size.h||'모름'));
-    if(st.size.truss) sz.push('트러스바 '+st.size.truss);
     L.push('▶크기: '+sz.join(' / '));
+
+    if(extraOn() && (st.size.extraText||'').trim()) L.push('▶부가문구: '+(st.size.extraText||'').trim().slice(0,40));
 
     var name = (st.size.name||'').trim();
     L.push('▶상호: ' + (name? name : '미정') + ' (한글 '+(st.size.kr||0)+'·영문 '+(st.size.en||0)+')');
@@ -1399,7 +1413,7 @@
     if(!st.site.wall||st.site.wall==='모름') unknown.push('외벽 재질');
     if(!st.size.h||st.size.h==='모름') unknown.push('세로 높이');
     if(!st.site.mgmt||st.site.mgmt==='모름') unknown.push('관리단 동의');
-    if(has('window') && (!st.cats.window.size||st.cats.window.size==='unknown')) unknown.push('유리 크기·개수');
+    if(has('glass') && (!st.cats.glass.size||st.cats.glass.size==='unknown')) unknown.push('유리 크기·개수');
     if(unknown.length) L.push('▶모름: '+unknown.join(', '));
 
     var memo = (st.etc.memo||'').trim();
@@ -1421,7 +1435,7 @@
       txt = L.join('\n');
     }
     if(txt.length>600){
-      L = L.filter(function(x){ return x.indexOf('▶빛 포인트:')!==0; });
+      L = L.filter(function(x){ return x.indexOf('▶간판:')!==0; });
       txt = L.join('\n');
     }
     if(txt.length>600){
@@ -1454,8 +1468,9 @@
       var i = l.indexOf(' — ');
       rows.push([l.slice(0,i), l.slice(i+3)]);
     });
-    rows.push(['크기', '가로 '+won()+' / 세로 '+(st.size.h||'모름') + (st.size.truss? (' / 트러스바 '+st.size.truss):'')]);
+    rows.push(['크기', '가로 '+won()+' / 세로 '+(st.size.h||'모름')]);
     rows.push(['상호', ((st.size.name||'').trim()||'미정') + ' (한글 '+(st.size.kr||0)+'·영문 '+(st.size.en||0)+')']);
+    if(extraOn() && (st.size.extraText||'').trim()) rows.push(['부가 문구', (st.size.extraText||'').trim()]);
     if(st.size.logo && st.size.logo!=='모름') rows.push(['로고', st.size.logo]);
     if(st.size.font && st.size.font!=='모름') rows.push(['서체', st.size.font]);
     if(st.etc.when) rows.push(['희망 시기', st.etc.when]);
@@ -1522,6 +1537,7 @@
   }
 
   /* ---------- init ---------- */
+  renderJob();
   syncCards();
 })();
 </script>
