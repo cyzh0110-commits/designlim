@@ -50,7 +50,7 @@
     cullPins();
   }
   function cullPins() {
-    var pad = 22;
+    var pad = 42;
     Array.prototype.forEach.call(layer.children, function (p) {
       var px = parseFloat(p.style.left) * k * z + tx;
       var py = parseFloat(p.style.top) * k * z + ty;
@@ -495,7 +495,7 @@
   if (cw < 640) {
     // 좁은 화면: 서울~이천 축이 한 번에 보이도록 살짝 당겨서 시작
     z = Math.min(ZMAX, Math.max(1.5, 0.5 / k));
-    tx = cw / 2 - 350 * k * z; ty = ch / 2 - 340 * k * z;
+    tx = cw / 2 - 300 * k * z; ty = ch / 2 - 342 * k * z;
   } else {
     z = 1; tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2;
   }
