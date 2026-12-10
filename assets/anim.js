@@ -60,7 +60,7 @@
     void el.offsetWidth;          /* 리플로우로 애니메이션 재시작 */
     el.classList.add('dl-pop');
     clearTimeout(el.__dlPopT);
-    el.__dlPopT = setTimeout(function () { el.classList.remove('dl-pop'); }, 460);
+    el.__dlPopT = setTimeout(function () { el.classList.remove('dl-pop'); }, 560);
   }
 
   /* ---------------- 2. 스크롤 리빌 ---------------- */
@@ -89,7 +89,7 @@
         if (c.nodeType === 1 && (c.classList.contains('reveal') || c.classList.contains('dl-rev') || c.classList.contains('dl-in'))) group.push(c);
       }
       var idx = group.indexOf(el);
-      if (idx > 0) el.style.setProperty('--dl-d', (Math.min(idx, 6) * 0.06).toFixed(2) + 's');
+      if (idx > 0) el.style.setProperty('--dl-d', (Math.min(idx, 6) * 0.075).toFixed(3) + 's');
     }
 
     function show(el) {
@@ -167,9 +167,10 @@
     if (!isFinite(target) || target <= 0) return;
     if (reduce) return;
     node.nodeValue = '0';
+    pop(el);
     setTimeout(function () {
-      tween(1100, 0, target, function (v) { node.nodeValue = String(Math.round(v)); });
-    }, 420);
+      tween(900, 0, target, function (v) { node.nodeValue = String(Math.round(v)); });
+    }, 260);
   }
 
   /* /area/ 히어로 실적 숫자 (10개 지역 · 20개 현장 · 341장) */
@@ -181,9 +182,10 @@
       var target = parseInt(String(node.nodeValue).replace(/[^\d]/g, ''), 10);
       if (!isFinite(target) || target <= 0) return;
       node.nodeValue = '0';
+      pop(b);
       setTimeout(function () {
-        tween(950, 0, target, function (v) { node.nodeValue = String(Math.round(v)); });
-      }, 260 + i * 90);
+        tween(880, 0, target, function (v) { node.nodeValue = String(Math.round(v)); });
+      }, 220 + i * 80);
     });
   }
 
@@ -213,7 +215,7 @@
       heroSeen = true;
       lastHero = target;
       hero.__dlBusy = true;
-      tween(430, from, target, function (v) {
+      tween(480, from, target, function (v) {
         span.textContent = fmtMan(v);
       }, function () {
         span.textContent = fmtMan(target);
@@ -222,7 +224,7 @@
           hookHero();           /* 애니메이션 중 새로 계산된 값이 있으면 이어서 */
         }, 40);
       });
-      pop(hero.parentNode);
+      pop(hero);               /* 금액 숫자 자체가 탄성으로 튄다 */
     }
 
     function hookBar() {
@@ -234,12 +236,13 @@
       barSeen = true;
       lastBar = target;
       bar.__dlBusy = true;
-      tween(380, from, target, function (v) {
+      tween(440, from, target, function (v) {
         bar.textContent = fmtMan(v);
       }, function () {
         bar.textContent = fmtMan(target);
         setTimeout(function () { bar.__dlBusy = false; hookBar(); }, 40);
       });
+      pop(bar);
     }
 
     function watch(el, fn) {
@@ -275,13 +278,13 @@
       seen = true;
       last = target;
       b.__dlBusy = true;
-      tween(460, from, target, function (v) {
+      tween(560, from, target, function (v) {
         b.textContent = fmtWan(v);
       }, function () {
         b.textContent = fmtWan(target);
         setTimeout(function () { b.__dlBusy = false; hook(); }, 40);
       });
-      pop(b.parentNode);
+      pop(b);                  /* 합계 숫자 자체가 탄성으로 튄다 */
     }
     new MutationObserver(hook).observe(sheet, { childList: true, subtree: true, characterData: true });
     hook();
@@ -321,8 +324,9 @@
         seen = true;
         last = target;
         el.__dlBusy = true;
+        pop(el);
         setTimeout(function () {
-          tween(900, from, target, function (v) {
+          tween(950, from, target, function (v) {
             el.textContent = fmt(v);
           }, function () {
             el.textContent = fmt(target);

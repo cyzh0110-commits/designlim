@@ -6,34 +6,37 @@
    접근성: prefers-reduced-motion: reduce 에서는 모든 모션 정지
    ===================================================================== */
 :root{
-  --dl-ease:cubic-bezier(.22,.61,.36,1);
+  --dl-ease:cubic-bezier(.22,1,.36,1);   /* expo-out: 빠르게 떠오르다 끝에서 부드럽게 */
   --dl-d:0s;                     /* 리빌 스태거 지연 (JS가 요소마다 지정) */
 }
 
-/* ---------- 2. 스크롤 리빌 (스르륵 등장) ---------- */
+/* ---------- 2. 스크롤 리빌 (스르륵 등장) ----------
+   모바일에서 쓱 내려도 눈에 확실히 보이도록 28px + 0.97 스케일에서 떠오른다.
+   (한 번만: JS가 IntersectionObserver에서 unobserve) */
 html.dl-anim .reveal,
 html.dl-anim .dl-rev{
   opacity:0;
-  transform:translate3d(0,14px,0);
-  transition:opacity .42s var(--dl-ease) var(--dl-d,0s),
-             transform .42s var(--dl-ease) var(--dl-d,0s);
+  transform:translate3d(0,28px,0) scale(.97);
+  transition:opacity .58s var(--dl-ease) var(--dl-d,0s),
+             transform .58s var(--dl-ease) var(--dl-d,0s);
   will-change:opacity,transform;
+  backface-visibility:hidden;
 }
 html.dl-anim .reveal.dl-in,
 html.dl-anim .dl-rev.dl-in,
 html.dl-anim .reveal.in{
   opacity:1;
-  transform:translate3d(0,0,0);
+  transform:translate3d(0,0,0) scale(1);
 }
 html.dl-anim .dl-in{will-change:auto;}
 
 /* 홈 히어로 — 첫 화면에서 한 번만 (스크롤 대기 없음) */
 @keyframes dlHeroIn{
-  from{opacity:0;transform:translate3d(0,12px,0)}
+  from{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
   to{opacity:1;transform:none}
 }
 html.dl-anim .hero-copy > *{
-  animation:dlHeroIn .5s var(--dl-ease) backwards;
+  animation:dlHeroIn .62s var(--dl-ease) backwards;
 }
 html.dl-anim .hero-copy > :nth-child(1){animation-delay:.02s}
 html.dl-anim .hero-copy > :nth-child(2){animation-delay:.07s}
@@ -43,23 +46,25 @@ html.dl-anim .hero-copy > :nth-child(5){animation-delay:.21s}
 html.dl-anim .hero-copy > :nth-child(6){animation-delay:.25s}
 html.dl-anim .hero-copy > :nth-child(7){animation-delay:.29s}
 html.dl-anim .hero-visual{
-  animation:dlHeroIn .62s var(--dl-ease) .12s backwards;
+  animation:dlHeroIn .74s var(--dl-ease) .12s backwards;
 }
 
-/* ---------- 3. 탄성 팝 (결과 카드 · 활성화 버튼) ---------- */
+/* ---------- 3. 탄성 팝 (금액·결과 카드 · 활성화 버튼) ----------
+   scale(0.94) → scale(1.03) → 1 : 숫자가 바뀔 때 손끝으로 느껴지는 정도 */
 @keyframes dlPop{
   0%{transform:scale(1)}
-  32%{transform:scale(.97)}
-  68%{transform:scale(1.008)}
+  22%{transform:scale(.94)}
+  58%{transform:scale(1.03)}
+  78%{transform:scale(.995)}
   100%{transform:scale(1)}
 }
-.dl-pop{animation:dlPop .42s cubic-bezier(.3,.9,.35,1);}
+.dl-pop{animation:dlPop .5s cubic-bezier(.34,1.15,.5,1);transform-origin:50% 50%;}
 /* 지원금·무드 선택 칩: 고르는 순간 살짝 눌렸다 돌아옴 */
 .support .opt.sel,
 .opt.sel,
-.opt.picked{animation:dlPop .36s cubic-bezier(.3,.9,.35,1);}
+.opt.picked{animation:dlPop .46s cubic-bezier(.34,1.15,.5,1);transform-origin:50% 50%;}
 
-/* ---------- 4. CTA 빛 스침 (4.5초 주기 광택) ---------- */
+/* ---------- 4. CTA 빛 스침 (2.8초 주기 광택) ---------- */
 .dl-shine{
   position:relative;
   overflow:hidden;
@@ -67,23 +72,23 @@ html.dl-anim .hero-visual{
 .dl-shine::after{
   content:"";
   position:absolute;
-  top:-60%;bottom:-60%;left:-40%;width:30%;
+  top:-60%;bottom:-60%;left:-40%;width:34%;
   background:linear-gradient(100deg,
     rgba(255,255,255,0) 0%,
-    rgba(255,255,255,.16) 42%,
-    rgba(255,255,255,.42) 50%,
-    rgba(255,255,255,.16) 58%,
+    rgba(255,255,255,.22) 40%,
+    rgba(255,255,255,.55) 50%,
+    rgba(255,255,255,.22) 60%,
     rgba(255,255,255,0) 100%);
-  transform:translate3d(-180%,0,0) skewX(-16deg);
-  animation:dlShine 4.5s cubic-bezier(.4,0,.2,1) infinite;
+  transform:translate3d(-190%,0,0) skewX(-16deg);
+  animation:dlShine 2.8s cubic-bezier(.4,0,.2,1) infinite;
   animation-delay:var(--dl-s,0s);
   pointer-events:none;
   border-radius:inherit;
 }
 @keyframes dlShine{
-  0%,68%  {transform:translate3d(-180%,0,0) skewX(-16deg)}
-  84%     {transform:translate3d(420%,0,0) skewX(-16deg)}
-  100%    {transform:translate3d(420%,0,0) skewX(-16deg)}
+  0%,58%  {transform:translate3d(-190%,0,0) skewX(-16deg)}
+  76%     {transform:translate3d(430%,0,0) skewX(-16deg)}
+  100%    {transform:translate3d(430%,0,0) skewX(-16deg)}
 }
 
 /* ---------- 4. 단계 진행바 (sign·partial 상단 / support 퀴즈) ---------- */
