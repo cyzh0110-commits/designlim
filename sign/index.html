@@ -231,6 +231,44 @@
 
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(41,41,41,.94);color:#fff;font-size:12.5px;font-weight:600;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
   .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---- sticky bottom next bar (mobile) ---- */
+  .nextbar{display:none}
+  @media (max-width:940px){
+    body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+    .nextbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;align-items:center;
+      background:rgba(250,248,242,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+      padding:9px 14px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(41,41,41,.10)}
+    .nextbar .nbhint{flex:1;min-width:0;font-size:11.5px;line-height:1.4;color:var(--ink-soft);font-weight:600}
+    .nextbar .nbhint b{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--teal-d);font-weight:800;margin-bottom:1px}
+    .nextbar .btn{padding:14px 16px;font-size:14px;flex-shrink:0;min-width:138px;box-shadow:0 6px 16px rgba(41,41,41,.18)}
+    .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
+
+  /* ---- missing-field highlight ---- */
+  @keyframes missPulse{0%,100%{box-shadow:0 0 0 2px rgba(192,80,58,.14)}50%{box-shadow:0 0 0 6px rgba(192,80,58,.24)}}
+  .qcard.miss{border-color:var(--red);animation:missPulse 1.1s ease-in-out 2}
+  .missmsg{margin:8px 0 0;font-size:11.5px;font-weight:800;color:var(--red)}
+  .catgrid.miss .cat{outline:2px solid var(--red);outline-offset:2px}
+  .catclear{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;padding:8px 0 0;text-decoration:underline}
+
+  /* ---- size hero (step 3) ---- */
+  .sizehero{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+  .sizehero .shTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sizehero .shTop span{font-size:11.5px;font-weight:800;color:var(--ink-soft);letter-spacing:.02em}
+  .sizehero .shRead{display:flex;align-items:baseline;gap:8px;margin:7px 0 11px;flex-wrap:wrap}
+  .sizehero .shRead b{font-size:25px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .sizehero .shRead em{font-style:normal;font-size:16px;color:var(--muted);font-weight:700}
+  .sizehero .shRead i{font-style:normal;font-size:11.5px;color:var(--teal-ink);font-weight:800;background:var(--teal-soft);border-radius:999px;padding:4px 9px}
+  .sizehero .shRow{display:flex;gap:9px;align-items:flex-start;margin-top:9px}
+  .sizehero .shRow>label{flex:0 0 26px;font-size:11.5px;font-weight:800;color:var(--muted);padding-top:10px}
+  .sizehero .shRow .chips{flex:1;min-width:0}
+  .sizehero .chip{padding:9px 13px;font-size:13px}
+  .sizehero .chip[aria-pressed="true"]{background:var(--teal-d);border-color:var(--teal-d)}
+  .sizehero .numwrap{margin:9px 0 0 35px}
+  .sizehero .shNote{margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+  .sizehero .trussbox{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px}
+  .sizehero .trussbox h4{margin:0 0 7px;font-size:11.5px;font-weight:800;color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -265,7 +303,7 @@
     <div class="sec">
       <p class="eyebrow">SIGN INQUIRY · 30 SEC</p>
       <h1>간판, 어떤 방식인가요?</h1>
-      <p class="lead">방식이나 바탕판을 누르면 그 자리에서 예시 사진이 열려요. 여러 개 골라도 되고, 잘 모르면 맨 아래를 눌러 주세요.</p>
+      <p class="lead">카드를 누르면 바로 선택되고 그 자리에서 예시 사진이 열려요. 여러 개 골라도 되고, 잘 모르면 맨 아래 ‘잘 모르겠어요’를 누르면 바로 다음으로 넘어가요.</p>
       <p class="policy">금액은 화면에 나오지 않아요 · 조건만 접수하고 부장님이 직접 회신</p>
     </div>
 
@@ -321,7 +359,24 @@
     <div class="sec">
       <p class="eyebrow">STEP 3 · 크기 · 상호</p>
       <h1>크기와 상호</h1>
-      <p class="lead">가로 길이만 알면 대부분 접수돼요. 모르면 사진으로 확인해요.</p>
+      <p class="lead">가로·세로만 알면 대부분 접수돼요. 모르면 ‘크기 모름’을 누르고 사진으로 확인해요.</p>
+    </div>
+    <div class="sizehero" id="sizeHero">
+      <div class="shTop"><span>간판 크기 · 가로 × 세로</span><button type="button" class="chip" id="szUnknown" style="padding:5px 10px;font-size:11px">크기 모름</button></div>
+      <div class="shRead"><b id="szWv">모름</b><em>×</em><b id="szHv">모름</b><i id="szArea" hidden></i></div>
+      <div class="shRow"><label>가로</label><div class="chips" id="szWChips"></div></div>
+      <div class="shRow"><label>세로</label><div class="chips" id="szHChips"></div></div>
+      <div class="numwrap" id="szCustomWrap" hidden><input type="number" min="0.5" max="30" step="0.1" id="wCustom" inputmode="decimal" aria-label="가로 길이(m)"><span>m</span></div>
+      <p class="shNote">가로 길이만 알아도 대부분 접수돼요. 모르면 ‘크기 모름’을 누르고 사진을 보내주세요.</p>
+      <div class="trussbox" id="trussBox" hidden>
+        <h4>가로 4m가 넘어요 · 트러스바(보강 프레임)</h4>
+        <div class="chips" id="trussChips">
+          <button type="button" class="chip" data-v="포함"><span class="dot"></span>포함</button>
+          <button type="button" class="chip" data-v="별도"><span class="dot"></span>별도</button>
+          <button type="button" class="chip" data-v="모름"><span class="dot"></span>모름</button>
+        </div>
+        <p class="shNote">후렉스 판이 처지지 않게 보강 프레임을 넣는 경우가 많아요. 기존 틀이 있으면 그 틀을 쓰기도 해요.</p>
+      </div>
     </div>
     <div class="qgrid" id="sizeQs"></div>
     <div class="btnrow">
@@ -381,6 +436,11 @@
   </div>
 </footer>
 
+<div class="nextbar" id="nextbar" hidden>
+  <div class="nbhint" id="nbHint"></div>
+  <button class="btn btn-primary" type="button" id="nbBtn">다음 →</button>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -395,12 +455,14 @@
   /* ---------- catalog ---------- */
   var CATS = [
     {
-      id:'panel', name:'판 간판', tag:'사각 틀 · 바탕판 + 글자',
+      id:'panel', name:'판 간판', tag:'후렉스 · 갈바 · 오사이 · 타공',
       thumb:'panel-plain',
       groups:[
         { key:'board', label:'바탕판', hint:'바탕이 무엇인지에 따라 글자를 올리는 방법이 달라져요.', opts:[
           {v:'flex', label:'후렉스 판', img:'panel-plain', say:'천(후렉스)을 인쇄해 틀에 씌운 가장 흔한 판이에요.'},
           {v:'galva', label:'갈바·금속판', img:'panel-galva', say:'철판을 도장해 쓰는 판이에요. 글자를 붙이거나 뚫어서 만들어요.'},
+          {v:'osai', label:'오사이 간판(알루미늄 몰딩 틀)', img:'panel-osai', say:'알루미늄 몰딩 틀로 짜서 면을 끼우는 판이에요. 틀 금속 선이 그대로 보여 깔끔해요.'},
+          {v:'perfo', label:'갈바 레이저 타공판', img:'panel-perfo', say:'금속판에 상호를 뚫어서 만드는 판이에요. 낮에는 뚫린 글자가, 밤에는 뚫린 곳으로 빛이 나와요.'},
           {v:'truss', label:'트러스바 프레임', img:'panel-truss', say:'철제 프레임이 겉으로 보이는 구조예요. 넓은 간판에 많이 써요.'}
         ]},
         { key:'face', label:'글자 · 조명', hint:'조명을 넣는지, 어떤 글자를 올리는지 골라 주세요.', opts:[
@@ -415,26 +477,42 @@
       ]
     },
     {
-      id:'channel', name:'입체 글자 간판', tag:'채널 · 빛 방식',
-      thumb:'channel-front',
+      id:'channel', name:'입체 글자 간판', tag:'트러스바 채널 · 빛 · 재질',
+      thumb:'channel-truss',
       groups:[
+        { key:'base', label:'바탕 방식 (가장 많이 함)', hint:'현장에서 가장 많이 하는 건 판 없이 트러스바 위에 글자만 올리는 방식이에요.', opts:[
+          {v:'truss', label:'트러스바 채널간판(판 없이 바 위에 글자)', img:'channel-truss', say:'벽에 알루미늄·갈바 트러스 바를 대고 그 위에 LED 글자를 올려요. 판이 없어 벽면이 그대로 보이고, 넓은 정면에 가장 많이 쓰는 방식이에요.'},
+          {v:'panel', label:'판 위에 올림', img:'channel-front', say:'후렉스·갈바 판을 먼저 깔고 그 위에 글자를 올려요. 판 색으로 배경을 만들 수 있어요.'},
+          {v:'wall', label:'벽에 바로 붙임', img:'channel-steel', say:'판 없이 벽에 직접 글자만 붙여요. 마감이 깔끔한 벽에 잘 맞아요.'}
+        ]},
         { key:'light', label:'빛 방식', opts:[
           {v:'front', label:'글자 앞면이 빛남', img:'channel-front', say:'글자 앞면 전체가 빛나요. 밤에 멀리서도 잘 보이는 방식이에요.'},
           {v:'halo', label:'글자 뒤 벽이 빛남(후광)', img:'panel-halo', say:'글자 앞면은 어둡고 뒤 벽에 빛이 번져요. 벽 색·재질에 따라 느낌이 달라져요.'},
           {v:'side', label:'옆으로 빛남(측광)', img:'channel-front', say:'글자 옆면으로 빛이 나와요. 측광은 시안으로 보여 드려요.'},
-          {v:'metal', label:'빛 없는 금속 글자', img:'panel-galva', say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
+          {v:'metal', label:'빛 없는 금속 글자', img:'channel-steel', say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
           {v:'reco', label:'추천 원함', img:'channel-front', say:'사진과 상호를 보내주시면 어울리는 방식으로 추천해 드려요.'}
+        ]},
+        { key:'material', label:'글자 재질', opts:[
+          {v:'galva', label:'갈바(철) 도장', img:'channel-front', say:'철판으로 만들어 도장해요. 가장 일반적이에요.'},
+          {v:'stan', label:'스텐 미러·헤어라인', img:'channel-steel', say:'스텐 결이 살아 있어 낮에도 고급스러워요. 도장을 따로 하는 경우가 많아요.'},
+          {v:'ti', label:'티타늄 골드', img:'channel-steel', say:'금색 광택이 나는 금속 글자예요. 후광과 잘 어울려요.'},
+          {v:'osai', label:'오사이 몰딩(알루미늄 틀)', img:'panel-osai', say:'알루미늄 몰딩 틀로 글자 테두리를 잡고 면을 끼우는 방식이에요. 틀 선이 또렷해요.'},
+          {v:'epoxy', label:'에폭시(색을 채운 글자)', img:'channel-epoxy', say:'글자 앞면을 수지로 채워 색이 깊고 광이 나요. 로고·카페 간판에 많이 써요.'},
+          {v:'acryl', label:'아크릴', img:'panel-acrylic', say:'유광이라 낮에도 반짝여요. 색을 넣기 쉬워요.'},
+          {v:'3d', label:'3D(두께 있는 입체)', img:'channel-front', say:'글자 두께를 크게 주는 방식이에요. 측면이 잘 보이는 각도에서 특히 좋아요.'}
         ]}
       ]
     },
     {
-      id:'project', name:'돌출간판', tag:'원형 · 사각 · 세로',
+      id:'project', name:'돌출간판', tag:'원형 · 사각 · 세로 · 큐브',
       thumb:'project-round',
       groups:[
         { key:'shape', label:'모양', opts:[
           {v:'round', label:'원형', img:'project-round'},
           {v:'rect', label:'사각', img:'project-round'},
-          {v:'vert', label:'세로형', img:'project-round'}
+          {v:'vert', label:'세로형', img:'project-round'},
+          {v:'cube', label:'큐브형(정육면체·직육면체)', img:'project-cube', say:'상자 모양으로 튀어나오는 돌출간판이에요. 요즘 카페·뷰티·디저트 매장에서 많이 해요.'},
+          {v:'bracket', label:'작은 브라켓형(까치발)', img:'project-bracket', say:'출입문 옆에 작게 다는 방식이에요. 폭이 좁아도 돼요.'}
         ]},
         { key:'side', label:'면', opts:[
           {v:'one', label:'한 면'},
@@ -469,6 +547,7 @@
           {v:'neon', label:'LED 네온사인', img:'neon', say:'네온은 제작처에 따로 견적을 받아 회신드려요. 로고·문구 이미지를 보내주시면 한 번에 확인돼요.'},
           {v:'billboard', label:'전광판(글자가 흐르는)', img:'bar', say:'화면이 바뀌는 방식은 지역 제한과 빛 밝기 기준이 있어요.'},
           {v:'panel', label:'라이트 패널', img:'neon', say:'얇은 액자형 발광면이에요.'},
+          {v:'line', label:'LED 라인·바 간판(선으로 그린 글자)', img:'bar', say:'글자 대신 가는 LED 선으로 상호·그림을 그려요. 단색이 많고 색을 바꾸는 제품도 있어요.'},
           {v:'flood', label:'투광기', img:'bar', say:'간판 위에서 아래로 비추는 작은 조명이에요.'}
         ]},
         { key:'barPos', label:'경관바 위치', show:function(s){ return s.type==='bar'; }, opts:[
@@ -542,7 +621,8 @@
           {v:'foam', label:'포맥스 안내판', img:'indoor-nameplate', say:'가볍고 무광이에요. 임시 사인이나 안내판에 많이 써요.'},
           {v:'brass', label:'금색 금속 글자(신주)', img:'indoor-nameplate', say:'금색 광택이 나는 금속 글자예요. 변색 방지 코팅 여부를 확인해요.'},
           {v:'steel', label:'은색·골드 금속 글자', img:'panel-galva', say:'금속 결이 살아 있는 글자예요.'},
-          {v:'dado', label:'벽에서 띄운 현판(다보)', img:'indoor-nameplate', say:'판을 벽에서 띄워 모서리 볼트로 고정해요.'}
+          {v:'dado', label:'벽에서 띄운 현판(다보)', img:'indoor-nameplate', say:'판을 벽에서 띄워 모서리 볼트로 고정해요.'},
+          {v:'cube', label:'큐브 박스 사인(입체 사각)', img:'project-cube', say:'상자 형태로 매달거나 세우는 입체 사인이에요. 카운터·로비에 많이 써요.'}
         ]},
         { key:'place', label:'자리', opts:[
           {v:'wall', label:'사인월'},
@@ -571,8 +651,9 @@
     { key:'zone', title:'권역', req:true, qs:'설치할 지역이 어디예요?', opts:['서울','경기 남부','경기 북부','인천','그 외'] },
     { key:'dong', title:'동네', type:'text', qs:'아시면 동네나 도로명을 적어 주세요. (선택)', ph:'예: 광주 곤지암읍' },
     { key:'floor', title:'설치 층수', req:true, qs:'간판을 다는 층이에요. 점포 계약 전이면 그것을 골라 주세요.', opts:['지하','1층','2층','3층','4층 이상','점포 계약 전'] },
+    { key:'height', title:'설치 높이(지면 기준)', qs:'간판 아래가 땅에서 얼마나 높은지예요. 사다리로 되는지, 고소작업차가 필요한지를 가르는 기준이에요.', opts:['3m 이하(사다리)','3~5m','5m 이상','모름'] },
     { key:'old', title:'기존 간판', req:true, qs:'지금 달려 있는 간판은 어떻게 할까요?', opts:['떼고 새로(철거)','기존 틀 재사용','없음(신규)','판단 못함'] },
-    { key:'face', title:'붙일 면', qs:'정면인지 측면인지 알려 주세요.', opts:['정면','측면','정면+측면','모름'] },
+    { key:'face', title:'설치 위치', qs:'어디에 다는 간판인지 알려 주세요. 여러 곳이면 하나만 골라도 돼요.', opts:['전면(정문 위)','측면','전면+측면','유리창 안쪽','실내(카운터·벽)','기둥·모퉁이','모름'] },
     { key:'wall', title:'외벽 재질', qs:'고정 방법이 달라지는 부분이에요. 모르면 사진으로 확인해요.', opts:['유리','돌·타일','금속 판넬','스티로폼 외벽(드라이비트)','콘크리트·벽돌','모름'] },
     { key:'road', title:'앞 도로', show:function(s){ return s.floor==='2층'||s.floor==='3층'||s.floor==='4층 이상'||s.old==='떼고 새로(철거)'; }, qs:'장비 차가 들어올 수 있는 곳인가요?', opts:['차를 세울 수 있음','인도·골목이 좁음','모름'] },
     { key:'power', title:'간판 자리 전원', qs:'간판 달 자리 근처에 전원이 있나요?', opts:['있음','없음','모름'] },
@@ -646,10 +727,22 @@
       art.classList.toggle('open', open);
       art.querySelector('.catbody').hidden = !open;
       if(open){
-        if(!has(cat.id)){ st.cats[cat.id]={}; }
+        if(!has(cat.id)){
+          st.cats[cat.id]={};
+          var g0 = cat.groups.filter(function(g){ return !g.show || g.show(st.cats[cat.id]); })[0];
+          if(g0 && !g0.multi && g0.opts && g0.opts[0]) st.cats[cat.id][g0.key] = g0.opts[0].v;
+        }
         renderCat(cat);
-        var first = cat.groups[0].opts[0];
-        paintPreview(cat, first);
+        var s0 = st.cats[cat.id]||{};
+        var pick = null;
+        cat.groups.forEach(function(g){
+          if(pick) return;
+          var v = s0[g.key];
+          if(!v || Array.isArray(v)) return;
+          var o = g.opts.filter(function(q){ return q.v===v; })[0];
+          if(o) pick = o;
+        });
+        paintPreview(cat, pick || cat.groups[0].opts[0]);
         art.querySelector('.catbody').scrollIntoView({block:'nearest', behavior:'smooth'});
       }
       syncCards();
@@ -715,10 +808,29 @@
       w2.innerHTML = '<b>바탕판과 글자·조명은 따로 골라요.</b> 예를 들어 후렉스 판에 전면채널 글자를 올리면, 낮에는 글자 두께가 보이고 밤에는 글자 앞면만 빛나요.';
       box.appendChild(w2);
     }
-    if(cat.id==='light'){
+    if(has('light')){
       var w3 = document.createElement('p'); w3.className='law';
       w3.textContent = '※ 일반 기준 안내예요. 실제 신고·허가 여부와 크기 기준은 설치 지역 시·군·구 조례에 따라 달라서, 접수 후 디자인림이 해당 지역 기준으로 확인해 드려요.';
       box.appendChild(w3);
+    }
+    if(cat.id==='channel'){
+      var t4 = document.createElement('p'); t4.className='tip';
+      t4.innerHTML = '<b>요즘 가장 많이 하는 건 트러스바 채널간판이에요.</b> 판을 깔지 않고 벽에 트러스 바를 대고 그 위에 LED 글자만 올리는 방식이라, 벽면이 넓고 깔끔하게 보여요.';
+      box.appendChild(t4);
+    }
+    if(has(cat.id)){
+      var cl = document.createElement('button');
+      cl.type = 'button'; cl.className = 'catclear'; cl.textContent = '이 방식 선택 해제';
+      cl.addEventListener('click', function(){
+        delete st.cats[cat.id];
+        st.open[cat.id] = false;
+        var a2 = document.querySelector('[data-cat="'+cat.id+'"]');
+        a2.classList.remove('open');
+        a2.querySelector('.catbtn').setAttribute('aria-expanded','false');
+        a2.querySelector('.catbody').hidden = true;
+        syncCards();
+      });
+      box.appendChild(cl);
     }
   }
 
@@ -757,6 +869,7 @@
     var n = selCount();
     $('s1note').textContent = n ? ('방식 ' + n + '개 선택됨') : '방식을 하나 골라 주세요';
     renderLiveList();
+    updateNextBar();
   }
 
   function renderLiveList(){
@@ -769,6 +882,10 @@
   $('unknownBtn').addEventListener('click', function(){
     st.unknown = !st.unknown;
     syncCards();
+    if(st.unknown){
+      toast('사진 보고 추천으로 접수할게요');
+      setTimeout(function(){ go(2); }, 260);
+    }
   });
 
   /* ---------- step navigation ---------- */
@@ -783,15 +900,58 @@
     if(n===2) renderSite();
     if(n===3) renderSize();
     if(n===4){ renderEtc(); renderSummary(); }
+    updateNextBar();
     window.scrollTo({top:0, behavior:'smooth'});
   }
   $$('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.go); }); });
 
+  /* ---------- sticky next bar ---------- */
+  function scrollInto(el, gap){
+    if(!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 64 - (gap||0);
+    window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+  }
+  function updateNextBar(){
+    var bar = $('nextbar');
+    var map = {1:'현장 조건으로 →', 2:'크기·상호로 →', 3:'확인·문자로 →'};
+    if(!map[st.step]){ bar.hidden = true; return; }
+    bar.hidden = false;
+    $('nbBtn').textContent = map[st.step];
+    var kick = '', hint = '', empty = false;
+    if(st.step===1){
+      kick = 'STEP 1 · 무엇을';
+      var n = selCount();
+      if(n){ hint = '방식 ' + n + '개 골랐어요. 더 골라도 돼요.'; }
+      else { hint = '방식을 하나만 골라도 넘어가요.'; empty = true; }
+    } else if(st.step===2){
+      kick = 'STEP 2 · 현장';
+      var m = [];
+      if(!st.site.zone) m.push('권역');
+      if(!st.site.floor) m.push('층수');
+      if(!st.site.old) m.push('기존 간판');
+      if(m.length){ hint = m.join(' · ') + '만 고르면 돼요'; empty = true; }
+      else { hint = '필수 항목을 다 골랐어요. 나머지는 모름이어도 돼요.'; }
+    } else {
+      kick = 'STEP 3 · 크기·상호';
+      hint = st.size.w || st.size.h ? '크기를 접수했어요. 상호는 비워도 돼요.' : '크기를 몰라도 넘어가요. 사진으로 확인해요.';
+    }
+    $('nbHint').innerHTML = '<b>' + kick + '</b>' + hint;
+    $('nbBtn').setAttribute('aria-label', (empty?'필수 항목을 골라 주세요. ':'') + map[st.step]);
+  }
+  $('nbBtn').addEventListener('click', function(){
+    if(st.step===1) $('s1next').click();
+    else if(st.step===2) $('s2next').click();
+    else if(st.step===3) $('s3next').click();
+  });
+
   $('s1next').addEventListener('click', function(){
     if(selCount()===0){
       $('s1note').textContent = '방식을 하나 골라 주세요. 잘 모르면 맨 아래를 눌러도 돼요.';
-      $('unknownBtn').scrollIntoView({behavior:'smooth', block:'center'});
-      toast('방식을 하나 골라 주세요');
+      var grid = $('catgrid');
+      grid.classList.add('miss');
+      scrollInto(grid, 8);
+      toast('방식을 하나 골라 주세요. 카드를 누르면 선택돼요');
+      setTimeout(function(){ grid.classList.remove('miss'); }, 2400);
       return;
     }
     go(2);
@@ -837,7 +997,9 @@
           b.setAttribute('aria-pressed', state[d.key]===val?'true':'false');
           b.addEventListener('click', function(){
             state[d.key] = (state[d.key]===val) ? '' : val;
+            var picked = !!state[d.key];
             if(onPick){ onPick(); } else { buildQs(container, defs, state, onChange); onChange(); }
+            if(picked) scrollToNextCard(container, d.title);
           });
           chips.appendChild(b);
         });
@@ -847,10 +1009,47 @@
     });
   }
 
+  function scrollToNextCard(container, title){
+    var cards = $$('.qcard', container);
+    var idx = -1;
+    cards.forEach(function(c,i){
+      var h = c.querySelector('h3');
+      if(idx<0 && h && h.textContent.indexOf(title)===0) idx = i;
+    });
+    if(idx>=0 && cards[idx+1]) scrollInto(cards[idx+1], 8);
+  }
+
+  function markMiss(container, titles, msg){
+    $$('.qcard.miss', container).forEach(function(c){
+      c.classList.remove('miss');
+      var m = c.querySelector('.missmsg');
+      if(m) m.parentNode.removeChild(m);
+    });
+    var first = null;
+    titles.forEach(function(t){
+      var c = null;
+      $$('.qcard', container).forEach(function(x){
+        if(c) return;
+        var h = x.querySelector('h3');
+        if(h && h.textContent.indexOf(t)===0) c = x;
+      });
+      if(!c) return;
+      c.classList.add('miss');
+      var p = document.createElement('p');
+      p.className = 'missmsg';
+      p.textContent = msg || '이 항목을 골라 주세요';
+      c.appendChild(p);
+      if(!first) first = c;
+    });
+    if(first) scrollInto(first, 8);
+    return !!first;
+  }
+
   /* ---------- step 2 ---------- */
   function renderSite(){
     buildQs($('siteQs'), SITE_QS, st.site, siteTip, renderSite);
     siteTip();
+    updateNextBar();
   }
   function siteTip(){
     var s = st.site, msg='2층부터는 고소작업차가 필요한 경우가 많아요. 사진이 있으면 확인이 빨라져요.';
@@ -870,67 +1069,98 @@
     if(!s.old) miss.push('기존 간판');
     if(miss.length){
       $('s2note').textContent = miss.join(' · ') + '을(를) 골라 주세요.';
+      markMiss($('siteQs'), miss);
       toast(miss[0] + '을(를) 골라 주세요');
       return;
     }
     $('s2note').textContent = '';
+    $$('.qcard.miss', $('siteQs')).forEach(function(c){ c.classList.remove('miss'); });
     go(3);
   });
 
   /* ---------- step 3 ---------- */
   var SIZE_DEFS = [
-    { key:'w', title:'가로 폭', qs:'가게 정면을 한 장에 담은 사진이면 모름으로도 접수돼요.', opts:['2m 이하','3m 이하','4m 이하','5m 이하','5m 넘음','직접 입력','모름'] },
-    { key:'h', title:'세로 높이', qs:'높이를 모르면 모름을 눌러 주세요.', opts:['40cm 이하','60cm 이하','90cm 이하','1m 넘음','모름'] },
     { key:'name', title:'상호', type:'text', qs:'상호를 넣으면 한글·영문 글자 수를 자동으로 세어 드려요. (공백·기호 제외)', ph:'예: 모노커피 MONO COFFEE' },
     { key:'logo', title:'로고', qs:'로고 파일이 있는지 알려 주세요.', opts:['원본 파일 있음(AI·PDF)','이미지 파일만(JPG·PNG)','없음','모름'] },
     { key:'font', title:'서체', qs:'정해 둔 서체가 있으면 알려 주세요.', opts:['정해 둔 서체 있음','추천 원함','모름'] }
   ];
 
-  function widthMeters(){
-    var w = st.size.w;
-    if(w==='2m 이하') return 2;
-    if(w==='3m 이하') return 3;
-    if(w==='4m 이하') return 4;
-    if(w==='5m 이하') return 5;
-    if(w==='5m 넘음') return 6;
-    if(w==='직접 입력') return parseFloat(st.size.wCustom||'0')||0;
-    return 0;
+  var W_OPTS = ['2m 이하','3m 이하','4m 이하','5m 이하','5m 넘음','직접 입력','모름'];
+  var H_OPTS = ['40cm 이하','60cm 이하','90cm 이하','1m 넘음','모름'];
+
+  function updateSizeRead(){
+    var wv = (st.size.w==='직접 입력') ? (st.size.wCustom ? (st.size.wCustom+'m') : '모름') : (st.size.w||'모름');
+    $('szWv').textContent = wv;
+    $('szHv').textContent = st.size.h||'모름';
+    var a = widthMeters()*heightMeters();
+    var el = $('szArea');
+    if(a>0){ el.hidden=false; el.textContent = '약 ' + (Math.round(a*10)/10) + '㎡'; }
+    else { el.hidden=true; }
+    $('szUnknown').setAttribute('aria-pressed', (!st.size.w && !st.size.h)?'true':'false');
   }
-  function heightMeters(){
-    var h = st.size.h;
-    if(h==='40cm 이하') return .4;
-    if(h==='60cm 이하') return .6;
-    if(h==='90cm 이하') return .9;
-    if(h==='1m 넘음') return 1.2;
-    return 0;
+
+  function chipRow(host, opts, key, after){
+    host.innerHTML='';
+    opts.forEach(function(v){
+      var b = document.createElement('button');
+      b.type='button'; b.className='chip';
+      b.innerHTML = '<span class="dot"></span>' + v;
+      b.setAttribute('aria-pressed', st.size[key]===v?'true':'false');
+      b.addEventListener('click', function(){
+        var on = (st.size[key]===v);
+        if(on){ st.size[key]=''; } else { st.size[key]=v; }
+        if(key==='w') st.size.wCustom='';
+        renderSize();
+        if(!on && after) setTimeout(function(){ scrollInto(after()); }, 140);
+      });
+      host.appendChild(b);
+    });
   }
 
   function renderSize(){
-    buildQs($('sizeQs'), SIZE_DEFS, st.size, sizeMeta, renderSize);
+    chipRow($('szWChips'), W_OPTS, 'w', function(){
+      if(st.size.w==='직접 입력') return $('szCustomWrap');
+      return (widthMeters()>=4 && !$('trussBox').hidden) ? $('trussBox') : $('szHChips');
+    });
+    chipRow($('szHChips'), H_OPTS, 'h', function(){
+      var c = null;
+      $$('.qcard', $('sizeQs')).forEach(function(x){ if(c) return; var h=x.querySelector('h3'); if(h && h.textContent.indexOf('상호')===0) c=x; });
+      return c || $('sizeQs');
+    });
 
-    // custom width + truss + counts, placed next to the question they belong to
+    var cw = $('szCustomWrap');
+    cw.hidden = st.size.w!=='직접 입력';
+    if(!cw.hidden){
+      var inp = $('wCustom');
+      if(document.activeElement!==inp) inp.value = st.size.wCustom||'';
+      inp.oninput = function(){ st.size.wCustom = inp.value; updateSizeRead(); sizeMeta(); };
+    }
+
+    var tb = $('trussBox');
+    tb.hidden = !(widthMeters()>=4);
+    if(!tb.hidden){
+      $$('#trussChips button').forEach(function(b){
+        b.setAttribute('aria-pressed', (st.size.truss===b.dataset.v)?'true':'false');
+        b.onclick = function(){
+          st.size.truss = (st.size.truss===b.dataset.v)?'':b.dataset.v;
+          $$('#trussChips button').forEach(function(x){ x.setAttribute('aria-pressed', st.size.truss===x.dataset.v?'true':'false'); });
+          sizeMeta();
+        };
+      });
+    } else {
+      st.size.truss = '';
+    }
+
+    updateSizeRead();
+
+    buildQs($('sizeQs'), SIZE_DEFS, st.size, sizeMeta, renderSize);
     var host = $('sizeQs');
     var cards = $$('.qcard', host);
     function cardOf(title){
       return cards.filter(function(c){ var h=c.querySelector('h3'); return h && h.textContent.indexOf(title)===0; })[0];
     }
-    var wCard = cardOf('가로 폭');
     var nameCard = cardOf('상호');
-    function addAfter(el, anchor){
-      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(el, anchor.nextSibling);
-      else host.appendChild(el);
-    }
-    if(st.size.w==='직접 입력'){
-      var c = document.createElement('div'); c.className='qcard';
-      c.innerHTML = '<h3>가로 길이 직접 입력</h3><p class="qs">아는 만큼만 적어 주세요. 0.5m 단위면 충분해요.</p>' +
-        '<div class="numwrap"><input type="number" min="1" max="30" step="0.5" id="wCustom" inputmode="decimal" aria-label="가로 길이(m)" value="'+(st.size.wCustom||'')+'"><span>m</span></div>';
-      addAfter(c, wCard);
-      var inp = $('wCustom');
-      inp.addEventListener('input', function(){ st.size.wCustom = inp.value; sizeMeta(); });
-      inp.addEventListener('change', function(){ renderSize(); });
-    }
 
-    // Korean / English character counts
     var cc = document.createElement('div'); cc.className='qcard';
     cc.innerHTML = '<h3>한글 · 영문 글자 수 <span class="opt">자동 계산</span></h3>' +
       '<p class="qs">상호를 넣으면 자동으로 세어요. 상호가 미정이면 직접 골라 주세요.</p>' +
@@ -939,40 +1169,25 @@
         '<label class="cntb"><span>영문</span><input type="number" min="0" max="30" id="enCount" aria-label="영문 글자 수"><span>자</span></label>' +
         '<label class="cntb readonly"><span>공백·기호</span><b>제외</b></label>' +
       '</div>';
-    host.appendChild(cc);
-    addAfter(cc, nameCard);
+    if(nameCard && nameCard.parentNode) nameCard.parentNode.insertBefore(cc, nameCard.nextSibling);
+    else host.insertBefore(cc, host.firstChild);
     var kr = $('krCount'), en = $('enCount');
-    var c = countChars(st.size.name||'');
-    kr.value = (st.size.kr!=null)?st.size.kr:c.kr;
-    en.value = (st.size.en!=null)?st.size.en:c.en;
+    var c0 = countChars(st.size.name||'');
+    kr.value = (st.size.kr!=null)?st.size.kr:c0.kr;
+    en.value = (st.size.en!=null)?st.size.en:c0.en;
     kr.addEventListener('input', function(){ st.size.kr = Math.max(0, Math.min(30, parseInt(kr.value,10)||0)); st.size.nameManual = true; });
     en.addEventListener('input', function(){ st.size.en = Math.max(0, Math.min(30, parseInt(en.value,10)||0)); st.size.nameManual = true; });
 
-    // truss chip when >= 4m
-    if(widthMeters()>=4){
-      var tc = document.createElement('div'); tc.className='qcard';
-      tc.innerHTML = '<h3>트러스바(보강 프레임)</h3>' +
-        '<p class="qs">가로 4m가 넘으면 후렉스 판이 처지지 않게 보강 프레임을 넣는 경우가 많아요.</p>' +
-        '<div class="chips" id="trussChips">' +
-          '<button type="button" class="chip" data-v="포함"><span class="dot"></span>포함</button>' +
-          '<button type="button" class="chip" data-v="별도"><span class="dot"></span>별도</button>' +
-          '<button type="button" class="chip" data-v="모름"><span class="dot"></span>모름</button>' +
-        '</div>' +
-        '<p class="ghint">기존 간판 틀이 있으면 그 틀을 그대로 쓰는 경우도 있어요.</p>';
-      host.appendChild(tc);
-      addAfter(tc, wCard);
-      $$('#trussChips button').forEach(function(b){
-        b.setAttribute('aria-pressed', (st.size.truss===b.dataset.v)?'true':'false');
-        b.addEventListener('click', function(){
-          st.size.truss = (st.size.truss===b.dataset.v)?'':b.dataset.v;
-          $$('#trussChips button').forEach(function(x){ x.setAttribute('aria-pressed', st.size.truss===x.dataset.v?'true':'false'); });
-          sizeMeta();
-        });
-      });
-    }
-
     sizeMeta();
+    updateNextBar();
   }
+
+  $('szUnknown').addEventListener('click', function(){
+    if(st.size.w || st.size.h){ st.size.w=''; st.size.h=''; st.size.wCustom=''; }
+    else { st.size.w='모름'; st.size.h='모름'; }
+    renderSize();
+    toast(st.size.w ? '크기는 사진으로 확인할게요' : '크기를 다시 골라 주세요');
+  });
 
   function sizeMeta(){
     // name → counts (unless manual)
@@ -992,6 +1207,7 @@
     var kr=$('krCount'), en=$('enCount'), ae=document.activeElement;
     if(kr && ae!==kr) kr.value = st.size.kr||0;
     if(en && ae!==en) en.value = st.size.en||0;
+    updateSizeRead();
   }
 
   function countChars(str){
@@ -1036,7 +1252,8 @@
   function tags(){
     var t=[], s=st.site;
     var floor=s.floor||'';
-    if(floor==='2층'||floor==='3층'||floor==='4층 이상') t.push('★스카이 예상');
+    var high = (s.height==='3~5m' || s.height==='5m 이상');
+    if(floor==='2층'||floor==='3층'||floor==='4층 이상'||high) t.push('★스카이 예상');
     if(s.old==='떼고 새로(철거)') t.push('★철거');
     if(has('light')) t.push('★특수조명');
     var permit = (floor==='4층 이상');
@@ -1081,6 +1298,7 @@
     L.push('▶지역: ' + zone + (dong? ' / '+dong : ''));
     var pos=[];
     if(st.site.floor) pos.push(st.site.floor);
+    if(st.site.height && st.site.height!=='모름') pos.push('높이 '+st.site.height);
     if(st.site.face && st.site.face!=='모름') pos.push(st.site.face);
     if(st.site.old){
       var oldMap = {'떼고 새로(철거)':'철거','기존 틀 재사용':'기존 틀 재사용','없음(신규)':'신규','판단 못함':'판단 못함'};
@@ -1209,7 +1427,7 @@
     var ul = $('sumList'); ul.innerHTML='';
     var rows=[];
     rows.push(['지역', (st.site.zone||'모름') + ((st.site.dong||'').trim()? (' / '+st.site.dong.trim()):'')]);
-    rows.push(['위치', [st.site.floor, st.site.face, (st.site.old?oldLabel(st.site.old):'')].filter(Boolean).join(' / ')||'모름']);
+    rows.push(['위치', [st.site.floor, (st.site.height&&st.site.height!=='모름'?('높이 '+st.site.height):''), st.site.face, (st.site.old?oldLabel(st.site.old):'')].filter(Boolean).join(' / ')||'모름']);
     if(st.site.wall && st.site.wall!=='모름') rows.push(['외벽', st.site.wall]);
     if(st.site.power) rows.push(['전원', st.site.power]);
     if(st.site.mgmt && st.site.mgmt!=='모름') rows.push(['관리단', st.site.mgmt]);
