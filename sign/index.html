@@ -1156,7 +1156,7 @@
     var when = st.etc.when||'미정';
     L.push('▶시기: '+when);
     if(st.etc.interior) L.push('▶인테리어: '+st.etc.interior);
-    if(st.etc.reply) L.push('▶회신: '+st.etc.reply);
+    if(st.etc.reply) L.push('▶회신: '+st.etc.reply); else L.push('▶회신: 문자로');
 
     var unknown=[];
     if(!st.site.power||st.site.power==='모름') unknown.push('전원');
@@ -1194,6 +1194,9 @@
     return txt;
   }
   function pad(n){ return n<10?('0'+n):(''+n); }
+  function oldLabel(v){
+    return ({'떼고 새로(철거)':'철거','기존 틀 재사용':'기존 틀 재사용','없음(신규)':'신규','판단 못함':'판단 못함'})[v] || v;
+  }
 
   function renderSummary(){
     // tags
@@ -1206,7 +1209,7 @@
     var ul = $('sumList'); ul.innerHTML='';
     var rows=[];
     rows.push(['지역', (st.site.zone||'모름') + ((st.site.dong||'').trim()? (' / '+st.site.dong.trim()):'')]);
-    rows.push(['위치', [st.site.floor, st.site.face, st.site.old].filter(Boolean).join(' / ')||'모름']);
+    rows.push(['위치', [st.site.floor, st.site.face, (st.site.old?oldLabel(st.site.old):'')].filter(Boolean).join(' / ')||'모름']);
     if(st.site.wall && st.site.wall!=='모름') rows.push(['외벽', st.site.wall]);
     if(st.site.power) rows.push(['전원', st.site.power]);
     if(st.site.mgmt && st.site.mgmt!=='모름') rows.push(['관리단', st.site.mgmt]);
