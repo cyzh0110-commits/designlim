@@ -78,12 +78,11 @@
   .pcard.picked{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft),var(--shadow-lift)}
   .pimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:#DEDAD0}
   .pimg .ph{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
-  .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.05) 0%,rgba(20,20,20,0) 38%,rgba(20,20,20,.55) 100%)}
+  .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.04) 0%,rgba(20,20,20,0) 60%,rgba(20,20,20,.08) 100%)}
   .plogo{position:absolute;top:12px;left:12px;height:24px;width:auto;padding:5px 8px;background:rgba(255,255,255,.92);border-radius:8px;z-index:2}
-  .pcap{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;z-index:2}
-  .pcap b{display:block;font-size:19px;letter-spacing:-.01em}
-  .pcap span{font-size:12px;opacity:.9}
-  .pbody{padding:14px 16px 16px}
+  .pbody{padding:15px 16px 16px}
+  .pkick{margin:0 0 6px !important;font-size:12px;color:var(--muted);font-weight:600}
+  .pkick b{color:var(--ink);font-size:14.5px;margin-right:5px;letter-spacing:-.01em}
   .pbody h3{margin:0 0 4px;font-size:15.5px}
   .pbody p{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
   .ptags{display:flex;flex-wrap:wrap;gap:5px}
@@ -340,9 +339,9 @@
         <div class="pimg">
           <img class="plogo" src="/quote/designlim-logo-header.png" alt="DESIGN LIM">
           <img class="ph" src="/assets/portfolio/ssangdungi-realty.jpg" alt="디자인림 상업공간 시공 사례" loading="eager">
-          <div class="pcap"><b>🏢 상업공간</b><span>매장 · 사무실 · 학원</span></div>
         </div>
         <div class="pbody">
+          <p class="pkick"><b>🏢 상업공간</b> 매장 · 사무실 · 학원</p>
           <h3>가벽·전기·바닥·도장 등 9개 공종</h3>
           <p>오픈 준비, 매장 일부 보수, 업종 변경에 필요한 공사만</p>
           <div class="ptags">
@@ -358,9 +357,9 @@
         <div class="pimg">
           <img class="plogo" src="/quote/designlim-logo-header.png" alt="DESIGN LIM">
           <img class="ph" src="/assets/portfolio/samwon-expo-apt.jpg" alt="디자인림 주거공간 시공 사례" loading="eager">
-          <div class="pcap"><b>🏠 주거공간</b><span>아파트 · 빌라 · 단독</span></div>
         </div>
         <div class="pbody">
+          <p class="pkick"><b>🏠 주거공간</b> 아파트 · 빌라 · 단독</p>
           <h3>도배·바닥·필름·욕실 등 8개 공종</h3>
           <p>욕실 하나, 주방 하나, 방 나누기까지 필요한 곳만</p>
           <div class="ptags">
