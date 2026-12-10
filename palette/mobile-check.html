@@ -6,11 +6,27 @@
 <style>
   body{margin:0;background:#222;display:flex;gap:20px;padding:12px;align-items:flex-start}
   .ph{width:390px;height:820px;border:0;background:#fff;border-radius:14px;overflow:hidden}
-  .lbl{color:#fff;font:12px/1.4 sans-serif}
+  .lbl{color:#fff;font:12px/1.4 sans-serif;margin-bottom:4px}
 </style>
 </head>
 <body>
-  <div><div class="lbl">390px · top</div><iframe class="ph" src="/palette/?f=wood&w=paint&k=3000&a=cream" scrolling="no"></iframe></div>
-  <div><div class="lbl">390px · simulator</div><iframe class="ph" src="/palette/?f=decowood&w=tambour&k=2700&a=emerald#sim" scrolling="no"></iframe></div>
+  <div><div class="lbl">390px · simulator</div><iframe id="f1" class="ph" src="/palette/?f=decowood&w=tambour&k=2700&a=emerald"></iframe></div>
+  <div><div class="lbl">390px · options</div><iframe id="f2" class="ph" src="/palette/?f=decostone&w=film&k=4000&a=blush"></iframe></div>
+<script>
+  function jump(id, sel, extra){
+    var f = document.getElementById(id);
+    f.addEventListener('load', function(){
+      setTimeout(function(){
+        try{
+          var d = f.contentWindow.document;
+          var el = d.querySelector(sel);
+          if (el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 8 + (extra||0));
+        }catch(e){}
+      }, 600);
+    });
+  }
+  jump('f1','#sim');
+  jump('f2','#optFloor', 120);
+</script>
 </body>
 </html>
