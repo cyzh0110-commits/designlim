@@ -313,9 +313,14 @@
   .quote-cta .cta-arrow{font-size:16px;color:var(--gold-ink);font-weight:800;}
 
   .foot{
-    margin:26px 0 0;text-align:center;font-size:10.5px;letter-spacing:.12em;color:var(--muted);
+    margin:26px 0 0;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:4px 9px;
+    font-size:10.5px;letter-spacing:.12em;color:var(--muted);
   }
-  .foot b{font-weight:700;color:var(--ink-2);}
+  .foot .foot-brand{display:inline-flex;align-items:center;padding:2px 0;}
+  .foot .foot-brand img{height:20px;width:auto;}
+  .foot > span{white-space:nowrap;}
 
   #toast{
     position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
@@ -438,7 +443,7 @@
     <div class="block">
       <div class="block-h"><h3>이 무드에 찰떡인 조명·소품 3</h3></div>
       <ul class="items" id="items"></ul>
-      <p class="tiny">추천 아이템은 제휴 링크로 연결될 수 있어요.</p>
+      <p class="tiny" id="itemsNote" hidden>추천 아이템은 제휴 링크로 연결될 수 있어요.</p>
     </div>
 
     <div class="block">
@@ -469,7 +474,10 @@
       <span class="cta-arrow">→</span>
     </a>
 
-    <p class="foot"><b>DESIGN LIM</b> · 상업공간 인테리어 · 사인 · 시공</p>
+    <p class="foot">
+      <a class="foot-brand" href="/" aria-label="디자인림 DESIGN LIM 홈으로"><img src="designlim-logo-color.png" alt="DESIGN LIM" width="640" height="133"></a>
+      <span>상업공간 인테리어 · 사인 · 시공</span>
+    </p>
   </section>
 </main>
 
@@ -893,6 +901,9 @@
       '</button>';
     }).join('');
 
+    // 제휴 링크가 실제로 걸린 아이템이 있을 때만 안내 문구를 노출합니다
+    $('itemsNote').hidden = !t.items.some(function(it){ return !!it.link; });
+
     $('items').innerHTML = t.items.map(function(it){
       var inner =
         '<span class="item-cat">' + it.cat + '</span>' +
@@ -959,7 +970,7 @@
     }
   }
 
-  /* ---------- brand logo (mono, black) ---------- */
+  /* ---------- brand logo (official color) ---------- */
   var logoImg = new Image();
   var logoPromise = null;
   function loadLogo(){
@@ -969,7 +980,7 @@
       logoImg.onerror = function(){ resolve(false); };
       // 같은 출처에서 불러오지만, CDN을 거치는 경우에도 캔버스가 오염되지 않도록
       logoImg.crossOrigin = 'anonymous';
-      logoImg.src = 'designlim-logo-black.png';
+      logoImg.src = 'designlim-logo-color.png';
       if (logoImg.complete && logoImg.naturalWidth > 0) resolve(true);
     });
     return logoPromise;
