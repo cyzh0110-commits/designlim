@@ -1383,6 +1383,9 @@ function bindTrades(){
         var act = btn.getAttribute('data-act'), k = btn.getAttribute('data-k');
         var st = S.trades[id];
         if(!st || !st.on) return;
+        /* 수량 입력칸은 자기 input 핸들러가 처리한다. 여기서 목록을 다시 그리면
+           입력칸이 새로 만들어져 포커스가 날아간다. */
+        if(act === 'qty' || act === 'lqty') return;
         if(act === 'primary'){
           setPrimary(id, k);
         } else if(act === 'kind'){
