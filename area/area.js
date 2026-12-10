@@ -169,7 +169,7 @@
     }
 
     // 겹치면 서로 밀어내기
-    var minD = (k * z < 0.55 ? 54 : 44) / (k * z), MAXSHIFT = (k * z < 0.55 ? 96 : 70);
+    var minD = (k * z < 0.55 ? 58 : 50) / (k * z), MAXSHIFT = (k * z < 0.55 ? 110 : 92);
     groups.forEach(function (g) { g.ox = g.x; g.oy = g.y; });
     for (var it = 0; it < 10; it++) {
       var moved = false;
