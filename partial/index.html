@@ -1072,7 +1072,7 @@ function calcTrade(t){
     if(it.fx){
       lab += it.fx * 1.1;
       lines.push({name:it.fxLabel || '고정분', spec:'', qty:'', unit:'', price:'', plab:'',
-                  amount:(it.fx * 1.2)});
+                  amount:(it.fx * 1.1 * 1.2)});
     }
   }
 
