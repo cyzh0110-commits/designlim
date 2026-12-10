@@ -10,9 +10,12 @@
 </style>
 </head>
 <body>
-  <div><div class="lbl">390px · simulator</div><iframe id="f1" class="ph" src="/palette/?f=decowood&w=tambour&k=2700&a=emerald"></iframe></div>
-  <div><div class="lbl">390px · options</div><iframe id="f2" class="ph" src="/palette/?f=decostone&w=film&k=4000&a=blush"></iframe></div>
+  <div><div class="lbl">390px · simulator</div><iframe id="f1" class="ph" data-q="f=decowood&w=tambour&k=2700&a=emerald"></iframe></div>
+  <div><div class="lbl">390px · options</div><iframe id="f2" class="ph" data-q="f=decostone&w=film&k=4000&a=blush"></iframe></div>
 <script>
+  document.querySelectorAll('iframe').forEach(function(f){
+    f.src = '/palette/?' + f.dataset.q + '&cb=' + Date.now();
+  });
   function jump(id, sel, extra){
     var f = document.getElementById(id);
     f.addEventListener('load', function(){
