@@ -216,6 +216,7 @@
   /* 라벨은 다른 핀 동그라미·다른 라벨과 겹치면 숨간다 (지저분한 반쪽 글자 방지)
      지역·상담·묶음 핀 라벨이 사진 핀 라벨보다 먼저 자리를 잡는다 */
   function hideCollidingLabels() {
+    var wr = wrap.getBoundingClientRect();
     var heads = [];
     $$(".pin-head", layer).forEach(function (h) {
       var r = h.getBoundingClientRect();
@@ -233,14 +234,17 @@
       l.classList.remove("hide");
       l.classList.remove("up");
       var r = l.getBoundingClientRect();
-      if (!hits(r, boxes)) { heads.push(r); return; }
-      /* 아래가 막혔으면 핀 위쪽에 한 번 더 시도 */
+      if (inside(r, wr) && !hits(r, boxes)) { heads.push(r); return; }
+      /* 아래가 막혔거나 지도 밖이면 핀 위쪽에 한 번 더 시도 */
       l.classList.add("up");
       r = l.getBoundingClientRect();
-      if (!hits(r, boxes)) { heads.push(r); return; }
+      if (inside(r, wr) && !hits(r, boxes)) { heads.push(r); return; }
       l.classList.remove("up");
       l.classList.add("hide");
     });
+  }
+  function inside(r, box) {
+    return r.top >= box.top + 1 && r.bottom <= box.bottom - 1 && r.left >= box.left && r.right <= box.right;
   }
   function hits(r, boxes) {
     return boxes.some(function (b) {
