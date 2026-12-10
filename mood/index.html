@@ -1195,6 +1195,11 @@
     } catch(e){ return false; }
   }
 
+  // 데스크톱에서는 공유 창 대신 바로 다운로드합니다
+  function isTouch(){
+    return (navigator.maxTouchPoints || 0) > 0;
+  }
+
   function saveCard(){
     if (currentType < 0 || saving) return;
     var img = $('cardPreview');
@@ -1204,8 +1209,8 @@
     var name = 'designlim-mood-' + t.slug + '.png';
     var file = (cardFile && cardFileName === name) ? cardFile : null;
 
-    // 1단계 · 공유 시트에 이미지 파일을 넘깁니다 (iOS: '이미지 저장'으로 사진 앱 저장)
-    if (file && canShareFile(file)){
+    // 1단계 · 모바일에서는 공유 시트에 이미지 파일을 넘깁니다 (iOS: '이미지 저장'으로 사진 앱 저장)
+    if (file && isTouch() && canShareFile(file)){
       saving = true;
       navigator.share({
         files: [file],
@@ -1219,7 +1224,7 @@
         if (err && err.name === 'AbortError') return;  // 사용자가 직접 닫은 경우
         // 2단계 · <a download> 시도
         downloadLink(img.src, name);
-        toast(HOLD_HINT, 4600);
+        toast(isTouch() ? HOLD_HINT : '결과 카드를 저장했어요', isTouch() ? 4600 : 2400);
       });
       return;
     }
@@ -1227,7 +1232,11 @@
     // 2단계 · <a download>
     downloadLink(img.src, name);
     // 3단계 · 인앱 브라우저에서 저장이 막혀도 길게 눌러 저장할 수 있게 안내
-    toast(HOLD_HINT, 4600);
+    if (isTouch()){
+      toast(HOLD_HINT, 4600);
+    } else {
+      toast('결과 카드를 저장했어요', 2400);
+    }
   }
 
   /* ---------- events ---------- */
