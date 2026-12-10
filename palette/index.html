@@ -900,18 +900,19 @@
       ['조명', tp.n, tp.s],
       ['포인트', ac.n + '  ' + ac.hex.toUpperCase(), '']
     ];
-    var ry = ty + 118;
-    rows.forEach(function(r){
+    var ry = ty + 118, accRowY = 0;
+    rows.forEach(function(r, ri){
       x.fillStyle = '#B8934A'; x.font = "800 12px " + FONT;
       x.fillText(r[0], px, ry);
       x.fillStyle = '#1E1E1C'; x.font = "700 24px " + FONT;
       x.fillText(r[1] + (r[2] ? '  ·  ' + r[2] : ''), px + 96, ry);
       x.strokeStyle = 'rgba(20,42,34,.12)'; x.lineWidth = 1;
       x.beginPath(); x.moveTo(px, ry + 16); x.lineTo(cw-60, ry + 16); x.stroke();
+      if (ri === 3) accRowY = ry;
       ry += 52;
     });
-    x.fillStyle = ac.hex; roundRect(x, cw-60-30, ry - 54, 30, 30, 8); x.fill();
-    x.strokeStyle = 'rgba(0,0,0,.14)'; x.lineWidth = 1; roundRect(x, cw-60-30, ry - 54, 30, 30, 8); x.stroke();
+    x.fillStyle = ac.hex; roundRect(x, cw-60-30, accRowY - 24, 30, 30, 8); x.fill();
+    x.strokeStyle = 'rgba(0,0,0,.14)'; x.lineWidth = 1; roundRect(x, cw-60-30, accRowY - 24, 30, 30, 8); x.stroke();
     // tip
     var tipText = fl.tip.length > 62 ? fl.tip.slice(0, 62) + '…' : fl.tip;
     x.fillStyle = '#6E6A60'; x.font = "500 15px " + FONT;
