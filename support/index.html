@@ -184,6 +184,16 @@
   .tot-note{font-size:11.5px;line-height:1.6;color:#A9B8B0;max-width:280px}
   @media (max-width:640px){.tot-note{grid-column:1/-1;max-width:none}}
 
+  @media (max-width:560px){
+    .totals{display:block;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+    .tot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+      padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.13)}
+    .tot .l{font-size:12px;flex-shrink:0}
+    .tot .v{font-size:19px;text-align:right;line-height:1.25}
+    .tot .s{display:none}
+    .tot-note{margin-top:10px;font-size:11.5px}
+  }
+
   .cards{margin-top:16px;display:grid;gap:12px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,22px);
     box-shadow:var(--shadow-sm);transition:transform .2s var(--ease),box-shadow .25s,border-color .2s}
@@ -1114,8 +1124,8 @@
 
     $("resTitle").innerHTML = "조건에 맞는 지원 <b style=\"color:var(--gold-2)\">" + list.length + "건</b>을 찾았습니다<small>아래 카드의 접수 시기를 보고 지금 할 일과 준비할 일을 나눠 보세요.</small>";
 
-    $("totCash").textContent = cash ? fmt(cash) : "없음";
-    $("totCashSub").textContent = cash ? "보조금 1건 기준 최대 · 여러 건 동시 수령은 제한" : "이 조건에 바로 해당되는 현금 지원은 없습니다 (공고 시기에 따라 달라짐)";
+    $("totCash").textContent = cash ? fmt(cash) : "해당 없음";
+    $("totCashSub").textContent = cash ? "보조금 1건 기준 최대 · 여러 건 동시 수령은 제한" : "이 조건에 바로 해당되는 현금 지원은 없습니다 — 지자체 경영환경개선은 보통 창업 1~3년 이상부터 대상입니다";
     $("totLoan").textContent = loan ? fmt(loan) : "없음";
     $("totLoanSub").textContent = loan ? "가장 큰 융자 한도 1건 기준" : "해당 조건의 융자 없음";
 
