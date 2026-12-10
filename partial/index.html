@@ -404,6 +404,9 @@
     .dock{display:none!important}
   }
 </style>
+<!-- 공통 모션 · 스크롤 리빌 · 숫자 카운트업 · CTA 광택 (2·3·4번) -->
+<script>document.documentElement.classList.add('dl-anim');</script>
+<link rel="stylesheet" href="/assets/anim.css?v=20261211a">
 </head>
 <body>
 
@@ -1890,5 +1893,6 @@ setTopH();
 window.addEventListener('resize', setTopH);
 window.addEventListener('orientationchange', function(){ setTimeout(setTopH, 250); });
 </script>
+<script src="/assets/anim.js?v=20261211a" data-page="partial" defer></script>
 </body>
 </html>

@@ -1,0 +1,133 @@
+/* =====================================================================
+   디자인림 DESIGN LIM · 공통 모션 (assets/anim.css)
+   ---------------------------------------------------------------
+   2번 스크롤 리빌 · 3번 숫자 카운트업/탄성 팝 · 4번 CTA 광택·단계 진행바
+   성능 원칙: transform / opacity 만 사용 (모바일 60fps, GPU 가속)
+   접근성: prefers-reduced-motion: reduce 에서는 모든 모션 정지
+   ===================================================================== */
+:root{
+  --dl-ease:cubic-bezier(.22,.61,.36,1);
+  --dl-d:0s;                     /* 리빌 스태거 지연 (JS가 요소마다 지정) */
+}
+
+/* ---------- 2. 스크롤 리빌 (스르륵 등장) ---------- */
+html.dl-anim .reveal,
+html.dl-anim .dl-rev{
+  opacity:0;
+  transform:translate3d(0,14px,0);
+  transition:opacity .42s var(--dl-ease) var(--dl-d,0s),
+             transform .42s var(--dl-ease) var(--dl-d,0s);
+  will-change:opacity,transform;
+}
+html.dl-anim .reveal.dl-in,
+html.dl-anim .dl-rev.dl-in,
+html.dl-anim .reveal.in{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+html.dl-anim .dl-in{will-change:auto;}
+
+/* 홈 히어로 — 첫 화면에서 한 번만 (스크롤 대기 없음) */
+@keyframes dlHeroIn{
+  from{opacity:0;transform:translate3d(0,12px,0)}
+  to{opacity:1;transform:none}
+}
+html.dl-anim .hero-copy > *{
+  animation:dlHeroIn .5s var(--dl-ease) backwards;
+}
+html.dl-anim .hero-copy > :nth-child(1){animation-delay:.02s}
+html.dl-anim .hero-copy > :nth-child(2){animation-delay:.07s}
+html.dl-anim .hero-copy > :nth-child(3){animation-delay:.12s}
+html.dl-anim .hero-copy > :nth-child(4){animation-delay:.17s}
+html.dl-anim .hero-copy > :nth-child(5){animation-delay:.21s}
+html.dl-anim .hero-copy > :nth-child(6){animation-delay:.25s}
+html.dl-anim .hero-copy > :nth-child(7){animation-delay:.29s}
+html.dl-anim .hero-visual{
+  animation:dlHeroIn .62s var(--dl-ease) .12s backwards;
+}
+
+/* ---------- 3. 탄성 팝 (결과 카드 · 활성화 버튼) ---------- */
+@keyframes dlPop{
+  0%{transform:scale(1)}
+  32%{transform:scale(.97)}
+  68%{transform:scale(1.008)}
+  100%{transform:scale(1)}
+}
+.dl-pop{animation:dlPop .42s cubic-bezier(.3,.9,.35,1);}
+/* 지원금·무드 선택 칩: 고르는 순간 살짝 눌렸다 돌아옴 */
+.support .opt.sel,
+.opt.sel,
+.opt.picked{animation:dlPop .36s cubic-bezier(.3,.9,.35,1);}
+
+/* ---------- 4. CTA 빛 스침 (4.5초 주기 광택) ---------- */
+.dl-shine{
+  position:relative;
+  overflow:hidden;
+}
+.dl-shine::after{
+  content:"";
+  position:absolute;
+  top:-60%;bottom:-60%;left:-40%;width:30%;
+  background:linear-gradient(100deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.16) 42%,
+    rgba(255,255,255,.42) 50%,
+    rgba(255,255,255,.16) 58%,
+    rgba(255,255,255,0) 100%);
+  transform:translate3d(-180%,0,0) skewX(-16deg);
+  animation:dlShine 4.5s cubic-bezier(.4,0,.2,1) infinite;
+  animation-delay:var(--dl-s,0s);
+  pointer-events:none;
+  border-radius:inherit;
+}
+@keyframes dlShine{
+  0%,68%  {transform:translate3d(-180%,0,0) skewX(-16deg)}
+  84%     {transform:translate3d(420%,0,0) skewX(-16deg)}
+  100%    {transform:translate3d(420%,0,0) skewX(-16deg)}
+}
+
+/* ---------- 4. 단계 진행바 (sign·partial 상단 / support 퀴즈) ---------- */
+.sb i{position:relative;overflow:hidden;}
+.sb i::after{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:0;
+  border-radius:inherit;
+  background:var(--teal,#59C0C0);
+  transition:width .35s ease;
+}
+.sb.done i{background:var(--line,#E5E0D3);}
+.sb.on i{background:var(--line,#E5E0D3);}
+.sb.done i::after{width:100%;}
+.sb.on i::after{width:100%;background:var(--ink,#292929);}
+.prog-bar i{transition:width .35s ease;}
+
+/* /quote/ 상단 단계 진행바 (5개 섹션 스크롤 진행) */
+.dl-prog{
+  position:fixed;left:0;top:0;height:3px;width:0;
+  z-index:1200;pointer-events:none;
+  background:linear-gradient(90deg,#59C0C0,#FFDB15);
+  border-radius:0 2px 2px 0;
+  transition:width .35s ease;
+}
+@media (prefers-color-scheme: dark){
+  .dl-prog{background:linear-gradient(90deg,#7AD6D6,#FFDB15);}
+}
+
+/* ---------- 접근성: 모션 최소화 ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.dl-anim .reveal,
+  html.dl-anim .dl-rev{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
+  html.dl-anim .hero-copy > *,
+  html.dl-anim .hero-visual{animation:none !important;}
+  .dl-shine::after{display:none !important;}
+  .dl-pop,
+  .opt.sel,
+  .opt.picked{animation:none !important;}
+  .sb i::after,
+  .prog-bar i,
+  .dl-prog{transition:none !important;}
+}
