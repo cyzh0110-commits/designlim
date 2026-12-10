@@ -16,16 +16,16 @@
 <meta property="og:site_name" content="디자인림 DESIGN LIM">
 <meta property="og:title" content="30초 간판 문의 | 디자인림">
 <meta property="og:description" content="새로 달기·천갈이·수리·철거까지, 설치 위치로 골라 문자로. 실제 시공 사진으로 확인하고 금액 대신 현장 조건으로 접수합니다.">
-<meta property="og:image" content="https://designlim.shop/assets/sign/og-sign-20261210.jpg">
+<meta property="og:image" content="https://designlim.shop/assets/sign/og-sign-20261211.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="750">
-<meta property="og:image:alt" content="후렉스 판에 전면 발광 채널 글자를 올린 간판 예시 이미지">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="디자인림이 시공한 매장 외벽 채널 간판 실사진">
 <meta property="og:url" content="https://designlim.shop/sign/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="30초 간판 문의 | 디자인림">
 <meta name="twitter:description" content="간판 조건만 골라 문자로 접수. 금액은 화면에 나오지 않아요.">
-<meta name="twitter:image" content="https://designlim.shop/assets/sign/og-sign-20261210.jpg">
+<meta name="twitter:image" content="https://designlim.shop/assets/sign/og-sign-20261211.jpg">
 
 <!-- 파비콘 -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -126,6 +126,13 @@
   .catprev .ph img{width:100%;height:100%;object-fit:cover}
   .catprev .cap{margin:6px 2px 0;font-size:10.5px;color:var(--muted);line-height:1.45}
   .catprev .say{margin:8px 2px 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;background:#FBF8EC;border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:8px 10px}
+  .cases{margin:9px 0 0;display:flex;gap:6px;overflow-x:auto;padding:1px 1px 3px;-webkit-overflow-scrolling:touch}
+  .cases[hidden]{display:none}
+  .cases .case{flex:0 0 auto;padding:0;border:0;background:none;position:relative;line-height:0;border-radius:9px}
+  .cases .case img{width:74px;height:47px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block}
+  .cases .case[aria-pressed="true"] img{border-color:var(--teal-d);box-shadow:0 0 0 2px var(--teal-soft)}
+  .cases .case .cl{position:absolute;left:3px;bottom:3px;font-size:8px;font-weight:800;color:var(--yellow);background:rgba(41,41,41,.74);border-radius:4px;padding:1px 3px;line-height:1.35;letter-spacing:.02em}
+  .casesnote{margin:9px 0 -1px;font-size:10.5px;font-weight:800;color:var(--teal-d);letter-spacing:.02em}
 
   .grp{margin-top:12px}
   .grp:first-child{margin-top:0}
@@ -193,6 +200,7 @@
   .livebody h3{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.01em}
   .livebody .say{margin:8px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.55}
   .livebody .cap{margin:6px 0 0;font-size:10.5px;color:var(--muted);line-height:1.45}
+  .livebody .cases{margin-top:10px}
   .livesel{margin-top:12px;border-top:1px solid var(--line);padding-top:11px}
   .livesel h4{margin:0 0 7px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
   .livesel ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
@@ -352,6 +360,7 @@
             <h3 id="liveTitle">방식을 골라 주세요</h3>
             <p class="say" id="liveSay">방식이나 바탕판을 누르면 여기에 예시 사진과 설명이 바로 바뀌어요.</p>
             <p class="cap real" id="liveCap">디자인림 시공 사진 · 실제 현장</p>
+            <div class="cases" id="liveCases" hidden></div>
             <div class="livesel">
               <h4>지금까지 고른 것</h4>
               <ul id="liveList"><li class="empty">아직 없어요</li></ul>
@@ -466,10 +475,14 @@
 
   var PHONE = '010-3033-0629';
   var IMG = '/assets/sign/';
-  var IMG_V = '?v=20261211b';
+  var IMG_V = '?v=20261211c';
 
   /* ---------- catalog ---------- */
-  var REAL = {'panel-fluo':1,'wood-sign':1,'project-round':1,'stand':1,'film-cut':1,'film-print':1,'channel-steel':1,'indoor-wall':1};
+  var REAL = {'panel-fluo':1,'wood-sign':1,'project-round':1,'stand':1,'film-cut':1,'film-print':1,'channel-steel':1,'indoor-wall':1,
+              'channel-truss':1,'channel-front':1,'panel-channel':1,'indoor-nameplate':1,'banner':1,'cloth':1,'film-print-real':1,
+              'case-truss2':1,'case-truss3':1,'case-front2':1,'case-front3':1,'case-panel1':1,'case-banner2':1,
+              'case-film1':1,'case-film2':1,'case-stand':1,'case-steel2':1,'case-round2':1};
+  var CASE_CAP = '디자인림 시공 사례';
   var REAL_CAP = '디자인림 시공 사진 · 실제 현장';
   var EX_CAP = '방식 참고용 예시 이미지 · 실제 시공 사진이 아니에요';
 
@@ -489,25 +502,25 @@
       id:'front', letter:'A', name:'가게 이름 간판', tag:'정면 벽에 다는 간판', thumb:'panel-fluo',
       groups:[
         { key:'kind', label:'어떤 판인가요', hint:'가게 정면에 다는 대표 간판이에요. 사진과 비슷한 걸 고르면 돼요.', opts:[
-          {v:'fluo',   label:'불 들어오는 판', img:'panel-fluo', say:'판 안쪽 조명으로 면 전체가 고르게 빛나요. 밤에도 상호가 또렷하게 보여요.'},
+          {v:'fluo',   label:'불 들어오는 판', img:'panel-fluo', more:['case-front2'], say:'판 안쪽 조명으로 면 전체가 고르게 빛나요. 밤에도 상호가 또렷하게 보여요.'},
           {v:'plain',  label:'불 없는 판', img:'panel-galva', say:'조명 없이 도장 마감한 판이에요. 낮에는 선명하고 밤에는 투광기로 비춰요.'},
           {v:'flood',  label:'불 없이 위에서 비춤', img:'panel-flood', say:'판은 비조명이고 위에서 투광기로 비춰요. 빛이 고르지 않을 수 있어요.'},
-          {v:'channel',label:'입체 글자', img:'channel-truss', say:'판 없이 벽에 글자만 올리는 방식이에요. 요즘 가장 많이 해요.'},
+          {v:'channel',label:'입체 글자', img:'channel-truss', more:['case-truss2','case-truss3'], say:'판 없이 벽에 글자만 올리는 방식이에요. 요즘 가장 많이 해요.'},
           {v:'perfo',  label:'타공 금속판', img:'panel-perfo', say:'금속판에 상호 모양으로 구멍을 뚫고 뒤에서 빛을 넣어요.'},
           {v:'wood',   label:'우드 사인', img:'wood-sign', say:'나무 결 위에 금속 글자를 올려요. 따뜻하고 차분한 느낌이에요.'},
           {v:'awning', label:'어닝(차양)', img:'awning', say:'접이식 차양 앞면에 상호를 인쇄해요. 햇빛을 가리면서 간판 역할도 해요.'}
         ]},
         { key:'light', label:'글자 빛', show:function(s){ return s.kind==='channel'; }, opts:[
-          {v:'front', label:'앞면이 빛남', img:'channel-front', say:'글자 앞면 전체가 빛나요. 밤에 멀리서도 잘 보이는 방식이에요.'},
+          {v:'front', label:'앞면이 빛남', img:'channel-front', more:['case-front3','case-front2'], say:'글자 앞면 전체가 빛나요. 밤에 멀리서도 잘 보이는 방식이에요.'},
           {v:'halo',  label:'뒤 벽으로 번짐', img:'panel-halo', say:'글자 앞면은 어둡고 뒤 벽에 빛이 번져요. 벽 색과 재질에 따라 느낌이 달라져요.'},
-          {v:'none',  label:'빛 없음', img:'channel-steel', say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
-          {v:'reco',  label:'추천 원함', img:'channel-front', say:'사진과 상호를 보내주시면 어울리는 방식으로 추천해 드려요.'}
+          {v:'none',  label:'빛 없음', img:'channel-steel', more:['case-steel2'], say:'낮에는 고급스럽지만 밤에는 따로 조명이 필요해요.'},
+          {v:'reco',  label:'추천 원함', img:'channel-truss', more:['case-truss2'], say:'사진과 상호를 보내주시면 어울리는 방식으로 추천해 드려요.'}
         ]},
         { key:'base', label:'글자를 올리는 곳', show:function(s){ return s.kind==='channel'; }, opts:[
-          {v:'truss', label:'트러스바 위', img:'channel-truss', say:'벽에 알루미늄·갈바 바를 대고 그 위에 글자를 올려요. 벽면이 그대로 보여요.'},
-          {v:'plate', label:'판 위', img:'panel-channel', say:'판을 먼저 깔고 그 위에 글자를 올려요. 판 색으로 배경을 만들 수 있어요.'},
-          {v:'wall',  label:'벽에 바로', img:'channel-steel', say:'판 없이 벽에 글자만 붙여요. 마감이 깔끔한 벽에 잘 맞아요.'},
-          {v:'reco',  label:'추천 원함', img:'channel-truss', say:'벽 사진을 보내주시면 고정 방법까지 함께 골라 드려요.'}
+          {v:'truss', label:'트러스바 위', img:'channel-truss', more:['case-truss2','case-truss3'], say:'벽에 알루미늄·갈바 바를 대고 그 위에 글자를 올려요. 벽면이 그대로 보여요.'},
+          {v:'plate', label:'판 위', img:'panel-channel', more:['case-panel1'], say:'판을 먼저 깔고 그 위에 글자를 올려요. 판 색으로 배경을 만들 수 있어요.'},
+          {v:'wall',  label:'벽에 바로', img:'channel-steel', more:['case-steel2'], say:'판 없이 벽에 글자만 붙여요. 마감이 깔끔한 벽에 잘 맞아요.'},
+          {v:'reco',  label:'추천 원함', img:'channel-truss', more:['case-truss2'], say:'벽 사진을 보내주시면 고정 방법까지 함께 골라 드려요.'}
         ]},
         { key:'finish', label:'글자 느낌', show:function(s){ return s.kind==='channel'; }, opts:[
           {v:'basic', label:'기본 도장', img:'channel-front', say:'가장 일반적인 도장 마감이에요.'},
@@ -543,19 +556,24 @@
       id:'promo', letter:'C', name:'세워두는·거는 홍보물', tag:'입간판 · 배너 · 현수막', thumb:'stand',
       groups:[
         { key:'kind', label:'종류', hint:'배너·현수막은 사진을 보내주시면 크기와 거는 방법을 확인해요.', opts:[
-          {v:'stand', label:'입간판·메뉴판(A형)', img:'stand', say:'가게 앞 내 땅에 세우는 A형 메뉴판이에요. 메뉴 사진과 상호를 넣어요.'},
-          {v:'banner', label:'배너(X·철제)'},
-          {v:'cloth', label:'현수막'}
+          {v:'stand', label:'입간판·메뉴판(A형)', img:'stand', more:['case-stand'], say:'가게 앞 내 땅에 세우는 A형 메뉴판이에요. 메뉴 사진과 상호를 넣어요.'},
+          {v:'banner', label:'배너(X·철제)', img:'banner', more:['case-banner2'], say:'가게 앞에 세우는 X자·철제 거치대 배너예요. 가까이서 읽는 홍보물이라 문구를 크게 넣어요.'},
+          {v:'cloth', label:'현수막', img:'cloth', say:'가게 앞에 줄로 매다는 천 현수막이에요. 창호·외벽에 걸 수 있는지 먼저 확인해요.'}
         ]},
-        { key:'count', label:'개수', opts:['1개','2~3개','4개 이상','모름']}
+        { key:'count', label:'개수', opts:[
+          {v:'1', label:'1개'},
+          {v:'2-3', label:'2~3개'},
+          {v:'4+', label:'4개 이상'},
+          {v:'unknown', label:'모름'}
+        ]}
       ]
     },
     {
       id:'glass', letter:'D', name:'유리·출입문', tag:'시트 · 글자 · 안개', thumb:'film-print',
       groups:[
         { key:'kind', label:'어떤 시트인가요', opts:[
-          {v:'door',  label:'출입문 글자·시트', img:'film-cut', say:'출입문 유리에 상호·영업시간·안내 글자를 붙여요.'},
-          {v:'print', label:'유리창 그림·사진', img:'film-print', say:'사진·그래픽을 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
+          {v:'door',  label:'출입문 글자·시트', img:'film-cut', more:['case-film2'], say:'출입문 유리에 상호·영업시간·안내 글자를 붙여요.'},
+          {v:'print', label:'유리창 그림·사진', img:'film-print', more:['case-film1','film-print-real'], say:'사진·그래픽을 인쇄해 유리에 붙여요. 인쇄된 부분은 안이 가려져요.'},
           {v:'frost', label:'안 보이게(안개)', img:'film-frost', say:'빛은 들어오고 안은 뿌옇게 가려요. 밤에 불을 켜면 그림자는 비쳐요.'},
           {v:'oneway',label:'밖엔 광고·안에선 밖이 보이게', img:'film-oneway', say:'유리 전체에 인쇄하고 미세한 구멍으로 안에서 밖을 봐요. 낮에 효과가 좋아요.'},
           {v:'part',  label:'실내 유리 칸막이', img:'film-frost', say:'회의실·상담실 칸막이 유리에 반투명 시트를 붙여요.'}
@@ -582,7 +600,7 @@
           {v:'plate', label:'현판', img:'indoor-nameplate', say:'판을 벽에 고정하는 안내판·현판이에요.'},
           {v:'menu',  label:'메뉴판·라이트 패널', img:'panel-fluo', say:'빛이 들어오는 얇은 패널에 메뉴를 인쇄해요.'},
           {v:'neon',  label:'네온·포토존', img:'neon', say:'가느다란 LED 선으로 로고·문구를 그려요.'},
-          {v:'floor', label:'층·호실 안내', img:'indoor-nameplate', say:'건물 공용부의 층·호실 안내판이에요.'}
+          {v:'floor', label:'층·호실 안내', img:'indoor-nameplate', more:['case-round2'], say:'건물 공용부의 층·호실 안내판이에요.'}
         ]},
         { key:'place', label:'놓을 곳', opts:[
           {v:'signwall', label:'사인월(로비·카운터 뒤)'},
@@ -601,7 +619,7 @@
           {v:'pole', label:'지주간판(땅에 기둥)', img:'pole', say:'땅에 기초를 만들고 기둥을 세워요. 높이에 따라 신고·허가가 갈려요.'},
           {v:'roof', label:'옥상간판', img:'roof', say:'옥상에 철골 틀을 세우고 글자를 올려요. 허가 대상인 경우가 많아요.'},
           {v:'bar',  label:'경관바(건물 테두리 조명)', img:'bar', say:'건물 외벽을 따라 빛줄을 이어 붙여요. 건물주·관리단 동의가 먼저예요.'},
-          {v:'billboard', label:'전광판(화면이 바뀜)', img:'bar', say:'화면이 바뀌는 방식은 지역 제한과 밝기 기준이 있어요.'}
+          {v:'billboard', label:'전광판(화면이 바뀜)', img:'billboard', say:'화면이 바뀌는 방식은 지역 제한과 밝기 기준이 있어요. 시야 거리에 맞춰 픽셀 간격을 정해요.'}
         ]},
         { key:'barPlace', label:'경관바 위치', show:function(s){ return s.kind==='bar'; }, opts:[
           {v:'out', label:'외벽 · 처마', img:'bar'},
@@ -721,6 +739,21 @@
     // size: 'full' | 's' | 't'
     return IMG + key + (size==='full' ? '.jpg' : '-' + size + '.jpg') + IMG_V;
   }
+  function srcTries(key, size, fbKey){
+    var ext = (size==='full') ? '.jpg' : '-' + size + '.jpg';
+    var fb = fbKey || 'panel-fluo';
+    return [IMG + key + ext + IMG_V, IMG + key + ext, IMG + fb + ext + IMG_V, IMG + fb + ext];
+  }
+  function setImg(el, key, size, fbKey){
+    if(!el) return;
+    var tries = srcTries(key, size, fbKey), i = 0;
+    el.onerror = function(){
+      i++;
+      if(i < tries.length) el.src = tries[i];
+      else el.onerror = null;
+    };
+    el.src = tries[0];
+  }
 
   /* ---------- build category cards ---------- */
   var grid = $('catgrid');
@@ -740,10 +773,12 @@
         '<div class="catprev"><div class="ph"><img alt="'+cat.name+' 예시 이미지" width="716" height="448">' +
             '<span class="realbadge"'+(REAL[cat.thumb]?'':' hidden')+'>디자인림 시공</span></div>' +
           '<p class="cap'+(REAL[cat.thumb]?' real':'')+'">'+(REAL[cat.thumb]?REAL_CAP:EX_CAP)+'</p>' +
-          '<p class="say"></p></div>' +
+          '<p class="say"></p>' +
+          '<div class="cases" hidden></div></div>' +
         '<div class="cat-groups"></div>' +
       '</div>';
     grid.appendChild(art);
+    setImg(art.querySelector('.catbtn .th img'), cat.thumb, 't');
 
     var head = art.querySelector('.catbtn');
     head.addEventListener('click', function(){
@@ -851,18 +886,19 @@
 
   var current = { cat:null, opt:null };
 
-  function paintPreview(cat, opt){
+  function paintPreview(cat, opt, keyOverride){
     if(!cat || !opt) return;
     current.cat = cat; current.opt = opt;
     var art = document.querySelector('[data-cat="'+cat.id+'"]');
     var prev = art.querySelector('.catprev');
-    var key = opt.img || cat.thumb;
+    var key = keyOverride || opt.img || cat.thumb;
     var say = opt.say || '';
+    var label = opt.label || cat.name;
     var isReal = !!REAL[key];
     if(mqMobile.matches){
       var im = prev.querySelector('img');
-      im.src = imgSrc(key,'s');
-      im.alt = cat.name + ' ' + opt.label + ' 예시 이미지';
+      setImg(im, key, 's', cat.thumb);
+      im.alt = cat.name + ' ' + label + ' 예시 이미지';
       prev.querySelector('.say').textContent = say;
       prev.querySelector('.say').hidden = !say;
     }
@@ -870,14 +906,38 @@
     cap.textContent = isReal ? REAL_CAP : EX_CAP;
     cap.classList.toggle('real', isReal);
     prev.querySelector('.realbadge').hidden = !isReal;
-    $('liveImg').src = imgSrc(key,'full');
-    $('liveImg').alt = cat.name + ' ' + opt.label + ' 예시 이미지';
+    setImg($('liveImg'), key, 'full', cat.thumb);
+    $('liveImg').alt = cat.name + ' ' + label + ' 예시 이미지';
     $('liveBadge').hidden = !isReal;
     $('liveCap').textContent = isReal ? REAL_CAP : EX_CAP;
     $('liveCap').classList.toggle('real', isReal);
     $('liveKicker').textContent = cat.name;
-    $('liveTitle').textContent = opt.label;
+    $('liveTitle').textContent = label;
     $('liveSay').textContent = say || '이 방식의 예시예요. 사진 아래 설명을 참고해 주세요.';
+    renderCases(prev.querySelector('.cases'), cat, opt, key);
+    renderCases($('liveCases'), cat, opt, key);
+  }
+
+  function renderCases(box, cat, opt, activeKey){
+    if(!box) return;
+    var list = (opt.more || []).filter(function(k){ return !!REAL[k]; });
+    if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = '';
+    box.hidden = false;
+    list.forEach(function(k){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'case';
+      b.setAttribute('aria-pressed', k===activeKey ? 'true' : 'false');
+      b.setAttribute('aria-label', cat.name + ' ' + CASE_CAP + ' 사진 보기');
+      var im = document.createElement('img');
+      im.alt = cat.name + ' ' + CASE_CAP;
+      im.width = 74; im.height = 47; im.loading = 'lazy';
+      setImg(im, k, 't', cat.thumb);
+      var cl = document.createElement('span'); cl.className = 'cl'; cl.textContent = '시공';
+      b.appendChild(im); b.appendChild(cl);
+      b.addEventListener('click', function(){ paintPreview(cat, opt, k); });
+      box.appendChild(b);
+    });
   }
 
   function syncCards(){
