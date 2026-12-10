@@ -517,7 +517,7 @@
 
       <div class="s3main">
         <div class="tbar">
-          <span class="cnt">선택 <b id="cntNum">0</b>/3</span>
+          <span class="cnt">선택 <b id="cntNum">0</b><span id="cntSuf">/3</span></span>
           <div class="pbar"><i id="pbarFill"></i></div>
         </div>
         <p class="tnote" id="tnote">최소 3개 이상 공종을 선택하셔야 출장·시공이 가능합니다. 3개 미만은 금액이 열리지 않아요.</p>
@@ -586,7 +586,7 @@
 <!-- STEP 3 하단 고정 CTA -->
 <div class="dock" id="dock" hidden>
   <div class="dock-in">
-    <div class="dock-cnt">선택 <b id="dockNum" class="n">0</b>/3<small id="dockLabel">공종</small></div>
+    <div class="dock-cnt">선택 <b id="dockNum" class="n">0</b><span id="dockSuf">/3</span><small id="dockLabel">공종</small></div>
     <button class="btn btn-primary" type="button" id="dockBtn" disabled>상세 견적 보기 →</button>
   </div>
 </div>
@@ -1348,10 +1348,12 @@ function setPrimary(tid, k){
 function updateProgress(){
   var c = calc();
   $('cntNum').textContent = c.count;
+  $('cntSuf').textContent = c.count >= 3 ? '개' : '/3';
   $('dockNum').textContent = c.count;
+  $('dockSuf').textContent = c.count >= 3 ? '개' : '/3';
   $('dockBtn').disabled = !(c.count >= 3);
   $('dockLabel').textContent = c.count >= 3 ? '공종 · 견적 열림' : '공종';
-  $('gcount').textContent = c.count + '/3';
+  $('gcount').textContent = c.count >= 3 ? c.count + '개' : c.count + '/3';
   $('pbarFill').style.width = Math.min(100, (c.count / 3) * 100) + '%';
   var unlocked = c.count >= 3 || c.big;
   $('s3next').disabled = !(c.count >= 3);
@@ -1384,7 +1386,7 @@ function renderGuide(){
   $('gcta').hidden = !showCta;
   $('gcta').disabled = !(c.count >= 3);
   $('gcta').textContent = (c.count >= 3) ? '상세 견적 보기 →' : '상세 견적 보기 (' + c.count + '/3)';
-  $('gcount').textContent = c.count + '/3';
+  $('gcount').textContent = c.count >= 3 ? c.count + '개' : c.count + '/3';
   $('gtoggle').classList.toggle('hasq', !!S.current);
 
   var ids = c.rows.map(function(r){ return r.id; }).join(',');
