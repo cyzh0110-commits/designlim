@@ -8,6 +8,7 @@
    ===================================================================== */
 (function () {
   'use strict';
+  window.__dlAnimLoaded = true;
 
   var doc = document;
   var script = doc.currentScript;
