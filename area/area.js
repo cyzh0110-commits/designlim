@@ -1,6 +1,6 @@
 /* designlim /area/ 3D 시공지도 — 인터랙션
-   2026-12-11 최적화: 팬 rAF 스로틀 + translate3d(GPU) + 핀 스케일 갱신 최소화,
-   탭 선택 시 가로 스크롤 스트립 자동 이동, 요미 영상 화면 밖 정지 */
+   2026-12-11 v3: 드래그·휠·핀치·줌 버튼을 전부 제거한 고정 지도.
+   지도는 화면 폭에 맞춰 한 번만 스케일되고, 누를 수 있는 건 ① 지역 탭 ② 시군구 블록 ③ 핀 세 가지뿐. */
 (function () {
   "use strict";
   var DATA = JSON.parse(document.getElementById("areaData").textContent);
@@ -69,120 +69,42 @@
     syncVideo();
   }
 
-  /* ---------- map view ---------- */
+  /* ---------- map view (고정) ---------- */
   var wrap = $("#mapwrap"), stage = $("#stage"), layer = $("#pinlayer");
-  var VBW = 1000, VBH = 610, ZMIN = 1, ZMAX = 3;
-  var k = 0.5, z = 1, tx = 0, ty = 0, cw = 0, ch = 0;
-  var scaleDrawn = 0;          // 마지막으로 핀 크기(--ps)·컬링을 반영한 배율
+  var VBW = 1000, VBH = 610;
+  var k = 0.5, tx = 0, ty = 0, cw = 0, ch = 0;
 
+  /* 지도는 페이지 폭에 맞춰 한 번만 스케일한다. 드래그·줌·휠·핀치 없음 — 스크롤을 방해하지 않는다. */
+  var PIN = 38;               // 핀 동그라미의 화면 크기(px). 좌은 화면에서는 작게
   function measure() {
+    if (!wrap) return;
     var r = wrap.getBoundingClientRect();
     cw = r.width; ch = r.height;
-    k = Math.min((cw - 14) / VBW, (ch - 12) / VBH);
+    k = Math.min((cw - 6) / VBW, (ch - 6) / VBH);
     if (!isFinite(k) || k <= 0) k = 0.4;
+    tx = (cw - VBW * k) / 2;
+    ty = (ch - VBH * k) / 2;
+    PIN = cw < 640 ? 32 : 38;
   }
-  function clamp() {
-    var w = VBW * k * z, h = VBH * k * z;
-    if (w <= cw) { tx = (cw - w) / 2; }
-    else { tx = Math.min(0, Math.max(cw - w, tx)); }
-    if (h <= ch) { ty = (ch - h) / 2; }
-    else { ty = Math.min(0, Math.max(ch - h, ty)); }
+  function paint() {
+    if (!stage) return;
+    stage.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + (+k.toFixed(4)) + ")";
+    /* 핀은 지도가 작아져도 같은 화면 크기를 유지한다 (CSS 38px / 모바일 32px) */
+    layer.style.setProperty("--ps", String(1 / k));
   }
-  /* force=true → 핀 크기·컬링까지 갱신. 팬 중에는 배율이 안 변하므로 건너뛴다. */
-  function paint(force) {
-    clamp();
-    var s = k * z;
-    stage.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + (+s.toFixed(4)) + ")";
-    if (force || Math.abs(s - scaleDrawn) > 0.0008) {
-      scaleDrawn = s;
-      layer.style.setProperty("--ps", String(1 / s));
-      cullPins();
-    }
-  }
-  var rafPending = false;
-  function schedulePaint() {
-    if (rafPending) return;
-    rafPending = true;
-    requestAnimationFrame(function () { rafPending = false; paint(false); });
-  }
-  function cullPins() {
-    var pad = 21;
-    Array.prototype.forEach.call(layer.children, function (p) {
-      var px = parseFloat(p.style.left) * k * z + tx;
-      var py = parseFloat(p.style.top) * k * z + ty;
-      // 핀 동그라미가 잘리지 않는 범위만 보여준다
-      p.style.visibility = (px < pad || px > cw - pad || py < 4 || py > ch) ? "hidden" : "";
-    });
-  }
-  function reset(keepRegion) {
-    measure();
-    z = 1;
-    tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2;
-    paint(true); scheduleRebuild();
-    if (!keepRegion) selectRegion("all", true);
-  }
-  function zoomTo(nz, px, py) {
-    nz = Math.min(ZMAX, Math.max(ZMIN, nz));
-    if (!cw) measure();
-    var s0 = k * z, s1 = k * nz;
-    var cx = (px == null ? cw / 2 : px), cy = (py == null ? ch / 2 : py);
-    tx = cx - (cx - tx) * (s1 / s0);
-    ty = cy - (cy - ty) * (s1 / s0);
-    z = nz; paint(true); scheduleRebuild();
-  }
-  on("#zIn", "click", function () { zoomTo(z * 1.45); });
-  on("#zOut", "click", function () { zoomTo(z / 1.45); });
-  on("#zFit", "click", function () { reset(true); });
-  on(wrap, "dblclick", function (e) {
-    var r = wrap.getBoundingClientRect();
-    zoomTo(z * 1.5, e.clientX - r.left, e.clientY - r.top);
-  });
-  on(wrap, "wheel", function (e) {
-    if (!e.ctrlKey) return;
-    e.preventDefault();
-    var r = wrap.getBoundingClientRect();
-    zoomTo(z * (e.deltaY > 0 ? 0.9 : 1.12), e.clientX - r.left, e.clientY - r.top);
-  }, { passive: false });
 
-  var drag = null, suppressClick = false;
-  on(wrap, "pointerdown", function (e) {
-    if (e.target.closest(".pin") || e.target.closest(".zbtn")) return;
-    drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0, target: e.target };
-    suppressClick = false;
-    wrap.classList.add("grabbing");
-    try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  on(wrap, "pointermove", function (e) {
-    if (!drag) return;
-    tx = drag.tx + (e.clientX - drag.x);
-    ty = drag.ty + (e.clientY - drag.y);
-    var d = Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
-    if (d > drag.moved) drag.moved = d;
-    if (drag.moved > 6) suppressClick = true;
-    schedulePaint();
-  });
-  function endDrag(e, canceled) {
-    if (!drag) return;
-    var d = drag, t = d.target;
-    drag = null;
-    wrap.classList.remove("grabbing");
-    cullPins();
-    if (canceled || suppressClick || !t) return;
-    var dist = t.closest ? t.closest(".dist[data-region]") : null;
-    if (dist) selectRegion(dist.dataset.region);
+  function refresh() {
+    measure(); paint(); buildPins(); hideCollidingLabels(); applySelection();
   }
-  on(wrap, "pointerup", function (e) { endDrag(e, false); });
-  on(wrap, "pointercancel", function (e) { endDrag(e, true); });
+
+  /* 시군구 블록을 누르면 그 지역으로 바로 (핀은 별도 버튼) */
+  on(stage, "click", function (e) {
+    var d = e.target.closest ? e.target.closest(".dist[data-region]") : null;
+    if (d) openRegion(d.dataset.region);
+  });
 
   /* ---------- pins ---------- */
-  var clusters = [], selected = "all", rebuildTimer = null;
-
-  function scheduleRebuild() {
-    clearTimeout(rebuildTimer);
-    rebuildTimer = setTimeout(function () {
-      buildPins(); hideCollidingLabels(); applySelection();
-    }, 110);
-  }
+  var selected = "all";
 
   function pinEl(cls, x, y, html, label, aria) {
     var b = document.createElement("button");
@@ -200,45 +122,37 @@
 
   function buildPins() {
     layer.innerHTML = "";
-    var regionMode = (k * z) < 0.52;   // 넓게 보면 지역 핀, 확대하면 현장 핀
     var groups = [];
-
     function pushGroup(g) { groups.push(g); }
 
-    if (regionMode) {
-      DATA.regions.forEach(function (r) {
-        var ps = DATA.projects.filter(function (p) { return p.region === r.id; });
-        var t = r.hq ? "hq" : (ps.length ? "region" : "consult");
-        pushGroup({ type: t, region: r.id, projects: ps, x: r.x, y: r.y, r: r });
-      });
-    } else {
-      var thresh = 44 / (k * z);
-      DATA.regions.forEach(function (r) {
-        var ps = DATA.projects.filter(function (p) { return p.region === r.id; });
-        if (!ps.length) {
-          pushGroup({ type: "consult", region: r.id, projects: [], x: r.x, y: r.y, r: r });
-          return;
-        }
-        var used = new Array(ps.length).fill(false);
-        for (var i = 0; i < ps.length; i++) {
-          if (used[i]) continue;
-          var g = [ps[i]]; used[i] = true;
-          for (var j = i + 1; j < ps.length; j++) {
-            if (used[j]) continue;
-            if (Math.hypot(ps[j].x - ps[i].x, ps[j].y - ps[i].y) < thresh) { g.push(ps[j]); used[j] = true; }
-          }
-          var cx = g.reduce(function (s, o) { return s + o.x; }, 0) / g.length;
-          var cy = g.reduce(function (s, o) { return s + o.y; }, 0) / g.length;
-          pushGroup({ type: "p", region: r.id, projects: g, x: cx, y: cy, r: r });
-        }
-      });
-      pushGroup({ type: "hq", region: "gwangju", projects: [], x: DATA.hq.x, y: DATA.hq.y, r: RMAP.gwangju });
-    }
+    /* 화면에서 핀 동그라미가 서로 닿지 않는 거리. 지도가 작을수록 km 기준으로는 넓어진다. */
+    var thresh = (PIN + 6) / k;   // 이 안에 모인 현장은 한 핀("N곳")으로 묶는다
 
-    // 겹치면 서로 밀어내기
-    var minD = (k * z < 0.55 ? 58 : 50) / (k * z), MAXSHIFT = (k * z < 0.55 ? 110 : 92);
+    DATA.regions.forEach(function (r) {
+      var ps = DATA.projects.filter(function (p) { return p.region === r.id; });
+      if (!ps.length) {
+        pushGroup({ type: "consult", region: r.id, projects: [], x: r.x, y: r.y, r: r });
+        return;
+      }
+      var used = [];
+      for (var i = 0; i < ps.length; i++) {
+        if (used[i]) continue;
+        var g = [ps[i]]; used[i] = true;
+        for (var j = i + 1; j < ps.length; j++) {
+          if (used[j]) continue;
+          if (Math.hypot(ps[j].x - ps[i].x, ps[j].y - ps[i].y) < thresh) { g.push(ps[j]); used[j] = true; }
+        }
+        var cx = g.reduce(function (s, o) { return s + o.x; }, 0) / g.length;
+        var cy = g.reduce(function (s, o) { return s + o.y; }, 0) / g.length;
+        pushGroup({ type: "p", region: r.id, projects: g, x: cx, y: cy, r: r });
+      }
+    });
+    pushGroup({ type: "hq", region: "gwangju", projects: [], x: DATA.hq.x, y: DATA.hq.y, r: RMAP.gwangju });
+
+    /* 겹치면 서로 밀어내기 — 핀이 겹쳐 엉뚱한 걸 누르는 일이 없게 */
+    var minD = (PIN + 12) / k, MAXSHIFT = 52 / k;
     groups.forEach(function (g) { g.ox = g.x; g.oy = g.y; });
-    for (var it = 0; it < 10; it++) {
+    for (var it = 0; it < 40; it++) {
       var moved = false;
       for (var a = 0; a < groups.length; a++) {
         for (var b = a + 1; b < groups.length; b++) {
@@ -259,6 +173,17 @@
       var dx = g.x - g.ox, dy = g.y - g.oy, d = Math.hypot(dx, dy);
       if (d > MAXSHIFT) { g.x = g.ox + dx / d * MAXSHIFT; g.y = g.oy + dy / d * MAXSHIFT; }
     });
+    /* 밀어낸 핀이 지도 밖으로 잘려 나가지 않게 화면 기준으로 잡아 둔다 */
+    var padX = 18, padTop = PIN + 12, padBottom = PIN - 8;
+    groups.forEach(function (g) {
+      var sx = g.x * k + tx, sy = g.y * k + ty;
+      sx = Math.min(Math.max(sx, padX), cw - padX);
+      sy = Math.min(Math.max(sy, padTop), ch - padBottom);
+      g.x = (sx - tx) / k; g.y = (sy - ty) / k;
+    });
+
+    /* 아래쪽 핀이 위에 그려지게 정렬 — 겹칠 때 먼 핀이 앞을 가리지 않도록 */
+    groups.sort(function (a, b) { return a.y - b.y; });
 
     groups.forEach(function (g) {
       var el;
@@ -269,15 +194,12 @@
         el = pinEl("consult", g.x, g.y, "+", g.r.name,
           g.r.name + " — 실측·상담 가능 지역, 출장 안내 보기");
         (function (id) { el.addEventListener("click", function () { openRegion(id); }); })(g.r.id);
-      } else if (g.type === "region" || g.projects.length > 1) {
+      } else if (g.projects.length > 1) {
         var n = g.projects.length;
         el = pinEl("cluster", g.x, g.y, n + "<small>곳</small>",
           g.r.name + " <em>" + n + "</em>", g.r.name + " " + n + "곳 시공 사례 보기");
         (function (id, gg) {
-          el.addEventListener("click", function () {
-            if (regionMode) openRegion(id);
-            else openCluster(gg, RMAP[id]);
-          });
+          el.addEventListener("click", function () { openCluster(gg, RMAP[id]); });
         })(g.region, g.projects);
       } else {
         var p = g.projects[0];
@@ -289,19 +211,40 @@
       el.dataset.regions = g.region;
       layer.appendChild(el);
     });
-    scaleDrawn = 0;            // 새 핀은 다음 paint에서 크기·컬링을 다시 적용
-    paint(false);
   }
 
+  /* 라벨은 다른 핀 동그라미·다른 라벨과 겹치면 숨간다 (지저분한 반쪽 글자 방지)
+     지역·상담·묶음 핀 라벨이 사진 핀 라벨보다 먼저 자리를 잡는다 */
   function hideCollidingLabels() {
-    var boxes = [];
-    $$(".pin-label", layer).forEach(function (l) {
+    var heads = [];
+    $$(".pin-head", layer).forEach(function (h) {
+      var r = h.getBoundingClientRect();
+      heads.push({ el: h, left: r.left - 1, right: r.right + 1, top: r.top - 1, bottom: r.bottom + 1 });
+    });
+    var labels = $$(".pin-label", layer);
+    labels.sort(function (a, b) {
+      var pa = a.parentNode.classList.contains("photo") ? 1 : 0;
+      var pb = b.parentNode.classList.contains("photo") ? 1 : 0;
+      return pa - pb;
+    });
+    labels.forEach(function (l) {
+      var own = l.parentNode.querySelector(".pin-head");
+      var boxes = heads.filter(function (h) { return h.el !== own; });
+      l.classList.remove("hide");
+      l.classList.remove("up");
       var r = l.getBoundingClientRect();
-      var hit = boxes.some(function (b) {
-        return !(r.right < b.left - 4 || r.left > b.right + 4 || r.bottom < b.top - 2 || r.top > b.bottom + 2);
-      });
-      l.classList.toggle("hide", hit);
-      if (!hit) boxes.push(r);
+      if (!hits(r, boxes)) { heads.push(r); return; }
+      /* 아래가 막혔으면 핀 위쪽에 한 번 더 시도 */
+      l.classList.add("up");
+      r = l.getBoundingClientRect();
+      if (!hits(r, boxes)) { heads.push(r); return; }
+      l.classList.remove("up");
+      l.classList.add("hide");
+    });
+  }
+  function hits(r, boxes) {
+    return boxes.some(function (b) {
+      return !(r.right < b.left || r.left > b.right || r.bottom < b.top || r.top > b.bottom);
     });
   }
 
@@ -339,14 +282,14 @@
     }
   }
 
-  /* 지도 블록을 눌러도 그 지역으로 선택 (pointerup에서 처리) */
+  /* 지도는 제자리에 그대로 둔 채, 고른 지역만 진한 에메랄드로 칠하고 정보 카드를 갈아 끼운다 */
 
   function selectRegion(id, silent) {
     selected = id;
     applySelection();
     if (id === "all") {
       riTitle.textContent = "전체 지역";
-      riBadge.textContent = "11개 지역 · 20곳";
+      riBadge.textContent = "10개 지역 · 20곳";
       riBadge.className = "rbadge";
       riSub.innerHTML = "핀을 누르면 그 지역 시공 사례와 <b>출장 안내</b>가 열립니다. 아래 지역 탭으로도 찾을 수 있어요.";
       riCta.textContent = "지역별 사례 보기";
@@ -364,18 +307,13 @@
     riCta.textContent = n > 0 ? "이 지역 사례 " + n + "곳 보기" : "상담 가능 지역 안내";
     riCta.dataset.act = id;
     bubbleText.innerHTML = r.yline;
-    if (!silent) {
-      if (!cw) measure();
-      var nz = Math.max(z, 1.75), s = k * nz;
-      tx = cw / 2 - r.x * s; ty = ch / 2 - r.y * s;
-      z = nz; paint(true); scheduleRebuild();
-    }
   }
 
+  /* 지역 탭 → 그 지역 하이라이트 + 정보 카드 + 사례 모달까지 바로 */
   on("#tabs", "click", function (e) {
     var b = e.target.closest(".rtab"); if (!b) return;
-    if (b.dataset.region === "all") { reset(true); selectRegion("all"); return; }
-    selectRegion(b.dataset.region);
+    if (b.dataset.region === "all") { selectRegion("all"); return; }
+    openRegion(b.dataset.region);
   });
 
   on(riCta, "click", function () {
@@ -573,34 +511,26 @@
     $$(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* ---------- 모바일 하단 퀵바: 지도가 보이는 동안은 내린다 ---------- */
+  var quickbar = $(".quickbar");
+  if (quickbar && wrap && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) { quickbar.classList.toggle("q-hide", en.isIntersecting); });
+    }, { threshold: 0 }).observe(wrap);
+  }
+
   /* ---------- boot ---------- */
   var rt = null;
   window.addEventListener("resize", function () {
     clearTimeout(rt);
-    rt = setTimeout(function () {
-      measure();
-      if (z === 1) { tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2; }
-      paint(true); buildPins(); hideCollidingLabels(); applySelection();
-    }, 160);
+    rt = setTimeout(refresh, 160);
   });
   window.addEventListener("orientationchange", function () {
-    setTimeout(function () { measure(); paint(true); buildPins(); hideCollidingLabels(); }, 260);
+    setTimeout(refresh, 260);
   });
 
-  measure();
-  if (cw < 640) {
-    // 좁은 화면: 서울~이천 축이 한 번에 보이도록 살짝 당겨서 시작
-    z = Math.min(ZMAX, Math.max(1.5, 0.5 / k));
-    var vx = (DATA.view && DATA.view.x) || 300, vy = (DATA.view && DATA.view.y) || 342;
-    tx = cw / 2 - vx * k * z; ty = ch / 2 - vy * k * z;
-  } else {
-    z = 1; tx = (cw - VBW * k) / 2; ty = (ch - VBH * k) / 2;
-  }
-  paint(true);
-  buildPins();
-  applySelection();
+  refresh();
   selectRegion("all", true);
-  hideCollidingLabels();
   /* 웹폰트·이미지로 높이가 바뀌면 한 번 더 맞춘다 */
-  setTimeout(function () { measure(); paint(true); hideCollidingLabels(); }, 1200);
+  setTimeout(function () { measure(); paint(); hideCollidingLabels(); }, 1200);
 })();
