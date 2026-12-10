@@ -25,6 +25,20 @@
   });
   scrim.addEventListener("click", closeDrawer);
 
+  /* ---------- 요미 가이드 영상 ---------- */
+  var guideVideo = $(".guide-video");
+  if (guideVideo) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      guideVideo.removeAttribute("autoplay");
+      try { guideVideo.pause(); } catch (err) {}
+      guideVideo.setAttribute("aria-label", "디자인림 홍보대사 요미가 3D 시공지도를 가리키는 모습");
+    } else {
+      var playTry = guideVideo.play();
+      if (playTry && playTry.catch) playTry.catch(function () {});
+    }
+  }
+
   /* ---------- map view ---------- */
   var wrap = $("#mapwrap"), stage = $("#stage"), layer = $("#pinlayer");
   var VBW = 1000, VBH = 610, ZMIN = 1, ZMAX = 3;
