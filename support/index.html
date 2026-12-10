@@ -164,7 +164,7 @@
   .btn-line:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 10px 24px rgba(89,192,192,.18)}
 
   /* ---------- result ---------- */
-  .res{position:relative;z-index:1;padding:6px 0 clamp(30px,5vw,48px);animation:resIn .5s var(--ease)}
+  .res{position:relative;z-index:1;padding:clamp(14px,2.4vw,24px) 0 clamp(30px,5vw,48px);animation:resIn .5s var(--ease)}
   @keyframes resIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   .res-head{background:var(--emerald);color:#fff;border-radius:calc(var(--r) + 6px);padding:clamp(20px,3.4vw,32px);
     position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
@@ -1137,6 +1137,8 @@
 
     quiz.hidden = true;
     result.hidden = false;
+    var heroEl = document.querySelector(".hero");
+    if (heroEl) heroEl.hidden = true;
     updateURL();
     var top = result.getBoundingClientRect().top + window.pageYOffset - 70;
     window.scrollTo({top: top, behavior: "smooth"});
@@ -1192,6 +1194,8 @@
     document.querySelectorAll(".opt").forEach(function(o){ o.classList.remove("sel"); });
     result.hidden = true;
     quiz.hidden = false;
+    var heroEl = document.querySelector(".hero");
+    if (heroEl) heroEl.hidden = false;
     showStep(1);
     try { history.replaceState(null, "", location.pathname); } catch(e){}
     var top = quiz.getBoundingClientRect().top + window.pageYOffset - 70;
