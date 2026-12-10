@@ -101,6 +101,11 @@ body.lock .prog{opacity:0;}
 .nav-links a:hover{background:rgba(255,255,255,.85);color:var(--ink);}
 .nav-links a.on{color:var(--mint-dark);}
 .nav-links a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:var(--mint);}
+.nav-area .na-short{display:none;}
+@media (max-width:1360px){
+  .nav-area .na-long{display:none;}
+  .nav-area .na-short{display:inline;}
+}
 .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px;}
 .nav-tel{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--muted);
   padding:9px 12px;border-radius:999px;transition:.2s;}
@@ -355,6 +360,9 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .grid-foot{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
   border-top:1px dashed #DED7C7;padding-top:24px;}
 .grid-foot p{font-size:13.5px;color:var(--muted);}
+.gf-acts{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-mint-out{background:var(--mint-soft);border:1.5px solid #B7E3DF;color:#175E5E;}
+.btn-mint-out:hover{background:#D6F0EE;border-color:var(--mint);transform:translateY(-2px);}
 
 /* ---------- process ---------- */
 .process{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -924,6 +932,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#portfolio" data-nav>포트폴리오</a>
+      <a href="/area/" class="nav-area">🗺️ <span class="na-long">시공 지도</span><span class="na-short">지도</span></a>
       <a href="#process" data-nav>진행 프로세스</a>
       <a href="#promise" data-nav>강점</a>
       <a href="/partial/" class="nav-partial-link">🔨 부분공사 계산기</a>
@@ -951,6 +960,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <a class="d-link" href="#portfolio">포트폴리오 <span>PORTFOLIO</span></a>
+  <a class="d-link" href="/area/">🗺️ 시공 지도 <span>AREA MAP</span></a>
   <a class="d-link" href="#process">진행 프로세스 <span>PROCESS</span></a>
   <a class="d-link" href="#promise">강점 <span>STRENGTH</span></a>
   <a class="d-link" href="/partial/">🔨 부분공사 계산기 <span>PARTIAL</span></a>
@@ -1472,7 +1482,10 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
     <div class="grid-foot reveal">
       <p>사진은 모두 실제 시공 현장 기록입니다. 같은 업종·평수 상담 때 더 자세히 보여드립니다.</p>
-      <a href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener" class="btn btn-line">인스타그램에서 더 보기</a>
+      <div class="gf-acts">
+        <a href="/area/" class="btn btn-mint-out">🗺️ 지역별 시공 지도</a>
+        <a href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener" class="btn btn-line">인스타그램에서 더 보기</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1593,6 +1606,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <h4>MENU</h4>
         <ul>
           <li><a href="#portfolio">포트폴리오</a></li>
+          <li><a href="/area/">🗺️ 시공 지도</a></li>
           <li><a href="#process">진행 프로세스</a></li>
           <li><a href="#promise">강점</a></li>
           <li><a href="/quote/">30초 간이 견적</a></li>
