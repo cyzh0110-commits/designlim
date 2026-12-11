@@ -154,6 +154,13 @@
       box.className = 'dl-brackets';
       box.setAttribute('aria-hidden', 'true');
       for (var k = 0; k < 4; k++) box.appendChild(doc.createElement('i'));
+
+      /* 알약형·원형은 네 모서리가 없으니 얇은 헤어라인 링으로 */
+      var radius = parseFloat(cs.borderTopLeftRadius) || 0;
+      if (radius > 0 && radius > Math.min(28, r.height * 0.32) && r.height < 120) {
+        box.className = 'dl-brackets is-ring';
+      }
+
       el.appendChild(box);
       el.__dlBrack = box;
       el.classList.add('dl-bracks');

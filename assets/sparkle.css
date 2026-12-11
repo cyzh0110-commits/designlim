@@ -170,6 +170,22 @@
   border-right-width:1px; border-bottom-width:1px;
   transform:translate3d(-3px,-3px,0);
 }
+/* 알약형·원형 버튼은 모서리가 없으니 1px 헤어라인 링으로 */
+.dl-brackets.is-ring{
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(205,178,118,0);
+  transition:box-shadow .34s cubic-bezier(.22,1,.36,1);
+}
+.dl-brackets.is-ring i{display:none;}
+.dl-bracks:hover > .dl-brackets.is-ring,
+.dl-bracks:focus-visible > .dl-brackets.is-ring,
+.dl-bracks.is-lit > .dl-brackets.is-ring{
+  box-shadow:inset 0 0 0 1px rgba(205,178,118,.42);
+}
+.dl-bracks:active > .dl-brackets.is-ring{
+  box-shadow:inset 0 0 0 1px rgba(89,192,192,.46);
+}
+
 /* 호버·포커스·터치 순간 : 안쪽으로 조여들며 나타난다 */
 .dl-bracks:hover > .dl-brackets i,
 .dl-bracks:focus-visible > .dl-brackets i,
