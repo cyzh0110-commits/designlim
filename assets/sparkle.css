@@ -1,182 +1,203 @@
 /* =====================================================================
-   디자인림 DESIGN LIM · 광학 인터랙션 (assets/sparkle.css)
+   디자인림 DESIGN LIM · 도면 정밀 인터랙션 (assets/sparkle.css)
    ---------------------------------------------------------------
-   방향: Apple · 하이엔드 건축 스튜디오 · 럭셔리 브랜드의 절제된 빛.
-   · 별 / 점 / 가루 / 원형 테두리 = 없음
-   · 클릭 = 테두리 없는 가우시안 빛 번짐(soft specular ripple)
-   · 버튼·카드·모달 = 유리 표면을 스치는 얇은 반사광(sheen)
-   · 배경 = 거의 느껴질 듯 말 듯 숨 쉬는 웜 스튜디오 광원
-   성능: transform / opacity 위주, 정지 상태에서는 페인트 없음
-   접근성: prefers-reduced-motion: reduce 에서는 광원·반사광 정지
-   어떤 효과도 클릭·입력·스크롤을 가로채지 않는다 (pointer-events:none)
+   컨셉 : Architectural Blueprint Precision (건축 도면 정밀 터치)
+   · 별 / 입자 / 가루 / 안개 리플 / 광택 띠 / 오로라 = 전혀 없음
+   · 클릭 = 0.5~1px 극세사 십자선 + 좌표 라벨 + 청록 1점 (0.55초)
+   · 버튼·카드·닫기(X) = 네 모서리 1px 도면 크롭 브래킷 + 묵직한 눌림
+   · pointer-events:none — 클릭·입력·모달을 절대 방해하지 않는다
+   · 배경·레이아웃은 기존 밝은 스튜디오 톤 그대로 (아무것도 얹지 않음)
    ===================================================================== */
 
-/* ---------- 클릭 : 부드러운 가우시안 빛 번짐 ---------- */
-.dl-ripple{
+/* ---------- 십자선 (클릭/터치 지점) ---------- */
+.dl-crosshair{
   position:fixed;
   left:0; top:0;
-  width:158px; height:158px;
-  margin:-79px 0 0 -79px;
-  border-radius:50%;
-  border:0;
+  width:0; height:0;
+  margin:0; padding:0;
   pointer-events:none !important;
   z-index:2147480000;
-  background:radial-gradient(circle,
-    rgba(255,252,244,.62) 0%,
-    rgba(248,236,210,.40) 22%,
-    rgba(232,203,140,.20) 42%,
-    rgba(230,201,122,.07) 60%,
-    rgba(230,201,122,0) 76%);
-  transform:scale(.34);
+  animation:dlChOut 560ms cubic-bezier(.22,1,.36,1) forwards;
+}
+.dl-crosshair i,
+.dl-crosshair b,
+.dl-crosshair em{
+  position:absolute;
+  display:block;
+  margin:0; padding:0;
+  border:0;
+}
+/* 가로 헤어라인 */
+.dl-crosshair .h{
+  left:-34px; top:0;
+  width:68px; height:1px;
+  background:linear-gradient(90deg,
+    rgba(41,41,41,0) 0%,
+    rgba(41,41,41,.16) 18%,
+    rgba(41,41,41,.24) 50%,
+    rgba(41,41,41,.16) 82%,
+    rgba(41,41,41,0) 100%);
+  transform:scaleX(.02);
+  transform-origin:50% 50%;
+  animation:dlChDrawX 560ms cubic-bezier(.2,.9,.24,1) forwards;
+}
+/* 세로 헤어라인 */
+.dl-crosshair .v{
+  left:0; top:-34px;
+  width:1px; height:68px;
+  background:linear-gradient(180deg,
+    rgba(41,41,41,0) 0%,
+    rgba(41,41,41,.16) 18%,
+    rgba(41,41,41,.24) 50%,
+    rgba(41,41,41,.16) 82%,
+    rgba(41,41,41,0) 100%);
+  transform:scaleY(.02);
+  transform-origin:50% 50%;
+  animation:dlChDrawY 560ms cubic-bezier(.2,.9,.24,1) forwards;
+}
+/* 중심 3px 청록 점 */
+.dl-crosshair .d{
+  left:-1.5px; top:-1.5px;
+  width:3px; height:3px;
+  border-radius:50%;
+  background:#59C0C0;
   opacity:.92;
-  animation:dlRipple 760ms cubic-bezier(.16,.72,.24,1) forwards;
-  will-change:transform,opacity;
-  contain:layout style;
 }
-.dl-ripple.is-bright{
-  width:214px; height:214px;
-  margin:-107px 0 0 -107px;
-  background:radial-gradient(circle,
-    rgba(255,253,247,.72) 0%,
-    rgba(250,240,216,.46) 22%,
-    rgba(232,203,140,.24) 42%,
-    rgba(230,201,122,.08) 62%,
-    rgba(230,201,122,0) 78%);
-  animation-duration:880ms;
+/* 좌표 라벨 (모노스페이스 9px) */
+.dl-crosshair .t{
+  left:15px; top:-21px;
+  font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  font-size:9px;
+  font-style:normal;
+  line-height:1;
+  letter-spacing:.09em;
+  font-variant-numeric:tabular-nums;
+  color:rgba(41,41,41,.45);
+  white-space:nowrap;
+  transform:translate3d(-2px,2px,0);
+  opacity:0;
+  animation:dlChLabel 560ms cubic-bezier(.22,1,.36,1) forwards;
 }
-@keyframes dlRipple{
-  0%   {transform:scale(.30); opacity:.9}
-  40%  {opacity:.62}
-  72%  {opacity:.24}
-  100% {transform:scale(1.22); opacity:0}
+/* 화면 오른쪽 끝 : 라벨을 십자선 왼쪽으로 */
+.dl-crosshair.is-flip .t{left:auto; right:15px; text-align:right;}
+/* 화면 위쪽 끝 : 라벨을 십자선 아래로 */
+.dl-crosshair.is-below .t{top:13px;}
+
+/* 어두운 배경 위에서는 백금 헤어라인 */
+.dl-crosshair.is-dark .h{
+  background:linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.30) 18%,
+    rgba(255,255,255,.44) 50%,
+    rgba(255,255,255,.30) 82%,
+    rgba(255,255,255,0) 100%);
+}
+.dl-crosshair.is-dark .v{
+  background:linear-gradient(180deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.30) 18%,
+    rgba(255,255,255,.44) 50%,
+    rgba(255,255,255,.30) 82%,
+    rgba(255,255,255,0) 100%);
+}
+.dl-crosshair.is-dark .t{color:rgba(255,255,255,.58);}
+
+@keyframes dlChOut{
+  0%{opacity:0}
+  7%{opacity:1}
+  64%{opacity:1}
+  100%{opacity:0}
+}
+@keyframes dlChDrawX{
+  0%{transform:scaleX(.03)}
+  26%{transform:scaleX(1)}
+  100%{transform:scaleX(1)}
+}
+@keyframes dlChDrawY{
+  0%{transform:scaleY(.03)}
+  26%{transform:scaleY(1)}
+  100%{transform:scaleY(1)}
+}
+@keyframes dlChLabel{
+  0%{opacity:0; transform:translate3d(-2px,2px,0)}
+  16%{opacity:1; transform:translate3d(0,0,0)}
+  66%{opacity:1; transform:translate3d(0,0,0)}
+  100%{opacity:0; transform:translate3d(0,-1px,0)}
 }
 
-/* ---------- 유리 표면 반사광 (카드·버튼·모달) ---------- */
-.dl-wane{
+/* 레티나에서는 0.75px 헤어라인 */
+@media (min-resolution:2dppx){
+  .dl-crosshair .h{height:.75px;}
+  .dl-crosshair .v{width:.75px;}
+}
+
+/* ---------- 네 모서리 크롭 브래킷 ---------- */
+.dl-brackets{
   position:absolute;
   inset:0;
   display:block;
-  border-radius:inherit;
-  overflow:hidden;
   pointer-events:none !important;
-  z-index:3;
-  opacity:1;
+  z-index:4;
 }
-/* 주기적으로 아주 느리게 스치는 반사광 */
-.dl-wane::before{
-  content:"";
-  position:absolute;
-  top:-60%; bottom:-60%; left:-24%; width:22%;
-  background:linear-gradient(100deg,
-    rgba(255,255,255,0) 0%,
-    rgba(255,255,255,.10) 34%,
-    rgba(255,251,240,.16) 52%,
-    rgba(255,255,255,.10) 70%,
-    rgba(255,255,255,0) 100%);
-  transform:translate3d(-240%,0,0) skewX(-20deg);
-  animation:dlSheen 12.5s cubic-bezier(.44,0,.28,1) infinite;
-  animation-delay:var(--dl-wn,0s);
-  will-change:transform;
-}
-/* 호버하면 한 번 더, 조금 빠르게 */
-.dl-wane::after{
-  content:"";
-  position:absolute;
-  top:-60%; bottom:-60%; left:-24%; width:26%;
-  background:linear-gradient(100deg,
-    rgba(255,255,255,0) 0%,
-    rgba(255,255,255,.13) 42%,
-    rgba(255,253,246,.20) 54%,
-    rgba(255,255,255,0) 100%);
-  transform:translate3d(-260%,0,0) skewX(-20deg);
-  opacity:0;
-}
-:where(.dl-sheen-host):hover > .dl-wane::after{
-  animation:dlSheenHover 1.05s cubic-bezier(.3,0,.2,1);
-}
-@keyframes dlSheen{
-  0%,86%   {transform:translate3d(-240%,0,0) skewX(-20deg)}
-  96%,100% {transform:translate3d(560%,0,0) skewX(-20deg)}
-}
-@keyframes dlSheenHover{
-  0%   {transform:translate3d(-260%,0,0) skewX(-20deg); opacity:0}
-  12%  {opacity:1}
-  100% {transform:translate3d(520%,0,0) skewX(-20deg); opacity:0}
-}
-
-/* ---------- 촉감 : 눌림 + 그림자 깊이 ---------- */
-.dl-press{
-  transition:transform .18s cubic-bezier(.22,1,.36,1),
-             box-shadow .24s cubic-bezier(.22,1,.36,1),
-             filter .18s ease;
-}
-.dl-press:active{
-  transform:scale(.982);
-  box-shadow:inset 0 1px 2px rgba(30,28,24,.06);
-  filter:brightness(.995);
-}
-
-/* ---------- 배경 : 숨 쉬는 웜 스튜디오 광원 ---------- */
-.dl-ambient{
-  position:absolute;
-  left:0; top:0; width:100%;
-  height:900px;                   /* JS가 뷰포트에 맞춰 조정 */
-  margin:0; padding:0;
-  overflow:hidden;
-  pointer-events:none !important;
-  z-index:2;
-}
-.dl-ambient i{
+.dl-brackets i{
   position:absolute;
   display:block;
-  border-radius:50%;
-  filter:blur(64px);
-  will-change:transform,opacity;
+  width:9px; height:9px;
+  border:0 solid rgba(205,178,118,.45);
+  opacity:0;
+  transition:opacity .32s ease,
+             transform .52s cubic-bezier(.22,1,.36,1),
+             border-color .32s ease;
+  will-change:opacity,transform;
 }
-/* 샴페인 — 오른쪽 위 */
-.dl-ambient i:nth-child(1){
-  width:62vmax; height:62vmax; right:-24vmax; top:-30vmax;
-  background:radial-gradient(circle,
-    rgba(230,201,122,.115) 0%,
-    rgba(230,201,122,.045) 46%,
-    rgba(230,201,122,0) 74%);
-  animation:dlBreathA 38s cubic-bezier(.37,0,.63,1) infinite alternate;
+.dl-brackets i:nth-child(1){
+  left:6px; top:6px;
+  border-left-width:1px; border-top-width:1px;
+  transform:translate3d(3px,3px,0);
 }
-/* 웜 뉴트럴 — 왼쪽 위 */
-.dl-ambient i:nth-child(2){
-  width:54vmax; height:54vmax; left:-22vmax; top:-26vmax;
-  background:radial-gradient(circle,
-    rgba(120,205,205,.075) 0%,
-    rgba(120,205,205,.03) 48%,
-    rgba(120,205,205,0) 76%);
-  animation:dlBreathB 46s cubic-bezier(.37,0,.63,1) infinite alternate;
+.dl-brackets i:nth-child(2){
+  right:6px; top:6px;
+  border-right-width:1px; border-top-width:1px;
+  transform:translate3d(-3px,3px,0);
 }
-/* 아주 옅은 티파니 — 화면 아래쪽 끝 */
-.dl-ambient i:nth-child(3){
-  width:46vmax; height:46vmax; right:6vmax; bottom:-26vmax;
-  background:radial-gradient(circle,
-    rgba(214,198,168,.10) 0%,
-    rgba(214,198,168,.04) 50%,
-    rgba(214,198,168,0) 78%);
-  animation:dlBreathC 52s cubic-bezier(.37,0,.63,1) infinite alternate;
+.dl-brackets i:nth-child(3){
+  left:6px; bottom:6px;
+  border-left-width:1px; border-bottom-width:1px;
+  transform:translate3d(3px,-3px,0);
 }
-@keyframes dlBreathA{
-  from{transform:translate3d(0,0,0) scale(1);      opacity:.75}
-  to  {transform:translate3d(-3vmax,2.5vmax,0) scale(1.08); opacity:1}
+.dl-brackets i:nth-child(4){
+  right:6px; bottom:6px;
+  border-right-width:1px; border-bottom-width:1px;
+  transform:translate3d(-3px,-3px,0);
 }
-@keyframes dlBreathB{
-  from{transform:translate3d(0,0,0) scale(1.05);   opacity:.85}
-  to  {transform:translate3d(3vmax,3vmax,0) scale(.97);   opacity:.6}
+/* 호버·포커스·터치 순간 : 안쪽으로 조여들며 나타난다 */
+.dl-bracks:hover > .dl-brackets i,
+.dl-bracks:focus-visible > .dl-brackets i,
+.dl-bracks.is-lit > .dl-brackets i{
+  opacity:1;
+  transform:translate3d(0,0,0);
 }
-@keyframes dlBreathC{
-  from{transform:translate3d(0,0,0) scale(.98);    opacity:.5}
-  to  {transform:translate3d(-2vmax,-2vmax,0) scale(1.06); opacity:.85}
+.dl-bracks:active > .dl-brackets i{
+  border-color:rgba(89,192,192,.50);
 }
 
-/* ---------- 접근성: 모션 최소화 ---------- */
+/* ---------- 묵직한 마이크로 눌림 ---------- */
+.dl-press{
+  transition:transform .24s cubic-bezier(.22,1,.36,1),
+             box-shadow .28s cubic-bezier(.22,1,.36,1);
+}
+.dl-press:active{
+  transform:scale(.985);
+  box-shadow:inset 0 1px 1px rgba(24,22,18,.06);
+}
+
+/* ---------- 접근성 : 모션 최소화 ---------- */
 @media (prefers-reduced-motion: reduce){
-  .dl-ambient i{animation:none !important;}
-  .dl-wane{display:none !important;}
-  .dl-ripple{animation-duration:220ms;}
+  .dl-crosshair{animation-duration:240ms;}
+  .dl-crosshair .h,
+  .dl-crosshair .v{animation:none; transform:none;}
+  .dl-crosshair .t{animation-duration:240ms;}
+  .dl-brackets i{transition:opacity .12s ease;}
+  .dl-press{transition:none;}
   .dl-press:active{transform:none;}
 }
