@@ -295,8 +295,20 @@
   }
   .item-name{margin:0;font-size:14px;font-weight:700;line-height:1.4;}
   .item-why{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);}
-  .item-go{color:var(--mint-dark);font-weight:800;font-size:13px;margin-top:2px;}
+  .item-go{
+    display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+    font-size:11px;font-weight:800;letter-spacing:.01em;
+    color:var(--mint-dark);background:var(--mint-soft);border:1px solid var(--mint-line);
+    border-radius:999px;padding:4px 8px;margin-top:1px;
+  }
   a.item:hover .item-name{color:var(--mint-dark);}
+  a.item:hover .item-go{background:var(--mint-dark);border-color:var(--mint-dark);color:#fff;}
+  .affiliate-note{
+    margin:22px 0 0;padding:12px 14px;border-radius:12px;
+    background:#F7F5EF;border:1px solid var(--line);
+    font-size:11px;line-height:1.65;color:var(--muted);
+    word-break:keep-all;overflow-wrap:break-word;
+  }
 
   .share-box{display:flex;flex-direction:column;gap:12px;}
   .card-frame{
@@ -466,7 +478,7 @@
     <div class="block">
       <div class="block-h"><h3>이 무드에 찰떡인 조명·소품 3</h3></div>
       <ul class="items" id="items"></ul>
-      <p class="tiny" id="itemsNote" hidden>추천 아이템은 제휴 링크로 연결될 수 있어요.</p>
+      <p class="tiny" id="itemsNote" hidden>‘제품 보기’가 붙은 아이템은 쿠팡 제휴 링크로 연결돼요.</p>
     </div>
 
     <div class="block">
@@ -496,6 +508,8 @@
       </span>
       <span class="cta-arrow">→</span>
     </a>
+
+    <p class="affiliate-note" id="affiliateNote">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 
     <p class="foot">
       <a class="foot-brand" href="/" aria-label="디자인림 DESIGN LIM 홈으로"><img src="designlim-logo-color.png" alt="DESIGN LIM" width="640" height="133"></a>
@@ -535,7 +549,7 @@
         {hex:'#3D3A34', name:'딥 차콜'}
       ],
       items:[
-        {cat:'조명', name:'오크 우드 펜던트', reason:'2700K 낮은 색온도가 원목 결을 부드럽게 감싸줘요.'},
+        {cat:'조명', name:'오크 우드 펜던트', reason:'2700K 낮은 색온도가 원목 결을 부드럽게 감싸줘요.', link:'https://link.coupang.com/a/joFVDkSz0K'},
         {cat:'패브릭', name:'린넨 커튼', reason:'빛을 한 번 걸러내 여백에 질감을 만들어줘요.'},
         {cat:'가구', name:'낮은 원목 사이드 테이블', reason:'시선을 낮춰 천장을 더 높고 넓게 느끼게 해요.'}
       ],
@@ -556,7 +570,7 @@
         {hex:'#A98F7B', name:'모카 토프'}
       ],
       items:[
-        {cat:'조명', name:'글라스 버블 펜던트', reason:'둥근 유리구가 부드러운 빛을 흩뿌려 곡선의 분위기를 살려요.'},
+        {cat:'조명', name:'글라스 버블 펜던트', reason:'둥근 유리구가 부드러운 빛을 흩뿌려 곡선의 분위기를 살려요.', link:'https://link.coupang.com/a/joFXvjbRts'},
         {cat:'소품', name:'아치형 전신 거울', reason:'아치 라인이 공간의 각을 부드럽게 풀어줘요.'},
         {cat:'패브릭', name:'벨벳 쿠션·스툴', reason:'보들한 질감 하나로 라운지 느낌이 완성돼요.'}
       ],
@@ -577,7 +591,7 @@
         {hex:'#C98B4B', name:'브론즈 앰버'}
       ],
       items:[
-        {cat:'조명', name:'메탈 트랙 조명', reason:'각도를 좁혀 그림자를 만들면 벽면이 전시처럼 보여요.'},
+        {cat:'조명', name:'메탈 트랙 조명', reason:'각도를 좁혀 그림자를 만들면 벽면이 전시처럼 보여요.', link:'https://link.coupang.com/a/joFY9Dgo0W'},
         {cat:'가구', name:'블랙 스틸 오픈 선반', reason:'가볍게 떠 있는 선반이 거친 벽과 대비를 이뤄요.'},
         {cat:'가구', name:'메탈 바 스툴', reason:'차가운 소재가 공간의 톤을 또렷하게 잡아줘요.'}
       ],
@@ -600,7 +614,7 @@
       items:[
         {cat:'조명', name:'화이트 펜던트 + 민트 오브제', reason:'빛은 무채색으로 두고 포인트만 민트로 맞춰요.'},
         {cat:'가구', name:'클리어 아크릴 체어', reason:'투명한 소재가 좁은 공간을 답답하지 않게 해요.'},
-        {cat:'수납', name:'스틸 와이어 선반', reason:'선만 남는 수납이라 화이트 벽이 깔끔하게 유지돼요.'}
+        {cat:'수납', name:'스틸 와이어 선반', reason:'선만 남는 수납이라 화이트 벽이 깔끔하게 유지돼요.', link:'https://link.coupang.com/a/joGw1KPhXU'}
       ],
       cardQuote:'맑고 또렷한, 일하기 좋은 공간'
     },
@@ -619,7 +633,7 @@
         {hex:'#FFD79A', name:'앰버 라이트'}
       ],
       items:[
-        {cat:'조명', name:'앰버 무드등', reason:'주광색에 가까운 따뜻한 빛이 흙빛 벽을 살려요.'},
+        {cat:'조명', name:'앰버 무드등', reason:'주광색에 가까운 따뜻한 빛이 흙빛 벽을 살려요.', link:'https://link.coupang.com/a/joF1QrQhtk'},
         {cat:'소품', name:'테라코타 화분', reason:'벽·바닥과 같은 계열이라 자연스럽게 이어져요.'},
         {cat:'조명', name:'라탄 펜던트', reason:'갓을 통과한 빛이 테이블 위에 결을 남겨요.'}
       ],
@@ -640,7 +654,7 @@
         {hex:'#222222', name:'잉크 블랙'}
       ],
       items:[
-        {cat:'조명', name:'레일 스포트라이트', reason:'한 점만 밝혀도 진열과 여백이 동시에 살아나요.'},
+        {cat:'조명', name:'레일 스포트라이트', reason:'한 점만 밝혀도 진열과 여백이 동시에 살아나요.', link:'https://link.coupang.com/a/joF3w9KXPE'},
         {cat:'소품', name:'무광 플린스·큐빅', reason:'낮은 받침이 물건을 작품처럼 보이게 해요.'},
         {cat:'소품', name:'프레임리스 아트 포스터', reason:'테두리 없는 면이 벽과 이어져 선이 깔끔해요.'}
       ],
@@ -662,7 +676,7 @@
       ],
       items:[
         {cat:'플랜트', name:'대형 화분 (몬스테라·올리브)', reason:'키 큰 식물 하나가 공간의 중심을 잡아줘요.'},
-        {cat:'조명', name:'라탄 펜던트', reason:'자연 소재 갓이 햇살과 같은 결의 빛을 만들어요.'},
+        {cat:'조명', name:'라탄 펜던트', reason:'자연 소재 갓이 햇살과 같은 결의 빛을 만들어요.', link:'https://link.coupang.com/a/joGzls1JDw'},
         {cat:'패브릭', name:'워시드 코튼 러그', reason:'바닥의 온도를 올려 맨발이 편한 공간이 돼요.'}
       ],
       cardQuote:'숨 쉬는 공간, 햇살 드는 자리'
@@ -682,7 +696,7 @@
         {hex:'#F2B705', name:'머스터드'}
       ],
       items:[
-        {cat:'조명', name:'컬러 팝 테이블 램프', reason:'작은 조명 하나가 포인트 컬러를 만들기 가장 쉬워요.'},
+        {cat:'조명', name:'컬러 팝 테이블 램프', reason:'작은 조명 하나가 포인트 컬러를 만들기 가장 쉬워요.', link:'https://link.coupang.com/a/joF5BJb5Fs'},
         {cat:'패브릭', name:'체크 패브릭 러그', reason:'패턴이 바닥에 리듬을 만들어 공간이 심심하지 않아요.'},
         {cat:'소품', name:'빈티지 포스터·네온 사인', reason:'벽 한 면이 사진 찍고 싶은 배경이 돼요.'}
       ],
@@ -932,9 +946,9 @@
         '<span class="item-cat">' + it.cat + '</span>' +
         '<span><span class="item-name" style="display:block">' + it.name + '</span>' +
         '<span class="item-why" style="display:block">' + it.reason + '</span></span>' +
-        (it.link ? '<span class="item-go">→</span>' : '');
+        (it.link ? '<span class="item-go">제품 보기 ↗</span>' : '');
       if (it.link){
-        return '<li><a class="item" href="' + it.link + '" target="_blank" rel="noopener sponsored">' + inner + '</a></li>';
+        return '<li><a class="item" href="' + it.link + '" target="_blank" rel="noopener noreferrer sponsored">' + inner + '</a></li>';
       }
       return '<li><div class="item">' + inner + '</div></li>';
     }).join('');
