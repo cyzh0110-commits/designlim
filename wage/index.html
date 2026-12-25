@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 최저임금·주휴수당 계산기 (시급 10,700원) | 디자인림 DESIGN LIM</title>
+<meta name="description" content="2027년 최저임금은 시간급 10,700원. 시급과 하루 근무시간, 주 근무일수만 넣으면 주휴수당과 예상 주급·월급, 2026년 대비 사장님 인건비 인상분까지 바로 계산합니다.">
+<meta name="theme-color" content="#FAF8F2">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://designlim.shop/wage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="디자인림 DESIGN LIM">
+<meta property="og:title" content="2027 최저임금·주휴수당 계산기 (시급 10,700원) | 디자인림 DESIGN LIM">
+<meta property="og:description" content="2027년 최저임금은 시간급 10,700원. 시급과 하루 근무시간, 주 근무일수만 넣으면 주휴수당과 예상 주급·월급, 2026년 대비 사장님 인건비 인상분까지 바로 계산합니다.">
+<meta property="og:image" content="https://designlim.shop/assets/og-designlim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://designlim.shop/wage/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 최저임금·주휴수당 계산기 (시급 10,700원) | 디자인림 DESIGN LIM">
+<meta name="twitter:description" content="2027년 최저임금은 시간급 10,700원. 시급과 하루 근무시간, 주 근무일수만 넣으면 주휴수당과 예상 주급·월급, 2026년 대비 사장님 인건비 인상분까지 바로 계산합니다.">
+<meta name="twitter:image" content="https://designlim.shop/assets/og-designlim.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/guide/guide.css?20261225b">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7842950686182627" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://designlim.shop/wage/#app",
+      "name": "2027 최저임금·주휴수당 계산기",
+      "url": "https://designlim.shop/wage/",
+      "description": "2027년 최저임금은 시간급 10,700원. 시급과 하루 근무시간, 주 근무일수만 넣으면 주휴수당과 예상 주급·월급, 2026년 대비 사장님 인건비 인상분까지 바로 계산합니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://designlim.shop/#business",
+        "name": "디자인림",
+        "alternateName": "DESIGN LIM",
+        "url": "https://designlim.shop/",
+        "logo": "https://designlim.shop/quote/designlim-logo.png",
+        "telephone": "+82-10-3033-0629"
+      },
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://designlim.shop/wage/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 최저임금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시간급 10,700원입니다. 주 40시간(월 209시간) 기준 월 환산액은 2,236,300원이고, 2026년 10,320원보다 380원(3.7%) 올랐습니다. 2027년 1월 1일부터 12월 31일까지 모든 사업장에 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주휴수당은 언제 발생하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "4주 평균 1주 소정근로시간이 15시간 이상이고 소정근로일을 개근한 주에 발생합니다. 근무일수가 5일이 아니어도 15시간 이상이면 대상이고, 4인 이하 사업장에도 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주휴수당은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 40시간 미만은 (1주 소정근로시간 ÷ 40) × 8 × 시급, 주 40시간 이상은 8 × 시급입니다. 시급 10,700원에 주 20시간이면 (20÷40)×8×10,700으로 42,800원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만이면 주휴수당이 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 4주 평균 1주 소정근로시간이 15시간 미만이면 근로기준법 제55조가 적용되지 않아 주휴수당이 발생하지 않습니다. 일한 시간만큼의 시급은 받아야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주휴수당을 못 받는 경우는 또 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소정근로일에 결근한 주에는 주휴수당이 발생하지 않습니다. 지각·조퇴·휴가는 결근으로 보지 않는다는 것이 고용노동부 행정해석입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "209시간 기준과 4.345주 기준은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "209시간은 주 40시간 근무자의 월 환산 기준시간((40+8)×4.345주≈208.57시간)을 209시간으로 잡은 관행 기준이고, 주 40시간 미만은 같은 비율로 환산합니다. 4.345주 기준은 주급에 365÷7÷12를 곱하는 방식입니다. 월급제는 209시간, 시급제는 4.345주 기준을 많이 씁니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주 40시간을 넘으면 주휴수당도 늘어나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주휴수당은 8시간 × 시급이 상한이라 주 40시간을 넘어도 늘지 않습니다. 대신 40시간 초과분은 연장근로로 통상 시급의 1.5배 가산수당을 따로 지급해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년에 사장님 인건비는 얼마나 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주 40시간 직원 기준 월 환산액이 2,156,880원에서 2,236,300원으로 월 79,420원(연 953,040원) 오릅니다. 4대보험 사업주 부담을 약 10~11%로 잡으면 월 8만 7천 원 안팎, 연 104만 원 안팎을 더 부담하게 됩니다. 산재보험 요율은 업종별로 다릅니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://designlim.shop/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "실무 가이드",
+          "item": "https://designlim.shop/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2027 최저임금·주휴수당 계산기",
+          "item": "https://designlim.shop/wage/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="g-header">
+  <div class="g-head-in">
+    <a class="g-brand" href="/" aria-label="디자인림 홈으로"><img src="/quote/designlim-logo.png" alt="DESIGN LIM" width="150" height="30"></a>
+    <nav class="g-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a><a href="/guide/">실무 가이드</a><a href="/quote/">간이 견적</a><a href="/partial/">부분공사</a><a href="/sign/">간판 문의</a><a href="/support/">지원금</a><a href="/wage/" class="on" aria-current="page">최저임금</a><a href="/mood/">무드 테스트</a>
+    </nav>
+    <a class="g-cta mint" href="/quote/">📐 <span class="long">30초 </span>간이 견적</a>
+  </div>
+</header>
+<main class="g-main wide w-main">
+  <nav class="g-crumb" aria-label="위치"><a href="/">홈</a> › <a href="/guide/">실무 가이드</a> › <span>2027 최저임금·주휴수당 계산기</span></nav>
+
+  <section class="w-hero" aria-labelledby="wageTitle">
+    <span class="eyebrow">DESIGN LIM · 2027 최저임금 계산기</span>
+    <h1 id="wageTitle">2027 최저임금·주휴수당 계산기</h1>
+    <p>2027년 최저임금은 시간급 10,700원입니다. 시급과 근무시간만 넣으면 주휴수당과 예상 월급, 2026년 대비 직원 1명당 인건비 증가분까지 바로 나옵니다.</p>
+    <div class="g-notes">
+      <span><b>2027.1.1</b> 시행</span>
+      <span>시간급 <b>10,700원</b></span>
+      <span>월 환산 <b>2,236,300원</b></span>
+      <span>고용노동부고시 제2026-60호</span>
+    </div>
+  </section>
+
+  <section class="w-calc" aria-labelledby="calcTitle">
+    <h2 class="w-sec-h" id="calcTitle">시급과 근무시간 넣고 바로 계산</h2>
+    <div class="w-grid">
+      <form class="w-card" id="wageForm" novalidate>
+        <div class="w-field">
+          <label for="wage">시급</label>
+          <div class="w-input-row">
+            <input class="w-input" id="wage" name="wage" type="number" inputmode="numeric" min="0" step="10" value="10700" aria-describedby="wageHint">
+            <span class="w-unit">원</span>
+          </div>
+          <div class="w-quick" role="group" aria-label="최저임금 빠른 선택">
+            <button type="button" class="w-quick-btn" data-wage="10320">2026년 10,320원</button>
+            <button type="button" class="w-quick-btn on" data-wage="10700">2027년 10,700원</button>
+          </div>
+          <p class="w-hint" id="wageHint">2027년 최저임금은 10,700원입니다.</p>
+        </div>
+
+        <div class="w-field">
+          <label for="hours">하루 근무시간</label>
+          <div class="w-input-row">
+            <input class="w-input" id="hours" name="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8">
+            <span class="w-unit">시간</span>
+          </div>
+        </div>
+
+        <div class="w-field">
+          <label for="days">주 근무일수</label>
+          <div class="w-input-row">
+            <input class="w-input" id="days" name="days" type="number" inputmode="numeric" min="0" max="7" step="1" value="5">
+            <span class="w-unit">일</span>
+          </div>
+          <p class="w-live" id="weeklyLive">주 소정근로 40시간 (하루 8시간 × 5일)</p>
+        </div>
+
+        <label class="w-check" for="attend">
+          <input id="attend" name="attend" type="checkbox" checked>
+          <span>이번 주 소정근로일을 모두 출근했어요<small>개근해야 주휴수당이 발생합니다. 결근한 주는 주휴수당이 없습니다.</small></span>
+        </label>
+
+        <div class="w-field">
+          <label id="basisLabel">월급 환산 기준</label>
+          <div class="w-seg" role="radiogroup" aria-labelledby="basisLabel">
+            <label><input type="radio" name="basis" value="209" checked><span>209시간 기준<small>월급제·주 40시간 기준 (40+주휴 8)×4.345주</small></span></label>
+            <label><input type="radio" name="basis" value="435"><span>4.345주 기준<small>주급 × 365÷7÷12, 시급제에 흔함</small></span></label>
+          </div>
+        </div>
+      </form>
+
+      <section class="w-result" id="result" aria-live="polite" aria-label="계산 결과">
+        <span class="w-badge" id="rBadge">주휴수당 대상</span>
+        <div>
+          <p class="w-r-k">예상 주휴수당 (주)</p>
+          <p class="w-r-big" id="rHolidayWeek">85,600원</p>
+          <p class="w-r-sub" id="rHolidaySub">주휴시간 8시간 × 시급 10,700원</p>
+        </div>
+        <div class="w-rows">
+          <div class="w-row"><span>주 소정근로 급여</span><b id="rWeekBase">428,000원</b></div>
+          <div class="w-row"><span>주휴수당 (주)</span><b id="rHolWeek">85,600원</b></div>
+          <div class="w-row total"><span>총 주급</span><b id="rWeekTotal">513,600원</b></div>
+          <div class="w-row"><span>월 소정근로 급여</span><b id="rMonthBase">1,864,348원</b></div>
+          <div class="w-row"><span>월 주휴수당</span><b id="rHolMonth">371,952원</b></div>
+          <div class="w-row total"><span>예상 월급 <small id="rHoursLabel">(209시간 기준 월 209시간)</small></span><b id="rMonthTotal">2,236,300원</b></div>
+        </div>
+        <div class="w-boss">
+          <h3>사장님 인건비 비교 <small>같은 근무 조건, 최저임금 기준</small></h3>
+          <div class="w-row"><span>2026년 (10,320원)</span><b id="rM2026">2,156,880원</b></div>
+          <div class="w-row"><span>2027년 (10,700원)</span><b id="rM2027">2,236,300원</b></div>
+          <div class="w-row diff"><span>월 인건비 인상</span><b id="rDiff">월 79,420원</b></div>
+          <div class="w-row year"><span>연간 인상</span><b id="rDiffYear">연 953,040원</b></div>
+          <div class="w-row year"><span>4대보험 포함 시 (월)</span><b id="rInsMonth">87,362~88,156원</b></div>
+          <div class="w-row year"><span>4대보험 포함 시 (연)</span><b id="rInsYear">1,048,344~1,057,872원</b></div>
+          <p>4대보험 사업주 부담은 약 10~11% 참고치입니다. 산재보험 요율은 업종별로 달라 실제 금액과 다를 수 있습니다.</p>
+        </div>
+        <div class="w-msgs">
+          <p class="w-msg" id="msgWeek" hidden></p>
+          <p class="w-msg" id="msgOvertime" hidden></p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="w-sec" aria-labelledby="ruleTitle">
+    <h2 class="w-sec-h" id="ruleTitle">주휴수당, 이것만 확인하세요</h2>
+    <div class="w-rules">
+      <div class="w-rule-c">
+        <b>발생 조건</b>
+        <p>4주 평균 1주 소정근로시간이 15시간 이상이고, 소정근로일을 모두 출근한 주에 발생합니다. 4인 이하 사업장에도 똑같이 적용됩니다.</p>
+      </div>
+      <div class="w-rule-c">
+        <b>계산 공식</b>
+        <div class="w-formula">주 40시간 미만: (1주 소정근로시간 ÷ 40) × 8 × 시급</div>
+        <div class="w-formula">주 40시간 이상: 8 × 시급</div>
+        <p>주 20시간·시급 10,700원이면 (20÷40)×8×10,700 = 42,800원입니다.</p>
+      </div>
+      <div class="w-rule-c">
+        <b>15시간 미만이면</b>
+        <p>4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당이 발생하지 않습니다. 실제 일한 시간만큼의 시급은 받아야 합니다.</p>
+      </div>
+    </div>
+    <p class="w-small">근거는 근로기준법 제55조, 같은 법 시행령 제30조, 제18조 제3항입니다. 주 40시간을 넘는 연장근로는 통상 시급의 1.5배 가산수당 대상이라 이 계산기에는 넣지 않았습니다.</p>
+  </section>
+
+  <section aria-labelledby="tableTitle">
+    <h2 class="w-sec-h" id="tableTitle">2027년 최저임금 주요 기준표</h2>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <caption>2026년·2027년 최저임금 비교 (고용노동부 고시 원문 확인)</caption>
+        <thead><tr><th>구분</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">차이</th></tr></thead>
+        <tbody>
+          <tr><th>시간급</th><td class="num">10,320원</td><td class="num">10,700원</td><td class="num">+380원 (3.7%)</td></tr>
+          <tr><th>일급 (8시간)</th><td class="num">82,560원</td><td class="num">85,600원</td><td class="num">+3,040원</td></tr>
+          <tr><th>주급 (40시간)</th><td class="num">412,800원</td><td class="num">428,000원</td><td class="num">+15,200원</td></tr>
+          <tr><th>주휴수당 (40시간)</th><td class="num">82,560원</td><td class="num">85,600원</td><td class="num">+3,040원</td></tr>
+          <tr><th>주급 합계 (주휴 포함)</th><td class="num">495,360원</td><td class="num">513,600원</td><td class="num">+18,240원</td></tr>
+          <tr><th>월 환산액 (209시간)</th><td class="num">2,156,880원</td><td class="num">2,236,300원</td><td class="num">+79,420원</td></tr>
+          <tr><th>적용 기간</th><td>2026.1.1~12.31</td><td>2027.1.1~12.31</td><td>1년</td></tr>
+          <tr><th>고시</th><td>제2025-47호</td><td>제2026-60호</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="w-small">주 소정근로 40시간 기준, 월 환산 기준시간 209시간(주당 유급주휴 8시간 포함). 2027년 최저임금은 업종 구분 없이 모든 사업장에 같게 적용되고 도급제 근로자도 별도 구분이 없습니다.</p>
+  </section>
+
+<section class="w-faq" aria-labelledby="wFaqTitle">
+  <h2 class="w-sec-h" id="wFaqTitle">자주 묻는 질문</h2>
+<div class="w-faq-item">
+  <h3>2027년 최저임금은 얼마인가요?</h3>
+  <p>시간급 10,700원입니다. 주 40시간(월 209시간) 기준 월 환산액은 2,236,300원이고, 2026년 10,320원보다 380원(3.7%) 올랐습니다. 2027년 1월 1일부터 12월 31일까지 모든 사업장에 적용됩니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>주휴수당은 언제 발생하나요?</h3>
+  <p>4주 평균 1주 소정근로시간이 15시간 이상이고 소정근로일을 개근한 주에 발생합니다. 근무일수가 5일이 아니어도 15시간 이상이면 대상이고, 4인 이하 사업장에도 적용됩니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>주휴수당은 어떻게 계산하나요?</h3>
+  <p>주 40시간 미만은 (1주 소정근로시간 ÷ 40) × 8 × 시급, 주 40시간 이상은 8 × 시급입니다. 시급 10,700원에 주 20시간이면 (20÷40)×8×10,700으로 42,800원입니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>주 15시간 미만이면 주휴수당이 없나요?</h3>
+  <p>네. 4주 평균 1주 소정근로시간이 15시간 미만이면 근로기준법 제55조가 적용되지 않아 주휴수당이 발생하지 않습니다. 일한 시간만큼의 시급은 받아야 합니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>주휴수당을 못 받는 경우는 또 있나요?</h3>
+  <p>소정근로일에 결근한 주에는 주휴수당이 발생하지 않습니다. 지각·조퇴·휴가는 결근으로 보지 않는다는 것이 고용노동부 행정해석입니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>209시간 기준과 4.345주 기준은 무엇이 다른가요?</h3>
+  <p>209시간은 주 40시간 근무자의 월 환산 기준시간((40+8)×4.345주≈208.57시간)을 209시간으로 잡은 관행 기준이고, 주 40시간 미만은 같은 비율로 환산합니다. 4.345주 기준은 주급에 365÷7÷12를 곱하는 방식입니다. 월급제는 209시간, 시급제는 4.345주 기준을 많이 씁니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>주 40시간을 넘으면 주휴수당도 늘어나나요?</h3>
+  <p>주휴수당은 8시간 × 시급이 상한이라 주 40시간을 넘어도 늘지 않습니다. 대신 40시간 초과분은 연장근로로 통상 시급의 1.5배 가산수당을 따로 지급해야 합니다.</p>
+</div>
+<div class="w-faq-item">
+  <h3>2027년에 사장님 인건비는 얼마나 오르나요?</h3>
+  <p>주 40시간 직원 기준 월 환산액이 2,156,880원에서 2,236,300원으로 월 79,420원(연 953,040원) 오릅니다. 4대보험 사업주 부담을 약 10~11%로 잡으면 월 8만 7천 원 안팎, 연 104만 원 안팎을 더 부담하게 됩니다. 산재보험 요율은 업종별로 다릅니다.</p>
+</div>
+</section>
+
+<section class="g-tools" aria-labelledby="wToolsTitle">
+  <h2 id="wToolsTitle">이 계산기와 함께 쓰는 도구</h2>
+  <div class="g-tool-grid">
+    <a class="g-tool accent" href="/quote/">
+        <span class="t-ico" aria-hidden="true">📐</span>
+        <b>30초 간이 견적 계산기</b>
+        <span>업종·평수·마감 등급만 고르면 예상 공급가와 항목별 내역이 바로 나옵니다.</span>
+        <em>견적 열어보기 →</em>
+      </a><a class="g-tool" href="/guide/">
+        <span class="t-ico" aria-hidden="true">📚</span>
+        <b>실무 가이드 12편</b>
+        <span>상가 인테리어·간판 계약 전에 확인할 것을 현장 기준으로 정리했습니다.</span>
+        <em>가이드 보기 →</em>
+      </a><a class="g-tool" href="/support/">
+        <span class="t-ico" aria-hidden="true">💰</span>
+        <b>지원금 자가진단</b>
+        <span>창업·리모델링 지원금과 폐업 점포철거비 한도를 5문항으로 확인합니다.</span>
+        <em>지원금 확인하기 →</em>
+      </a>
+  </div>
+</section>
+
+  <div class="g-src">
+    <b>기준과 출처</b><br>
+    2027년 적용 최저임금 고시(고용노동부고시 제2026-60호, 2026. 8. 5., 2027. 1. 1.~12. 31.), 2026년 적용 최저임금 고시(고용노동부고시 제2025-47호), 근로기준법 제55조·제18조 제3항, 근로기준법 시행령 제30조. 4대보험 사업주 부담률은 2026년 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 1.15%, 산재보험 평균 1.47%)을 참고한 값으로, 업종·규모에 따라 달라지는 확정 세율이 아닙니다. 2027년에는 국민연금 사업주 요율이 5.0%로 오릅니다. 이 계산기는 참고용이며, 실제 급여·보험료는 근로계약과 관할 기관 고지가 기준입니다.
+  </div>
+</main>
+<footer class="g-footer">
+  <div class="g-foot-in">
+    <div class="g-foot-brand">
+      <img src="/quote/designlim-logo.png" alt="DESIGN LIM" width="150" height="30">
+      <p>상업공간 인테리어 · 옥외간판 · 3D 시안<br>현장에서 쓰는 실무 기준을 그대로 정리합니다.</p>
+    </div>
+    <div class="g-foot-col">
+      <h4>도구</h4>
+      <ul>
+        <li><a href="/guide/">실무 가이드</a></li>
+        <li><a href="/quote/">30초 간이 견적</a></li>
+        <li><a href="/partial/">부분공사 계산기</a></li>
+        <li><a href="/sign/">30초 간판 문의</a></li>
+        <li><a href="/support/">지원금 자가진단</a></li>
+        <li><a href="/wage/">최저임금 계산기</a></li>
+        <li><a href="/mood/">무드 테스트</a></li>
+        <li><a href="/area/">시공 지역 지도</a></li>
+      </ul>
+    </div>
+    <div class="g-foot-col">
+      <h4>안내</h4>
+      <ul>
+        <li><a href="/about/">회사 소개</a></li>
+        <li><a href="/privacy/">개인정보처리방침</a></li>
+        <li><a href="tel:010-3033-0629">전화 010-3033-0629</a></li>
+        <li><a href="sms:010-3033-0629">문자 문의</a></li>
+        <li><a href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener">인스타그램 @designlim_</a></li>
+        <li><a href="https://www.threads.com/@designlim_" target="_blank" rel="noopener">스레드 @designlim_</a></li>
+      </ul>
+    </div>
+    <p class="g-foot-biz">
+      <b>디자인림(DESIGN LIM)</b> · 대표 나종승 · 사업자등록번호 754-36-01594 · 경기도 광주시 곤지암읍 광여로 748-16 1동 · 담당 박태민 부장 010-3033-0629<br>
+      © 2026 DESIGNLIM. All rights reserved.
+    </p>
+  </div>
+</footer>
+<script>
+(function () {
+  var RATE_2026 = 10320, RATE_2027 = 10700, WEEKS = 365 / 7 / 12;
+  var byId = function (id) { return document.getElementById(id); };
+  var form = byId('wageForm');
+  var wageEl = byId('wage'), hoursEl = byId('hours'), daysEl = byId('days'), attendEl = byId('attend');
+  var basisEls = document.querySelectorAll('input[name="basis"]');
+  var quickBtns = document.querySelectorAll('.w-quick-btn');
+
+  function money(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n) { return money(n) + '원'; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function hoursLabel(h) {
+    var r = Math.round(h * 100) / 100;
+    if (Math.abs(r - Math.round(r)) < 0.005) return Math.round(r) + '시간';
+    return r.toFixed(2).replace(/0$/, '') + '시간';
+  }
+
+  function getState() {
+    var wage = Math.max(0, num(wageEl.value));
+    var hours = clamp(num(hoursEl.value), 0, 24);
+    var days = clamp(Math.floor(num(daysEl.value)), 0, 7);
+    var weekly = Math.round(hours * days * 100) / 100;
+    var basis = '209';
+    for (var i = 0; i < basisEls.length; i++) { if (basisEls[i].checked) basis = basisEls[i].value; }
+    return { wage: wage, hours: hours, days: days, weekly: weekly, attend: attendEl.checked, basis: basis };
+  }
+
+  function holidayHoursFor(weekly, attend) {
+    if (!attend || weekly < 15) return 0;
+    return weekly >= 40 ? 8 : weekly / 40 * 8;
+  }
+
+  function monthlyHoursFor(weekly, holidayHours, basis) {
+    if (holidayHours <= 0) return weekly * WEEKS;
+    if (basis === '209') {
+      if (weekly <= 40) return 209 * weekly / 40;
+      return 209 + (weekly - 40) * WEEKS;
+    }
+    return (weekly + holidayHours) * WEEKS;
+  }
+
+  function render() {
+    var s = getState();
+    var hol = holidayHoursFor(s.weekly, s.attend);
+    var eligible = hol > 0;
+
+    for (var q = 0; q < quickBtns.length; q++) {
+      var rate = parseFloat(quickBtns[q].getAttribute('data-wage'));
+      quickBtns[q].classList.toggle('on', Math.abs(s.wage - rate) < 0.5);
+    }
+
+    var hint = byId('wageHint');
+    if (s.wage < RATE_2026) {
+      hint.textContent = '2026년 최저임금 10,320원보다 낮습니다. 최저임금에 못 미치면 차액을 지급해야 합니다.';
+      hint.className = 'w-hint warn';
+    } else if (s.wage < RATE_2027) {
+      hint.textContent = '2026년 최저임금은 넘지만 2027년 최저임금 10,700원에는 못 미칩니다.';
+      hint.className = 'w-hint warn';
+    } else {
+      hint.textContent = '2027년 최저임금 10,700원 이상입니다.';
+      hint.className = 'w-hint';
+    }
+
+    byId('weeklyLive').textContent = '주 소정근로 ' + hoursLabel(s.weekly) + ' (하루 ' + hoursLabel(s.hours) + ' × ' + s.days + '일)';
+
+    var badge = byId('rBadge');
+    if (s.weekly < 15) {
+      badge.textContent = '주휴수당 대상 아님';
+      badge.className = 'w-badge off';
+    } else if (!s.attend) {
+      badge.textContent = '주휴수당 대상 아님';
+      badge.className = 'w-badge off';
+    } else {
+      badge.textContent = '주휴수당 대상';
+      badge.className = 'w-badge';
+    }
+
+    var weeklyBase = s.weekly * s.wage;
+    var weeklyHol = hol * s.wage;
+    var weeklyTotal = weeklyBase + weeklyHol;
+    var monthHours = monthlyHoursFor(s.weekly, hol, s.basis);
+    var monthTotal = monthHours * s.wage;
+    var monthHol = weeklyHol * WEEKS;
+    if (monthHol > monthTotal) monthHol = monthTotal;
+    var monthBase = monthTotal - monthHol;
+
+    byId('rHolidayWeek').innerHTML = money(weeklyHol) + '<em>원</em>';
+    byId('rHolidaySub').textContent = eligible
+      ? '주휴시간 ' + hoursLabel(hol) + ' × 시급 ' + won(s.wage)
+      : (s.weekly < 15 ? '1주 소정근로시간이 15시간 미만이면 주휴수당이 없습니다.' : '소정근로일에 결근하면 그 주의 주휴수당이 없습니다.');
+    byId('rWeekBase').textContent = won(weeklyBase);
+    byId('rHolWeek').textContent = won(weeklyHol);
+    byId('rWeekTotal').textContent = won(weeklyTotal);
+    byId('rMonthBase').textContent = won(monthBase);
+    byId('rHolMonth').textContent = won(monthHol);
+    byId('rMonthTotal').textContent = won(monthTotal);
+    byId('rHoursLabel').textContent = '(' + (s.basis === '209' ? '209시간 기준' : '4.345주 기준') + ' · 월 ' + hoursLabel(monthHours) + ')';
+
+    var m2026 = monthHours * RATE_2026;
+    var m2027 = monthHours * RATE_2027;
+    var diff = m2027 - m2026;
+    byId('rM2026').textContent = won(m2026);
+    byId('rM2027').textContent = won(m2027);
+    byId('rDiff').textContent = '월 ' + won(diff);
+    byId('rDiffYear').textContent = '연 ' + won(diff * 12);
+    byId('rInsMonth').textContent = money(diff * 0.10) + '~' + money(diff * 0.11) + '원';
+    byId('rInsYear').textContent = money(diff * 0.10 * 12) + '~' + money(diff * 0.11 * 12) + '원';
+
+    var msgWeek = byId('msgWeek');
+    if (s.weekly < 15) {
+      msgWeek.hidden = false;
+      msgWeek.textContent = '주 소정근로시간이 15시간 미만이면 주휴수당이 발생하지 않습니다. 일한 시간만큼의 시급은 받아야 합니다.';
+    } else if (!s.attend) {
+      msgWeek.hidden = false;
+      msgWeek.textContent = '소정근로일에 결근한 주는 주휴수당이 없습니다. 개근한 주에만 발생합니다.';
+    } else {
+      msgWeek.hidden = true;
+    }
+
+    var msgOvertime = byId('msgOvertime');
+    if (s.weekly > 40) {
+      msgOvertime.hidden = false;
+      msgOvertime.textContent = '주 40시간을 넘는 ' + hoursLabel(s.weekly - 40) + '은 연장근로입니다. 연장 가산수당(통상 시급의 1.5배)은 이 계산기에 넣지 않았습니다.';
+    } else {
+      msgOvertime.hidden = true;
+    }
+  }
+
+  for (var b = 0; b < quickBtns.length; b++) {
+    quickBtns[b].addEventListener('click', function () {
+      wageEl.value = this.getAttribute('data-wage');
+      render();
+    });
+  }
+  form.addEventListener('input', render);
+  form.addEventListener('change', function () {
+    hoursEl.value = String(clamp(num(hoursEl.value), 0, 24));
+    daysEl.value = String(clamp(Math.floor(num(daysEl.value)), 0, 7));
+    if (wageEl.value === '') wageEl.value = '0';
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
