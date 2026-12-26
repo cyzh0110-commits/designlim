@@ -922,6 +922,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <noscript><style>.reveal,.dl-rev{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/anim.css?v=20261211b">
 <link rel="stylesheet" href="/assets/ui/press.css?v=1">
+<link rel="stylesheet" href="/assets/home/build3d.css?v=1">
 <!-- 첫 화면 빛 연출 · 선 아이콘 -->
 <style>
 .ic{display:inline-block;flex:none;width:1.28em;height:1.28em;vertical-align:-.26em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
@@ -1130,6 +1131,24 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <div class="n">03</div>
         <h3>3D 시안</h3>
         <p>시공 전에 완성된 공간을 3D로 먼저 확인합니다. 자재·컬러도 화면에서.</p>
+      </div>
+      <!-- 스케치 → 도면 → 3D → 렌더링 → 완공 -->
+      <div class="d3" id="dl3d" data-v="?v=1">
+        <div class="d3-pin">
+          <div class="d3-head"><h3>짓기 전에,<br>먼저 지어 봅니다.</h3></div>
+          <div class="d3-view"><div class="d3-frame"><img class="d3-photo" src="/assets/home/3d/cilia.webp?v=1" width="1200" height="1600" loading="lazy" decoding="async" alt="실리아 에스테틱 실제 완공 사진. 아치 출입구와 전신 거울, 벽 선반, 안내 데스크가 있는 밝은 상담 공간"></div></div>
+          <div class="d3-foot">
+            <ol class="d3-steps">
+              <li class="d3-step"><b>스케치</b><span>내 가게에 필요한 자리부터 그립니다.</span></li>
+              <li class="d3-step"><b>도면</b><span>벽과 문, 가구가 들어갈 자리를 정합니다.</span></li>
+              <li class="d3-step"><b>3D 시안</b><span>공사 전에 내 가게를 사방에서 둘러봅니다.</span></li>
+              <li class="d3-step"><b>3D 렌더링</b><span>자재와 조명을 미리 보고 고릅니다.</span><small>현장과 시안을 바탕으로 다시 만든 3D입니다.</small></li>
+              <li class="d3-step"><b>실제 완공</b><span>실리아 에스테틱, 실제 완공 사진입니다.</span></li>
+            </ol>
+            <div class="d3-bar" aria-hidden="true"><i></i></div>
+            <button class="d3-skip" type="button">이 장면 넘기기</button>
+          </div>
+        </div>
       </div>
       <div class="svc dl-rise" role="button" tabindex="0" data-yomi="4" data-line="브랜드는 공간에서 완성돼요! 🏆">
         <div class="n">04</div>
@@ -2744,6 +2763,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 </script>
 <script src="/assets/home/take.js?v=2" defer></script>
 <script src="/assets/ui/press.js?v=1" defer></script>
+<script src="/assets/home/build3d.js?v=1" defer></script>
 <script src="/assets/anim.js?v=20261226" data-page="home" defer></script>
 </body>
 </html>

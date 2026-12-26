@@ -1,0 +1,41 @@
+/* 디자인림 메인: 스케치 → 완공 스크롤 장면. 기본 상태는 완공 사진 + 글 */
+.d3{--d3h:100vh;--d3h:100svh;order:9;grid-column:1/-1;position:relative;width:100vw;margin-left:calc(50% - 50vw);color:var(--ink,#292929);}
+.d3-pin{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-sizing:border-box;padding:34px 0 26px;}
+.d3-head{padding:0 24px;text-align:center;}
+.d3-head h3{font-size:clamp(23px,6.2vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.3;word-break:keep-all;}
+.d3-view{position:relative;min-height:0;height:min(128vw,620px);margin-top:16px;}
+.d3-frame{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:3/4;max-width:calc(100% - 44px);border-radius:14px;overflow:hidden;}
+@supports not (aspect-ratio:3/4){.d3-frame{width:calc(75vh);}}
+.d3-photo{display:block;width:100%;height:100%;object-fit:cover;}
+.d3-cv{position:absolute;left:0;top:-26px;width:100%;height:calc(100% + 70px);display:block;pointer-events:none;}
+.d3-foot{padding:12px 24px 0;text-align:center;}
+.d3-steps{list-style:none;margin:0;padding:0;position:relative;}
+.d3-step b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;}
+.d3-step span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted,#6f6a60);line-height:1.55;word-break:keep-all;}
+.d3-step small{display:block;margin-top:3px;font-size:11.5px;color:#8b8576;}
+.d3-step + .d3-step{margin-top:12px;}
+.d3-bar,.d3-skip{display:none;}
+/* 장면이 준비되었을 때만 길어진다 */
+.d3-live{height:calc(var(--d3h)*4.8);}
+.d3-live .d3-pin{position:sticky;top:0;height:var(--d3h);padding:78px 0 calc(74px + env(safe-area-inset-bottom,0px));}
+.d3-live .d3-view{height:auto;margin-top:10px;}
+.d3-live .d3-frame{opacity:0;max-width:calc(100% - 36px);}
+.d3-live .d3-steps{height:72px;}
+.d3-live .d3-step{position:absolute;inset:0;margin:0;opacity:0;translate:0 8px;transition:opacity .14s,translate .45s cubic-bezier(.22,.8,.24,1);}
+.d3-live .d3-step.past{translate:0 -8px;}
+.d3-live .d3-step.on{opacity:1;translate:0 0;transition:opacity .34s .13s,translate .45s .1s cubic-bezier(.22,.8,.24,1);}
+.d3-live .d3-bar{display:block;width:min(220px,56vw);height:2px;margin:4px auto 0;background:#E4DECF;overflow:hidden;}
+.d3-bar i{display:block;height:100%;background:#59C0C0;transform-origin:0 50%;transform:scaleX(0);}
+.d3-live .d3-skip{display:inline-block;margin:0 0 -6px;min-height:44px;padding:0 16px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#7d7769;cursor:pointer;text-decoration:underline;text-underline-offset:4px;}
+html.d3-in .yomi-greet{opacity:0!important;pointer-events:none!important;visibility:hidden;}
+@media (max-width:1024px){.d3{order:0;}}
+@media (min-width:900px){
+  .d3-pin{grid-template-columns:minmax(300px,1fr) minmax(0,2.1fr);grid-template-rows:1fr auto auto 1fr;max-width:1360px;margin:0 auto;padding:40px 32px;column-gap:20px;}
+  .d3-head{grid-area:2/1;text-align:left;padding:0;}.d3-head h3{font-size:clamp(30px,2.9vw,42px);}
+  .d3-foot{grid-area:3/1;text-align:left;padding:22px 0 0;}
+  .d3-view{grid-area:1/2/5/3;margin:0;height:640px;}
+  .d3-live .d3-pin{padding:84px 32px 28px;}.d3-live .d3-view{margin:0;height:100%;}
+  .d3-step b{font-size:18px}.d3-step span{font-size:15px}.d3-step small{font-size:12.5px}
+  .d3-live .d3-steps{height:86px;}.d3-live .d3-bar{margin:12px 0 0;}.d3-live .d3-skip{padding:0;margin-top:6px;}
+}
+@media (max-width:899px) and (max-height:740px){.d3-live .d3-head h3{font-size:21px}.d3-live .d3-head br{display:none}.d3-live .d3-pin{padding-top:70px}.d3-live .d3-view{margin-top:6px}}
