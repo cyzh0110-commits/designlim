@@ -12,15 +12,17 @@
     id=innerWidth/innerHeight<1.14?'m':'l',k=KIT[id],L=k.logo;
   var brand=null,gone=false,leaving=false,falling=false,landed=false,raf=0,timers=[],from,lastT=-1,lastAt=0,clock=0,stamp=0,scale,gl,uc;
   function el(t,css){var e=document.createElement(t);e.style.cssText=css;box.appendChild(e);return e}
+  function say(n){try{dispatchEvent(new CustomEvent('dl:'+n))}catch(e){}}
   function later(f,ms){timers.push(setTimeout(f,ms))}
   function E(t){return t<=0?0:t>=1?1:t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2}
   function showBrand(){if(brand)brand.style.visibility=''}
   function done(){
-    if(gone)return;gone=true;timers.forEach(clearTimeout);cancelAnimationFrame(raf);showBrand();
+    if(gone)return;gone=true;if(!landed)say('skip');timers.forEach(clearTimeout);cancelAnimationFrame(raf);showBrand();
     removeEventListener('resize',size);removeEventListener('keydown',skip);removeEventListener('wheel',skip);document.removeEventListener('visibilitychange',hid);
     v.pause();v.removeAttribute('src');v.load();if(box.parentNode)box.parentNode.removeChild(box)}
-  function skip(){
-    if(leaving||gone)return;leaving=true;cancelAnimationFrame(raf);showBrand();
+  function skip(e){
+    if(leaving||gone||landed)return;if(e&&e.type==='keydown'&&/^(Tab|Shift|Control|Alt|Meta)/.test(e.key))return;
+    leaving=true;landed=true;say('skip');cancelAnimationFrame(raf);showBrand();
     box.style.pointerEvents='none';box.style.transition='opacity .6s ease';box.style.opacity='0';setTimeout(done,650)}
   function hid(){if(document.hidden)done()}
 
@@ -29,7 +31,9 @@
     cv=el('canvas','position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease'),
     lg=el('img','position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;opacity:0;will-change:transform');
   v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.disablePictureInPicture=true;
-  lg.alt='';lg.src=DIR+'logo-'+id+'.webp'+V;
+  lg.alt='';
+  var bt=el('button','position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));min-width:44px;min-height:44px;padding:0 18px;border:1px solid rgba(41,41,41,.16);border-radius:999px;background:rgba(250,248,242,.86);color:#292929;font:600 14px/1 "Pretendard Variable",Pretendard,-apple-system,sans-serif;letter-spacing:-.01em;cursor:pointer');
+  bt.type='button';bt.textContent='건너뛰기';cv.setAttribute('aria-hidden','true');lg.setAttribute('aria-hidden','true');v.setAttribute('aria-hidden','true');v.tabIndex=-1;lg.src=DIR+'logo-'+id+'.webp'+V;
   box.style.background='none';box.style.cursor='pointer';
   box.addEventListener('click',skip);addEventListener('keydown',skip);addEventListener('wheel',skip,{passive:true});
   document.addEventListener('visibilitychange',hid);
@@ -61,14 +65,15 @@
     var vt=v.currentTime;
     if(vt!==lastT){
       gl.clear(gl.COLOR_BUFFER_BIT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,v);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);lastT=vt;lastAt=now;cv.style.opacity=1}
-    else if(now-lastAt>1500&&!v.ended){skip();return} // 인터넷이 끊겨 멈추면 기다리게 하지 않는다
+    else if(now-lastAt>1500&&!v.ended){if(landed)done();else skip();return} // 인터넷이 끊겨 멈추면 기다리게 하지 않는다
     clock+=(now-stamp)/1000;stamp=now;clock+=(vt-clock)*(Math.abs(vt-clock)>.12?1:.12);
     var t=clock-k.cut;
     if(t>=-.12&&t<0){lg.style.opacity=1;lg.style.transform='translate3d('+from[0]+'px,'+from[1]+'px,0)'}
     if(t>=0){
-      if(!falling){falling=true;brand=document.querySelector('#nav .brand img');if(brand)brand.style.visibility='hidden'}
+      if(!falling){falling=true;brand=document.querySelector('#nav .brand img');if(brand)brand.style.visibility='hidden';say('fall')}
       var to=target(),a=E((t-.72)/1.35),w=from[2]*Math.pow(to[2]/from[2],a);
-      if(t>2.12&&!landed){landed=true;showBrand()}
+      if(t>2.12&&!landed){ // 로고 착지: 이때부터 홈페이지를 바로 누를 수 있다
+        landed=true;showBrand();box.style.pointerEvents='none';bt.style.transition='opacity .25s';bt.style.opacity=0;say('land')}
       lg.style.opacity=t>2.12?Math.max(0,1-(t-2.12)/.2):1;
       lg.style.transform='translate3d('+(from[0]+(to[0]-from[0])*a)+'px,'+(from[1]+(to[1]-from[1])*(1-Math.pow(1-a,1.25)))+'px,0) scale('+w/from[2]+')';
       veil.style.opacity=.94*(1-E((t-.85)/1.25))}

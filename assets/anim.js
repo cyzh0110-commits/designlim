@@ -391,7 +391,6 @@
   var PLAN = {
     home: {
       reveal: ['.reveal'],
-      shine: ['.btn-quote', '.qa-main'],
       init: [homeStats]
     },
     quote: {

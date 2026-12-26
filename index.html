@@ -924,6 +924,31 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <script>document.documentElement.classList.add('dl-anim');addEventListener('load',function(){setTimeout(function(){if(!window.__dlAnimLoaded){var n=document.querySelectorAll('.reveal,.dl-rev');for(var i=0;i<n.length;i++){n[i].style.opacity='1';n[i].style.transform='none';n[i].style.transition='none';}}},400);});</script>
 <noscript><style>.reveal,.dl-rev{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/anim.css?v=20261211b">
+<!-- 첫 화면 빛 연출 · 선 아이콘 -->
+<style>
+.ic{display:inline-block;flex:none;width:1.28em;height:1.28em;vertical-align:-.26em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.nav .nav-links .ic{width:1.1em;height:1.1em;vertical-align:-.17em;margin-right:0;opacity:.8;}
+.f-col .ic{margin-right:.12em;opacity:.8;}
+.nav-map .ic{display:block;width:13px;height:13px;}
+.nav .btn-quote .ic{width:16px;height:16px;}
+.chip .ic{color:var(--mint-dark);}
+.btn .ic{width:20px;height:20px;}
+.btn-white .ic,.btn-line .ic{color:var(--mint-dark);}
+.d-t{font-weight:inherit;display:inline-flex;align-items:center;gap:10px;}
+.d-t .ic{color:var(--mint-dark);}
+.hero-support .hs-ico .ic{width:19px;height:19px;color:#D9BE7A;}
+.quickbar .qi{height:20px;}.quickbar .qi .ic{display:block;width:20px;height:20px;}
+.pm-ico svg{stroke-width:1.5;}
+.dl-shade{position:absolute;background:rgba(74,58,34,.30);filter:blur(9px);will-change:transform,opacity;}
+.nav .brand{position:relative;}
+.dl-touch{position:absolute;left:3%;right:3%;bottom:-7px;height:9px;border-radius:50%;background:rgba(60,46,26,.75);filter:blur(4px);opacity:0;pointer-events:none;}
+.dl-take .hero h1 .mark{background-repeat:no-repeat;background-size:0 100%;}
+.dl-take.dl-draw .hero h1 .mark{background-size:100% 100%;transition:background-size .62s cubic-bezier(.5,.05,.2,1);}
+.studio .dl-sun{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease);}
+.hero-visual:hover .studio .dl-sun{transform:scale(1.014);}
+.cta-band>.dl-halo{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;}
+.cta-band.dl-lit>.dl-halo{opacity:1;}
+</style>
 </head>
 <body>
 <!-- 첫 화면 인트로: 끄려면 이 블록만 지우면 된다 -->
@@ -932,17 +957,20 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   try{
     if(sessionStorage.getItem('dlIntro')||location.hash||window.pageYOffset>0||!('playsInline' in document.createElement('video')))return;
     if(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
-    if(document.hidden||/bot|crawl|spider|yeti|daum|lighthouse|preview/i.test(navigator.userAgent))return;
+    if(document.hidden||/bot|crawl|spider|mediapartners|google-|yeti|daum|lighthouse|preview/i.test(navigator.userAgent))return;
     sessionStorage.setItem('dlIntro','1');
   }catch(e){return}
-  var b=document.createElement('div');b.id='dl-intro';b.setAttribute('aria-hidden','true');
+  var b=document.createElement('div');b.id='dl-intro';
   b.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;z-index:2147483000;background:#FAF8F2';
   document.body.appendChild(b);
   function off(){if(!window.__dlIntro&&b.parentNode)b.parentNode.removeChild(b)}
-  var s=document.createElement('script');s.src='/assets/intro/intro.js?v=1';s.async=true;s.onerror=off;document.head.appendChild(s);
+  var s=document.createElement('script');s.src='/assets/intro/intro.js?v=2';s.async=true;s.onerror=off;document.head.appendChild(s);
   setTimeout(off,3000);
 })();
 </script>
+
+<!-- 선 아이콘 모음 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 20V4l16 16zM8 16v-5l5 5zM4 8h1.6M4 12h1.6"/></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="M5 4h9.5c2.5 0 4.2 1.3 5 3.5-1.5-.8-3-1-4.5-.8V9H5zM8.5 9v12h3V9"/></symbol><symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 3v18M4 6.5h4M4 12.5h4M8 4.5h12v10H8zM11 9.5h6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6V20a1 1 0 01-1 1A16 16 0 013 5V4a1 1 0 011-1h3.6c0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11.5h-8.5L7 20v-3.5H4zM8 9.5h8M8 12.5h5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 100-4.6 2.3 2.3 0 000 4.6z"/></symbol><symbol id="i-mood" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 8.6l4.2-3.2 3.7 5L9 18.5M14.5 14.5H20V20H9M6.5 16.8h.01"/></symbol><symbol id="i-won" viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 100-17 8.5 8.5 0 000 17zM8 9l2 6 2-5.5 2 5.5 2-6M7.5 11.8h9"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><path d="M5.5 3h13v18h-13zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-cafe" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10.5h1.5a2.3 2.3 0 010 4.6H16M8.5 3.5v2.5M12.5 3.5v2.5"/></symbol><symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4.5 3v4.5a2.5 2.5 0 005 0V3M17 21V3c-1.8.6-2.8 2.8-2.8 6 0 2.8.9 4.5 2.8 4.5"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M6 8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM6 20.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 7.6L20 17M8 16.4L20 7"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6"/></symbol></svg>
 
 <div class="prog" id="prog" aria-hidden="true"></div>
 
@@ -950,28 +978,28 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a href="#top" class="brand" aria-label="디자인림 홈으로">
-      <img src="quote/designlim-logo.png" alt="DESIGN LIM">
+      <img src="quote/designlim-logo.svg" alt="DESIGN LIM" width="640" height="133">
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#portfolio" data-nav>포트폴리오</a>
-      <a href="/area/" class="nav-area">🗺️ <span class="na-long">시공 지도</span><span class="na-short">지도</span></a>
+      <a href="/area/" class="nav-area"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg> <span class="na-long">시공 지도</span><span class="na-short">지도</span></a>
       <a href="#process" data-nav>진행 프로세스</a>
       <a href="#promise" data-nav>강점</a>
-      <a href="/partial/" class="nav-partial-link">🔨 부분공사 계산기</a>
-      <a href="/sign/">🪧 간판 문의</a>
+      <a href="/partial/" class="nav-partial-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg> 부분공사 계산기</a>
+      <a href="/sign/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sign"/></svg> 간판 문의</a>
     </nav>
     <div class="nav-actions">
       <button class="nav-map" id="mapBtn" type="button" aria-haspopup="dialog" aria-controls="mapModal">
-        <span class="nm-pin" aria-hidden="true">📍</span><span class="nm-txt">오시는 길</span>
+        <span class="nm-pin" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="nm-txt">오시는 길</span>
       </button>
       <a class="nav-map nav-mood" href="/mood/" aria-label="무드 테스트">
-        <span class="nm-pin" aria-hidden="true">🎨</span><span class="nm-txt nm-long">무드 테스트</span><span class="nm-txt nm-short">무드</span>
+        <span class="nm-pin" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mood"/></svg></span><span class="nm-txt nm-long">무드 테스트</span><span class="nm-txt nm-short">무드</span>
       </a>
       <a href="tel:010-3033-0629" class="nav-tel" style="white-space:nowrap">
         <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg>
         010-3033-0629
       </a>
-      <a href="/quote/" class="btn-quote">📐 <span class="bq-long">30초 간이 견적</span><span class="bq-short">견적</span></a>
+      <a href="/quote/" class="btn-quote"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg> <span class="bq-long">30초 간이 견적</span><span class="bq-short">견적</span></a>
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">
         <i></i><i></i><i></i>
       </button>
@@ -982,21 +1010,21 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true">
   <a class="d-link" href="#portfolio">포트폴리오 <span>PORTFOLIO</span></a>
-  <a class="d-link" href="/area/">🗺️ 시공 지도 <span>AREA MAP</span></a>
+  <a class="d-link" href="/area/"><b class="d-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg>시공 지도</b> <span>AREA MAP</span></a>
   <a class="d-link" href="#process">진행 프로세스 <span>PROCESS</span></a>
   <a class="d-link" href="#promise">강점 <span>STRENGTH</span></a>
-  <a class="d-link" href="/partial/">🔨 부분공사 계산기 <span>PARTIAL</span></a>
-  <a class="d-link" href="/sign/">🪧 30초 간판 문의 <span>SIGN</span></a>
-  <a class="d-link" href="/support/">💰 지원금 자가진단 <span>SUPPORT</span></a>
-  <a class="d-link" href="/wage/">🧮 2027 최저임금 계산기 <span>WAGE</span></a>
+  <a class="d-link" href="/partial/"><b class="d-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg>부분공사 계산기</b> <span>PARTIAL</span></a>
+  <a class="d-link" href="/sign/"><b class="d-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sign"/></svg>30초 간판 문의</b> <span>SIGN</span></a>
+  <a class="d-link" href="/support/"><b class="d-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-won"/></svg>지원금 자가진단</b> <span>SUPPORT</span></a>
+  <a class="d-link" href="/wage/"><b class="d-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calc"/></svg>2027 최저임금 계산기</b> <span>WAGE</span></a>
   <a class="d-link" href="/mood/">무드 테스트 <span>MOOD TEST</span></a>
-  <a class="d-link" href="/guide/">📚 실무 가이드 <span>GUIDE</span></a>
+  <a class="d-link" href="/guide/"><b class="d-t"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>실무 가이드</b> <span>GUIDE</span></a>
   <div class="d-cta">
-    <a class="d-primary" href="/quote/">📐 30초 간이 견적</a>
-    <a class="d-primary" href="/partial/" style="background:#59C0C0;color:#0B3535;margin-top:6px;">🔨 부분공사 계산기</a>
-    <a class="d-primary" href="/sign/" style="background:#FFDB15;color:#2B2B2B;margin-top:6px;">🪧 30초 간판 문의</a>
-    <a class="d-ghost" href="tel:010-3033-0629">📞 전화 상담 · 010-3033-0629</a>
-    <a class="d-ghost" href="sms:010-3033-0629">💬 문자 문의</a>
+    <a class="d-primary" href="/quote/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg> 30초 간이 견적</a>
+    <a class="d-primary" href="/partial/" style="background:#59C0C0;color:#0B3535;margin-top:6px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg> 부분공사 계산기</a>
+    <a class="d-primary" href="/sign/" style="background:#FFDB15;color:#2B2B2B;margin-top:6px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sign"/></svg> 30초 간판 문의</a>
+    <a class="d-ghost" href="tel:010-3033-0629"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> 전화 상담 · 010-3033-0629</a>
+    <a class="d-ghost" href="sms:010-3033-0629"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-msg"/></svg> 문자 문의</a>
   </div>
   <div class="d-info">
     <b>박태민 부장</b> · 010-3033-0629<br>
@@ -1028,18 +1056,18 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
         <div class="chips" role="group" aria-label="업종 빠른 선택">
           <span class="lbl">업종 빠른 선택</span>
-          <button class="chip" data-filter="cafe">☕ 카페·디저트</button>
-          <button class="chip" data-filter="food">🍽 식당·주점</button>
-          <button class="chip" data-filter="beauty">💇 뷰티·상업</button>
-          <button class="chip" data-filter="home">🏠 주거·기타</button>
+          <button class="chip" data-filter="cafe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cafe"/></svg> 카페·디저트</button>
+          <button class="chip" data-filter="food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-food"/></svg> 식당·주점</button>
+          <button class="chip" data-filter="beauty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cut"/></svg> 뷰티·상업</button>
+          <button class="chip" data-filter="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg> 주거·기타</button>
         </div>
 
         <div class="hero-cta">
-          <a href="/quote/" class="btn btn-primary">📐 30초 간이 견적 계산기</a>
-          <a href="/partial/" class="btn btn-mint">🔨 부분공사 계산기</a>
-          <a href="/sign/" class="btn btn-line">🪧 30초 간판 문의</a>
-          <a href="tel:010-3033-0629" class="btn btn-line">📞 전화 상담</a>
-          <a href="sms:010-3033-0629" class="btn btn-line">💬 문자 문의</a>
+          <a href="/quote/" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg> 30초 간이 견적 계산기</a>
+          <a href="/partial/" class="btn btn-mint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg> 부분공사 계산기</a>
+          <a href="/sign/" class="btn btn-line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sign"/></svg> 30초 간판 문의</a>
+          <a href="tel:010-3033-0629" class="btn btn-line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> 전화 상담</a>
+          <a href="sms:010-3033-0629" class="btn btn-line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-msg"/></svg> 문자 문의</a>
         </div>
 
         <ul class="trust">
@@ -1049,7 +1077,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         </ul>
 
         <a class="hero-support" href="/support/">
-          <span class="hs-ico" aria-hidden="true">💰</span>
+          <span class="hs-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-won"/></svg></span>
           <span class="hs-txt"><b>지원금·폐업철거 진단 · 30초</b>창업 지원금부터 폐업 점포철거비(최대 600만)까지</span>
           <span class="hs-arrow" aria-hidden="true">→</span>
         </a>
@@ -1057,14 +1085,14 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
       <div class="hero-visual">
         <div class="studio">
-          <img src="assets/hero-4stage-yomi.jpg" alt="상담·도면·공사·마감 — 디자인림의 네 단계를 함께하는 현장" fetchpriority="high">
+          <img src="assets/home/hero-4stage.webp" alt="상담·도면·공사·마감 — 디자인림의 네 단계를 함께하는 현장" fetchpriority="high">
           <div class="studio-cap">상담 · 도면 · 공사 · 마감</div>
         </div>
         <a href="tel:010-3033-0629" class="float f1 f-tel" aria-label="담당 박태민 부장에게 전화 연결 010-3033-0629">
           <div class="k">담당</div>
           <div class="v">박태민 부장</div>
           <small>010-3033-0629</small>
-          <span class="f-hint">📞 전화 연결</span>
+          <span class="f-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> 전화 연결</span>
         </a>
         <div class="float f2">
           <div class="num">20<span style="font-size:15px">+</span></div>
@@ -1507,7 +1535,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <div class="grid-foot reveal">
       <p>사진은 모두 실제 시공 현장 기록입니다. 같은 업종·평수 상담 때 더 자세히 보여드립니다.</p>
       <div class="gf-acts">
-        <a href="/area/" class="btn btn-mint-out">🗺️ 지역별 시공 지도</a>
+        <a href="/area/" class="btn btn-mint-out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg> 지역별 시공 지도</a>
         <a href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener" class="btn btn-line">인스타그램에서 더 보기</a>
       </div>
     </div>
@@ -1552,7 +1580,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
       <div class="pm reveal" role="button" tabindex="0" data-pm="2" data-line="본계약 고객님께 현장 특전 챙겨드려요!" style="transition-delay:.06s">
         <div class="pm-ico">
-          <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M18.5 11V7l-4-4H5v18h7"/><path d="M14.5 3v4h4M8 11h6M8 14.5h3"/><circle cx="16.8" cy="17.5" r="3.3"/><path d="M15.5 17.600l1 1 1.700-2"/></svg>
         </div>
         <div>
           <h3>본계약 시 현장 특전</h3>
@@ -1591,13 +1619,13 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <p>업종·평수·공정만 고르면 30초 안에 예상 비용이 나옵니다. 견적을 봤다고 연락이 오는 구조가 아니니 편하게 확인해 보세요.</p>
       </div>
       <div class="cta-acts">
-        <a href="/quote/" class="btn btn-primary">📐 30초 간이 견적 보기</a>
-        <a href="/partial/" class="btn btn-white">🔨 부분공사 계산기</a>
-        <a href="/sign/" class="btn btn-white">🪧 30초 간판 문의</a>
-        <a href="/support/" class="btn btn-white">💰 지원금·폐업철거 진단</a>
-        <a href="/wage/" class="btn btn-white">🧮 2027 최저임금 계산기</a>
-        <a href="tel:010-3033-0629" class="btn btn-white">📞 전화 상담 · 010-3033-0629</a>
-        <a href="sms:010-3033-0629" class="btn btn-outline-w">💬 문자로 문의하기</a>
+        <a href="/quote/" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg> 30초 간이 견적 보기</a>
+        <a href="/partial/" class="btn btn-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg> 부분공사 계산기</a>
+        <a href="/sign/" class="btn btn-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sign"/></svg> 30초 간판 문의</a>
+        <a href="/support/" class="btn btn-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-won"/></svg> 지원금·폐업철거 진단</a>
+        <a href="/wage/" class="btn btn-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calc"/></svg> 2027 최저임금 계산기</a>
+        <a href="tel:010-3033-0629" class="btn btn-white"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> 전화 상담 · 010-3033-0629</a>
+        <a href="sms:010-3033-0629" class="btn btn-outline-w"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-msg"/></svg> 문자로 문의하기</a>
         <small>담당 박태민 부장이 직접 답변드립니다.</small>
         <div class="sns">
           <a href="https://www.instagram.com/designlim_/" target="_blank" rel="noopener">
@@ -1623,23 +1651,23 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <button class="egg2-trigger" id="egg2Trigger" type="button" aria-haspopup="dialog" aria-controls="egg2">
           <span class="e2-star" aria-hidden="true">✦</span><span class="e2-hint">여기도 3번 터치해보세요</span>
         </button>
-        <img src="quote/designlim-logo.png" alt="DESIGN LIM" id="footerLogo">
+        <img src="quote/designlim-logo.svg" alt="DESIGN LIM" id="footerLogo" width="640" height="133">
         <p>상업공간 인테리어 · 옥외간판 · 3D 시안<br>공간 인테리어, 옥외간판. 디자인림.</p>
-        <button class="f-map-btn" id="mapBtn2" type="button" aria-haspopup="dialog" aria-controls="mapModal">📍 주소 보기</button>
+        <button class="f-map-btn" id="mapBtn2" type="button" aria-haspopup="dialog" aria-controls="mapModal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> 주소 보기</button>
       </div>
       <div class="f-col">
         <h4>MENU</h4>
         <ul>
           <li><a href="#portfolio">포트폴리오</a></li>
-          <li><a href="/area/">🗺️ 시공 지도</a></li>
+          <li><a href="/area/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg> 시공 지도</a></li>
           <li><a href="#process">진행 프로세스</a></li>
           <li><a href="#promise">강점</a></li>
           <li><a href="/quote/">30초 간이 견적</a></li>
           <li><a href="/partial/">부분공사 계산기</a></li>
           <li><a href="/sign/">30초 간판 문의</a></li>
           <li><a href="/support/">지원금 자가진단</a></li>
-          <li><a href="/wage/">🧮 2027 최저임금 계산기</a></li>
-          <li><a href="/guide/">📚 실무 가이드</a></li>
+          <li><a href="/wage/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calc"/></svg> 2027 최저임금 계산기</a></li>
+          <li><a href="/guide/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg> 실무 가이드</a></li>
           <li><a href="/about/">회사 소개</a></li>
           <li><a href="/privacy/">개인정보처리방침</a></li>
         </ul>
@@ -1673,11 +1701,11 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
 <!-- ===================== QUICK BAR (mobile) ===================== -->
 <div class="quickbar">
-  <a href="tel:010-3033-0629"><span class="qi">📞</span>전화</a>
-  <a href="sms:010-3033-0629"><span class="qi">💬</span>문자</a>
-  <a href="/partial/"><span class="qi">🔨</span>부분공사</a>
-  <a href="/sign/"><span class="qi">🪧</span>간판</a>
-  <a href="/quote/" class="qa-main"><span class="qi">📐</span>30초 견적</a>
+  <a href="tel:010-3033-0629"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span>전화</a>
+  <a href="sms:010-3033-0629"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-msg"/></svg></span>문자</a>
+  <a href="/partial/"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg></span>부분공사</a>
+  <a href="/sign/"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sign"/></svg></span>간판</a>
+  <a href="/quote/" class="qa-main"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg></span>30초 견적</a>
 </div>
 
 <!-- ===================== LIGHTBOX ===================== -->
@@ -1708,8 +1736,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </div>
       <p class="lb-note">인스타그램에 기록한 실제 시공 사진입니다. 좌우로 넘겨 현장 전체를 보실 수 있어요. 같은 업종·비슷한 평수라면 상담 때 더 자세히 보여드립니다.</p>
       <div class="lb-acts">
-        <a href="/quote/" class="btn btn-primary">📐 비슷한 조건으로 견적 내보기</a>
-        <a href="sms:010-3033-0629" class="btn btn-line" id="lbSms">💬 이 스타일로 문자 문의</a>
+        <a href="/quote/" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg> 비슷한 조건으로 견적 내보기</a>
+        <a href="sms:010-3033-0629" class="btn btn-line" id="lbSms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-msg"/></svg> 이 스타일로 문자 문의</a>
       </div>
     </div>
   </div>
@@ -1720,7 +1748,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   <div class="egg-card" id="eggCard">
     <div class="sparks" id="sparks" aria-hidden="true"></div>
     <button class="egg-x" id="eggClose" aria-label="닫기">✕</button>
-    <img class="egg-logo" src="quote/designlim-logo.png" alt="DESIGN LIM">
+    <img class="egg-logo" src="quote/designlim-logo.svg" alt="DESIGN LIM" width="640" height="133">
     <div class="egg-yomi-wrap">
       <img class="egg-yomi" src="quote/yomi-thanks.jpg" alt="디자인림 홍보대사">
       <svg class="egg-arc" viewBox="0 0 172 172" aria-hidden="true">
@@ -1734,7 +1762,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <h3 id="eggTitle">어라, 숨은 디자인림<br>홍보대사를 찾으셨네요!</h3>
     <p>오늘도 멋진 공간을 고민 중입니다.<br>편하게 간이 견적도 눌러보세요!</p>
     <div class="egg-acts">
-      <a href="/quote/" class="btn btn-primary">📐 30초 간이 견적 보기</a>
+      <a href="/quote/" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plan"/></svg> 30초 간이 견적 보기</a>
       <button class="btn btn-line" id="eggClose2">닫기</button>
     </div>
   </div>
@@ -2726,6 +2754,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   onScroll();
 })();
 </script>
-<script src="/assets/anim.js?v=20261211b" data-page="home" defer></script>
+<script src="/assets/home/take.js?v=1" defer></script>
+<script src="/assets/anim.js?v=20261226" data-page="home" defer></script>
 </body>
 </html>
