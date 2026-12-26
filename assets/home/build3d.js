@@ -136,8 +136,11 @@
 
   /* ---------- 그리기 ---------- */
   var x=0,raf=0,last=0,r0=0,r1=1,TAU=matchMedia('(pointer:fine)').matches?120:80,prev=-1,stepN=-1;
+  var away=false;
   function measure(){
     if(!ready)return;
+    // 멀리 있을 때는 그림판을 접어 휴대폰 메모리를 비워 둔다
+    if(away){cv.width=cv.height=1;prev=-1;return}
     // 가로로 눕힌 휴대폰처럼 낮은 화면에서는 완공 사진만 보여준다
     var low=innerHeight<500;box.classList.toggle('d3-live',!low);cv.style.display=low?'none':'';if(low){photo.parentNode.style.opacity='';return}
     var r=cv.getBoundingClientRect(),d=Math.min(W.devicePixelRatio||1,r.width<700?2.5:2);if(!r.width)return;
@@ -187,6 +190,7 @@
 
   // 가까워졌을 때만 받는다
   var io=new IntersectionObserver(function(e){if(e.some(function(z){return z.isIntersecting})){io.disconnect();load()}},{rootMargin:'420% 0px 420% 0px'});io.observe(box);
+  new IntersectionObserver(function(e){away=!e[e.length-1].isIntersecting;measure()},{rootMargin:'150% 0px 150% 0px'}).observe(box);
   // 이 구간에서는 안내 캐릭터를 잠시 치운다
   new IntersectionObserver(function(e){e.forEach(function(z){D.documentElement.classList.toggle('d3-in',z.isIntersecting)})},{rootMargin:'-45% 0px -45% 0px'}).observe(box);
   var sk=box.querySelector('.d3-skip');if(sk)sk.addEventListener('click',function(){var y=box.getBoundingClientRect().bottom+W.pageYOffset-innerHeight*.42;W.scrollTo({top:y,behavior:'instant'})});

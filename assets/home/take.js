@@ -32,8 +32,8 @@
       if(t.x!==t.p){t.p=t.x;t.set(t.x)}}
     if(busy)raf=requestAnimationFrame(tick)}
   function snap(){var y=cl(W.pageYOffset,0,1e7);T.forEach(function(t){if(t.on&&!t.own){t.x=target(t,y);t.p=t.x;t.set(t.x)}})}
-  // 무거운 준비는 손이 멈춘 사이에 한다
-  function idle(f,wait){setTimeout(function w(){if(performance.now()-lastMove<260)return setTimeout(w,140);f()},wait)}
+  // 무거운 준비는 손이 멈춘 사이에 한다. 쉬지 않고 움직이면 0.6초까지만 기다린다
+  function idle(f,wait){var t0=0;setTimeout(function w(){var n=performance.now();if(!t0)t0=n;if(n-lastMove<260&&n-t0<600)return setTimeout(w,140);f()},wait)}
 
   /* ---------- 카드·제목 등장: 흐린 상태에서도 글씨는 읽힌다 ---------- */
   var LOW=.42;
@@ -100,7 +100,7 @@
     'vec3 n=mix(c,vec3(l),.22)*vec3(.60,.65,.76);vec3 r=mix(c*vec3(.86,.78,.70),c*vec3(1.10,.96,.78),lamp);n=mix(n,r,k);'+
     'o=mix(o,n,off);o+=o*vec3(.62,.30,.04)*gold*.55*(1.-k*.6);}'+
     'gl_FragColor=vec4(min(o,1.),1.);}';
-  var box=q('.hero-visual .studio'),im=box&&box.querySelector('img'),sun=null,making=false,markT=null;
+  var box=q('.hero-visual .studio'),im=box&&box.querySelector('img'),sun=null,making=false,lost=0,markT=null;
   function makeSun(){
     if(sun||still||!im||!im.complete||!im.naturalWidth)return;
     var cv=D.createElement('canvas'),d=Math.min(devicePixelRatio||1,2);cv.className='dl-sun';cv.setAttribute('aria-hidden','true');
@@ -127,7 +127,9 @@
         // 정확히 낮이면 원본 사진을 그대로 보여준다
         if(Math.abs(x-1)<.0015){cv.style.visibility='hidden';return}
         gl.uniform1f(P,Math.min(x,1));gl.uniform1f(F,Math.max(0,x-1));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.style.visibility='visible'}});
-    cv.addEventListener('webglcontextlost',function(){cv.remove();t.on=false;sun=null});
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cv.remove();T.splice(T.indexOf(t),1);t.on=false;sun=null;making=false;
+      // 휴대폰이 메모리 때문에 거둬 가면 잠시 뒤 다시 켠다
+      if(lost++<4)sunSoon(700*lost)});
     cv.style.visibility='hidden';t.set(.5);cv.style.visibility='hidden';box.insertBefore(cv,im.nextSibling);sun=t;measure();
     // 이미 보고 있는 중이면 지금 모습에서 부드럽게 이어 간다
     t.x=shown()>.05?1:target(t,W.pageYOffset);wake()}
