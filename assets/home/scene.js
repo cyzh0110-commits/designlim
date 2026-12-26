@@ -25,12 +25,15 @@
         want=goalN();return createImageBitmap(blob[want])}).then(function(b){
         hi[want]=b;frame.appendChild(cv);box.classList.add('sc-live');box.classList.remove('sc-wait');ready=true;measure();x=goal();draw(x);
         W.addEventListener('scroll',wake,{passive:true});W.addEventListener('resize',measure);if(W.ResizeObserver)new ResizeObserver(measure).observe(frame);D.addEventListener('visibilitychange',wake);
-        small(0,8);small(4,8);small(2,4);small(1,2)}).catch(fail)}
+        small()}).catch(fail)}
     // 작은 그림은 전부 펼쳐 둔다. 아주 빠르게 넘겨도 빈 칸이 없다
     var q=[],qi=0,ql=0;
-    function small(s,d){for(var i=s;i<N;i+=d)q.push(i);while(ql<2&&qi<q.length)one()}
+    function small(){q=[];qi=0;[[0,8],[4,8],[2,4],[1,2]].forEach(function(a){for(var i=a[0];i<N;i+=a[1])if(!low[i])q.push(i)});while(ql<2&&qi<q.length)one()}
+    // 멀어지면 비운다. 휴대폰 메모리를 다음 장면에 넘긴다
+    function thin(){q=[];qi=0;low.forEach(function(c){c.width=c.height=0});low=[]}
     function one(){ql++;var i=q[qi++];createImageBitmap(blob[i]).then(function(b){
-        var c=D.createElement('canvas');c.width=c.height=300;c.getContext('2d').drawImage(b,0,0,300,300);low[i]=c;if(near&&Math.abs(i-want)<=KEEP&&!hi[i])hi[i]=b;else b.close()}).catch(function(){}).then(function(){ql--;if(qi<q.length)setTimeout(one,0)})}
+        if(!near){b.close();return}
+        var c=D.createElement('canvas');c.width=c.height=300;c.getContext('2d').drawImage(b,0,0,300,300);low[i]=c;if(near&&Math.abs(i-want)<=KEEP&&!hi[i])hi[i]=b;else b.close()}).catch(function(){}).then(function(){ql--;if(qi<q.length&&ql<2)setTimeout(function(){if(ql<2&&qi<q.length)one()},0)})}
     // 지금 자리와 가는 방향의 그림을 미리 펼친다
     function feed(){
       // 빠르게 지나가는 동안에는 큰 그림을 펼치지 않는다. 금방 지나갈 것을 펼치느라 끊긴다
@@ -56,7 +59,7 @@
         // 바로 옆 큰 그림이 있으면 그쪽이 낫다
         for(j=1;j<3;j++){u=hi[want-j]&&hi[want-j].width?want-j:hi[want+j]&&hi[want+j].width?want+j:-1;if(u>=0){b=hi[u];k='h'+u;break}}}
       if(!b||k===shown)return;shown=k;cx.imageSmoothingQuality=k[0]==='l'?'low':'medium';cx.clearRect(0,0,s,s);cx.drawImage(b,0,0,s,s);api.last=k}
-    new IntersectionObserver(function(e){near=e[e.length-1].isIntersecting;if(near){load();if(ready){measure();feed()}}else drop(true)},{rootMargin:'110% 0px 110% 0px'}).observe(box);
+    new IntersectionObserver(function(e){near=e[e.length-1].isIntersecting;if(near){load();if(ready){measure();feed();small()}}else{drop(true);thin()}},{rootMargin:'110% 0px 110% 0px'}).observe(box);
     new IntersectionObserver(function(e){D.documentElement.classList.toggle('in-'+box.id,e[e.length-1].isIntersecting)},{rootMargin:'-45% 0px -45% 0px'}).observe(box);
     box.querySelector('.sc-skip').addEventListener('click',function(){W.scrollTo({top:box.getBoundingClientRect().bottom+W.pageYOffset-innerHeight*.42,behavior:'instant'})});
     api[box.id]={draw:function(p){held=true;x=p;draw(p)},free:function(){held=false;wake()},get ready(){return ready},get x(){return x},get sharp(){return shown==='h'+want},get full(){return low.filter(Boolean).length===N},get canvas(){return cv}};

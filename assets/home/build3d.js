@@ -58,24 +58,34 @@
   var SF='#version 300 es\nprecision highp float;in vec2 w;uniform float s;out vec4 o;void main(){vec2 c=vec2(1.95,3.55),h=vec2(1.95,3.82);vec2 d=abs(w-c)-h;float r=length(max(d,0.))+min(max(d.x,d.y),0.);float a=exp(-max(r,0.)*2.1)*.30*s*smoothstep(1.75,.4,r);o=vec4(vec3(.16,.14,.11)*a,a);}';
 
   var gl,cv,PF,PL,PS,vf,vl,vs,nI,mI,nE,ready=false,started=false,cw=0,ch=0,dpr=1;
-  function prog(v,f){var p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(z){var s=gl.createShader(z[0]);gl.shaderSource(s,z[1]);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&!gl.isContextLost())throw new Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)});gl.linkProgram(p);
+  function prog0(v,f){var p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(z){var s=gl.createShader(z[0]);gl.shaderSource(s,z[1]);gl.compileShader(s);gl.attachShader(p,s)});gl.linkProgram(p);return p}
+  function prog1(p){
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');var u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(var i=0;i<n;i++){var a=gl.getActiveUniform(p,i).name;u[a.replace('[0]','')]=gl.getUniformLocation(p,a)}return{p:p,u:u}}
   function buf(t,d){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b}
   function img(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(i)},function(){ok(i)})};i.onerror=no;i.src=DIR+f+V})}
-  // 스크롤이 잠깐 멈춘 틈에 켠다. 움직이는 중에 켜면 화면이 멈칫한다 (오래 이어지면 12초 뒤에는 켠다)
-  var moved=0;
-  function still(v){var t0=performance.now();return new Promise(function(ok){(function w(){var n=performance.now();if(n-moved>380||n-t0>12000)ok(v);else setTimeout(w,60)})()})}
-  function load(){if(started)return;started=true;W.addEventListener('scroll',function(){moved=performance.now()},{passive:true});moved=performance.now();still().then(load2)}
-  function load2(){
+  // 미리 받아 두고, 켜는 일은 여러 화면에 나눠서 한다. 스크롤이 멈추기를 기다리지 않는다 (쉬지 않고 내려도 켜져야 한다)
+  var data;
+  function rest(v){return new Promise(function(ok){requestAnimationFrame(function(){setTimeout(function(){ok(v)},0)})})}
+  function load(){
+    if(started)return;started=true;
     cv=D.createElement('canvas');cv.className='d3-cv';cv.setAttribute('aria-hidden','true');
     try{gl=cv.getContext('webgl2',{alpha:true,antialias:true,stencil:true,depth:true,premultipliedAlpha:true,powerPreference:'high-performance'})}catch(e){}
     if(!gl)return fail();
-    var small=Math.min(screen.width,screen.height)<700;
-    Promise.all([fetch(DIR+'room.bin'+V).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}),img('light-0.webp'),img('light-1.webp'),photo.decode?photo.decode().catch(function(){}):0]).then(still).then(function(r){init(r[0],[r[1],r[2]])}).catch(fail)}
+    // 휴대폰이 3D를 잠시 거둬 가면 완공 사진을 보이고, 돌려주면 다시 켠다
+    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();rest0()});
+    cv.addEventListener('webglcontextrestored',function(){start()});
+    Promise.all([fetch(DIR+'room.bin'+V).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}),img('light-0.webp'),img('light-1.webp')]).then(function(r){data=r;return start()}).catch(fail)}
+  function rest0(){ready=false;cancelAnimationFrame(raf);raf=0;stepN=-1;cv.remove();if(box.classList.contains('d3-live'))box.classList.add('d3-wait');photo.parentNode.style.opacity='';steps.forEach(function(s){s.classList.remove('on','past')})}
+  var turn=0;
+  function start(){
+    if(!data||gl.isContextLost())return;var me=++turn;function ok(){if(me!==turn||gl.isContextLost())throw 'again'}
+    var ps=[[FV,FF],[LV,LF],[SV,SF]].map(function(a){return prog0(a[0],a[1])}),par=gl.getExtension('KHR_parallel_shader_compile'),t0=performance.now();
+    function made(){return rest().then(function(){ok();if(par&&performance.now()-t0<4000&&!ps.every(function(p){return gl.getProgramParameter(p,par.COMPLETION_STATUS_KHR)}))return made()})}
+    return made().then(function(){PF=prog1(ps[0]);return rest()}).then(function(){ok();PL=prog1(ps[1]);PS=prog1(ps[2]);return rest()}).then(function(){ok();geo(data[0]);return rest()})
+      .then(function(){ok();tex(data[1],0);return rest()}).then(function(){ok();tex(data[2],1);return rest()}).then(function(){ok();show()}).catch(function(e){if(e!=='again')fail()})}
   function fail(){ready=false;box.classList.remove('d3-live','d3-wait');box.classList.add('d3-off');if(cv)cv.remove();cancelAnimationFrame(raf);raf=0}
-  function init(ab,im){
+  function geo(ab){
     var h=new Uint32Array(ab,0,8),nv=h[1],o=32;nI=h[2];mI=h[3];nE=h[4];
-    PF=prog(FV,FF);PL=prog(LV,LF);PS=prog(SV,SF);
     vf=gl.createVertexArray();gl.bindVertexArray(vf);var S=20;
     buf(gl.ARRAY_BUFFER,new Uint8Array(ab,o,nv*S));o+=nv*S;
     gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,S,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.BYTE,true,S,8);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.UNSIGNED_SHORT,true,S,12);gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,4,gl.UNSIGNED_BYTE,true,S,16);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,1,gl.UNSIGNED_SHORT,true,S,6);
@@ -84,12 +94,13 @@
     buf(gl.ARRAY_BUFFER,new Float32Array(k));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     buf(gl.ARRAY_BUFFER,new Uint8Array(ab,o,nE*36));
     [[1,3,gl.FLOAT,false,0],[2,3,gl.FLOAT,false,12],[3,3,gl.BYTE,true,24],[4,4,gl.BYTE,true,28],[5,1,gl.FLOAT,false,32]].forEach(function(a){gl.enableVertexAttribArray(a[0]);gl.vertexAttribPointer(a[0],a[1],a[2],a[3],36,a[4]);gl.vertexAttribDivisor(a[0],1)});
-    vs=gl.createVertexArray();gl.bindVertexArray(vs);buf(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
-    var an=gl.getExtension('EXT_texture_filter_anisotropic');
-    im.forEach(function(m,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LOD,4);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4)});
-    cv.addEventListener('webglcontextlost',function(e){e.preventDefault();fail()});
-    view.insertBefore(cv,view.firstChild);box.classList.add('d3-live');box.classList.remove('d3-wait');ready=true;measure();x=goal();draw(x);W.addEventListener('scroll',wake,{passive:true});W.addEventListener('resize',measure);
+    vs=gl.createVertexArray();gl.bindVertexArray(vs);buf(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null)}
+  function tex(m,i){var an=gl.getExtension('EXT_texture_filter_anisotropic');
+    gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LOD,4);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4)}
+  var hooked=false;
+  function show(){
+    view.insertBefore(cv,view.firstChild);box.classList.add('d3-live');box.classList.remove('d3-wait');ready=true;measure();x=goal();draw(x);if(hooked)return;hooked=true;W.addEventListener('scroll',wake,{passive:true});W.addEventListener('resize',measure);
     if(W.ResizeObserver)new ResizeObserver(measure).observe(view);
     D.addEventListener('visibilitychange',wake)}
 
@@ -175,7 +186,7 @@
     if(bar)bar.style.transform='scaleX('+p.toFixed(4)+')'}
 
   // 가까워졌을 때만 받는다
-  var io=new IntersectionObserver(function(e){if(e.some(function(z){return z.isIntersecting})){io.disconnect();('requestIdleCallback' in W)?requestIdleCallback(load,{timeout:900}):setTimeout(load,120)}},{rootMargin:'140% 0px 140% 0px'});io.observe(box);
+  var io=new IntersectionObserver(function(e){if(e.some(function(z){return z.isIntersecting})){io.disconnect();load()}},{rootMargin:'420% 0px 420% 0px'});io.observe(box);
   // 이 구간에서는 안내 캐릭터를 잠시 치운다
   new IntersectionObserver(function(e){e.forEach(function(z){D.documentElement.classList.toggle('d3-in',z.isIntersecting)})},{rootMargin:'-45% 0px -45% 0px'}).observe(box);
   var sk=box.querySelector('.d3-skip');if(sk)sk.addEventListener('click',function(){var y=box.getBoundingClientRect().bottom+W.pageYOffset-innerHeight*.42;W.scrollTo({top:y,behavior:'instant'})});
