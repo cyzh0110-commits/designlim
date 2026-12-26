@@ -1,0 +1,51 @@
+/* 디자인림 공통 누름 반응 (assets/ui/press.css + press.js)
+   쓰는 법: <html class="dl-ui"> 와 이 파일, press.js를 붙이면 아래 선택자에 자동 적용된다.
+            다른 요소는 data-press="btn | card | ico | link" 를 달면 된다. data-press="off" 는 제외.
+   생각: 벽에 달린 스위치. 떠 있던 판이 누른 쪽부터 눌려 들어가고, 그림자가 짧아진다. 빛은 왼쪽 위에서 온다.
+   빛남·반복 동작·물결 효과는 쓰지 않는다. */
+.dl-ui a,.dl-ui button,.dl-ui [role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+
+/* 판의 두께(--e)와 떠 있는 정도(--z)로 그림자를 만든다 */
+.dl-ui :is(.btn,.btn-quote,.chip,.fbtn,.hero-support,.pcard,.svc,.pm,.step,.f-map-btn,.d-cta a,.map-acts a,.map-acts button,[data-press=btn],[data-press=card]){
+  --sh:rgba(48,38,22,.17);
+  box-shadow:calc(var(--sx,0)*1px) calc(var(--e,4)*var(--z,1)*1px) calc(var(--e,4)*var(--z,1)*2.3px) var(--sh),0 1px 1.5px rgba(48,38,22,.10);}
+.dl-ui :is(.btn,.btn-quote,.hero-support,.d-cta a){--e:7;}
+.dl-ui :is(.chip,.fbtn,.f-map-btn,.step){--e:2.4;}
+.dl-ui :is(.pcard,.svc,.pm){--e:4;}
+.dl-ui :is(.btn-dark,.btn-quote,.hero-support){--sh:rgba(30,28,22,.27);}
+
+.dl-ui .dl-p{transition:background-color .22s ease,border-color .22s ease,color .22s ease,opacity .22s ease;}
+.dl-ui .dl-p:hover{transform:var(--dl-b,none);}
+.dl-ui .dl-p:active{transform:var(--dl-b,none);}
+.dl-p.dl-act{will-change:transform;}
+.dl-p.dl-dn{filter:none;}
+.dl-p.dl-act .ic{translate:calc(var(--mx,0)*.4px) calc(var(--my,0)*.4px);}
+
+/* 얇은 선: 버튼은 안쪽 줄눈, 카드는 도면 모서리 표시, 글자 링크는 밑금 */
+.dl-p>dl-f{position:absolute;inset:0;display:block;border-radius:inherit;pointer-events:none;z-index:2;}
+dl-f::before,dl-f::after{content:"";position:absolute;display:block;}
+.dl-btn>dl-f::before{inset:3px;border:1px solid currentColor;border-radius:var(--dl-r,12px);opacity:.36;
+  clip-path:inset(0 100% 0 0);transition:clip-path .46s cubic-bezier(.3,.7,.2,1);}
+.dl-btn>dl-f::after{display:none;}
+.dl-btn:is(.dl-hov,.dl-dn,:focus-visible)>dl-f::before{clip-path:inset(0 0 0 0);}
+.dl-btn.dl-dn>dl-f::before{opacity:.6;transition-duration:.2s;}
+
+.dl-card>dl-f::before,.dl-card>dl-f::after{width:15px;height:15px;border:0 solid var(--dl-ln,var(--mint-dark,#3B9E9E));opacity:0;
+  transition:opacity .24s ease,transform .42s cubic-bezier(.3,.7,.2,1);}
+.dl-card>dl-f::before{right:9px;top:9px;border-width:1px 1px 0 0;transform:translate(-9px,9px);}
+.dl-card>dl-f::after{left:9px;bottom:9px;border-width:0 0 1px 1px;transform:translate(9px,-9px);}
+.dl-card:is(.dl-hov,.dl-dn,:focus-visible)>dl-f::before,.dl-card:is(.dl-hov,.dl-dn,:focus-visible)>dl-f::after{opacity:1;transform:none;}
+
+.dl-link>dl-f::before{left:var(--dl-pl,0);right:var(--dl-pr,0);bottom:var(--dl-pb,-2px);height:1px;background:currentColor;opacity:.7;
+  transform:scaleX(0);transform-origin:var(--dl-o,0%) 50%;transition:transform .38s cubic-bezier(.3,.7,.2,1);}
+.dl-link>dl-f::after{display:none;}
+.dl-link:is(.dl-hov,.dl-dn,:focus-visible)>dl-f::before{transform:none;}
+
+/* 선 아이콘은 닿는 순간 한 번 다시 그어진다 */
+@keyframes dlInk{from{stroke-dashoffset:66}to{stroke-dashoffset:0}}
+.dl-p:is(.dl-hov,.dl-dn) .ic{stroke-dasharray:66;animation:dlInk .62s cubic-bezier(.35,.1,.2,1) 1;}
+
+@media (prefers-reduced-motion:reduce){
+  .dl-p:is(.dl-hov,.dl-dn) .ic{animation:none;stroke-dasharray:none;}
+  .dl-p.dl-dn{opacity:.78;}
+}

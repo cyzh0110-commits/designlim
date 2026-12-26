@@ -79,8 +79,8 @@ button{font-family:inherit;color:inherit;background:none;border:none;cursor:poin
 :focus-visible{outline:3px solid var(--mint-dark);outline-offset:3px;border-radius:6px;}
 
 /* ---------- scroll progress ---------- */
-.prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;
-  background:linear-gradient(90deg,var(--mint),var(--yellow));transition:width .12s linear,opacity .25s;}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:1200;
+  background:linear-gradient(90deg,var(--mint),var(--yellow));transition:opacity .25s;}
 body.lock .prog{opacity:0;}
 
 /* ---------- nav ---------- */
@@ -91,24 +91,24 @@ body.lock .prog{opacity:0;}
 .nav.scrolled{height:66px;}
 .nav.scrolled::after{background:rgba(250,248,242,.86);backdrop-filter:blur(16px) saturate(1.2);
   border-bottom-color:var(--line);box-shadow:0 4px 24px rgba(30,30,28,.05);}
-.nav-inner{width:100%;max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:18px;}
+.nav-inner{width:100%;max-width:1240px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:12px;}
 .brand{display:flex;align-items:center;flex-shrink:0;}
 .brand img{height:26px;width:auto;transition:transform .3s var(--ease);}
 .brand:hover img{transform:translateY(-1px) scale(1.02);}
-.nav-links{display:flex;align-items:center;gap:4px;margin-left:18px;}
-.nav-links a{position:relative;font-size:14.5px;font-weight:600;color:var(--ink-2);padding:8px 14px;border-radius:999px;white-space:nowrap;
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:6px;}
+.nav-links a{position:relative;font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 8px;border-radius:999px;white-space:nowrap;
   transition:color .2s,background .2s;}
 .nav-links a:hover{background:rgba(255,255,255,.85);color:var(--ink);}
 .nav-links a.on{color:var(--mint-dark);}
-.nav-links a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:2px;background:var(--mint);}
+.nav-links a.on::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:2px;border-radius:2px;background:var(--mint);}
 .nav-area .na-short{display:none;}
 @media (max-width:1360px){
   .nav-area .na-long{display:none;}
   .nav-area .na-short{display:inline;}
 }
-.nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;}
 .nav-tel{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--muted);
-  padding:9px 12px;border-radius:999px;transition:.2s;}
+  padding:9px 8px;border-radius:999px;transition:.2s;}
 .nav-tel:hover{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm);}
 .nav-tel svg{width:15px;height:15px;fill:var(--mint-dark);}
 .btn-quote{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;
@@ -150,8 +150,9 @@ body.lock .prog{opacity:0;}
 h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;letter-spacing:-0.035em;margin-top:14px;}
 .sec-sub{margin-top:14px;font-size:clamp(14.5px,1.35vw,17px);color:var(--muted);line-height:1.72;max-width:600px;}
 .teal{color:var(--mint-dark);}
-.mark{position:relative;white-space:nowrap;padding:0 .06em;margin:0 -.06em;border-radius:3px;
-  background:linear-gradient(180deg,transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%);}
+.mark{position:relative;white-space:nowrap;padding:0 .06em;margin:0 -.06em;isolation:isolate;}
+.mark::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:62%;height:30%;background:var(--yellow);
+  transform:scaleX(var(--u,1));transform-origin:0 50%;}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15.5px;
   padding:15px 24px;border-radius:15px;transition:transform .2s var(--ease),box-shadow .25s,background .25s,border-color .2s;white-space:nowrap;}
 .btn:active{transform:scale(.975);}
@@ -222,8 +223,8 @@ h2.sec-title{font-size:clamp(28px,4.1vw,46px);font-weight:800;line-height:1.22;l
 .float .k{font-size:11px;font-weight:700;color:var(--mint-dark);letter-spacing:.1em;line-height:1.2;}
 .float .v{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;margin-top:2px;line-height:1.25;}
 .float small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px;line-height:1.3;}
-.f1{left:-22px;bottom:-30px;animation:floaty 6s ease-in-out infinite;}
-.f2{right:-16px;top:-14px;text-align:center;animation:floaty 6s ease-in-out .8s infinite;}
+.f1{left:-22px;bottom:-30px;}
+.f2{right:-16px;top:-14px;text-align:center;}
 a.f-tel{display:block;color:inherit;text-decoration:none;cursor:pointer;
   transition:box-shadow .3s var(--ease),border-color .3s;}
 a.f-tel:hover{box-shadow:0 18px 36px rgba(30,30,28,.17);border-color:rgba(89,192,192,.55);}
@@ -269,7 +270,6 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   transform:rotate(-45deg);}
 @media (hover:none){.f-hint{opacity:1;transform:none;}}
 .f2 .num{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1;}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .hero-scroll{margin-top:52px;display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:800;
   letter-spacing:.3em;color:#B4AE9F;}
 .hero-scroll i{display:block;width:44px;height:1px;background:linear-gradient(90deg,#C9C2B2,rgba(201,194,178,0));}
@@ -283,8 +283,6 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .svc .n{font-size:11px;font-weight:800;color:var(--mint);letter-spacing:.18em;}
 .svc h3{font-size:16.5px;font-weight:800;margin-top:10px;letter-spacing:-.02em;}
 .svc p{font-size:13px;color:var(--muted);line-height:1.65;margin-top:7px;}
-.svc::after{content:"";position:absolute;left:0;top:0;width:0;height:3px;background:var(--mint);transition:width .35s var(--ease);}
-.svc:hover::after{width:100%;}
 .marquee{margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
   padding:15px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
 .marquee-track{display:flex;gap:38px;white-space:nowrap;animation:slide 52s linear infinite;width:max-content;}
@@ -404,7 +402,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .pm:active{transform:translateY(-1px) scale(.99);}
 .pm-ico{width:52px;height:52px;border-radius:16px;background:var(--mint-soft);display:flex;align-items:center;
   justify-content:center;flex-shrink:0;transition:background .28s,transform .28s var(--ease);}
-.pm:hover .pm-ico{background:var(--yellow-soft);transform:rotate(-6deg) scale(1.05);}
+.pm:hover .pm-ico{background:#D6F0EE;}
 .pm-ico svg{width:26px;height:26px;stroke:var(--mint-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
 .pm h3{font-size:18px;font-weight:800;letter-spacing:-.025em;}
 .pm p{font-size:14px;color:var(--muted);line-height:1.72;margin-top:7px;}
@@ -455,16 +453,13 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .copy{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:#A8A294;font-weight:600;}
 .egg-trigger{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;line-height:1;letter-spacing:-.01em;
   color:#B3AC9D;padding:5px 8px;border-radius:999px;transition:color .25s var(--ease),background .25s var(--ease);}
-.egg-trigger .egg-star{font-size:12px;line-height:1;color:#C4BDAD;transition:transform .3s var(--ease),color .25s;
-  animation:eggWink 3.8s ease-in-out infinite;}
+.egg-trigger .egg-star{font-size:12px;line-height:1;color:#C4BDAD;transition:transform .3s var(--ease),color .25s;}
 .egg-trigger:hover{color:var(--mint-dark);background:rgba(89,192,192,.09);}
 .egg-trigger.tapped{animation:eggNudge .36s var(--ease);color:var(--mint-dark);background:rgba(89,192,192,.12);}
 .egg-trigger.tapped .egg-hint{font-weight:800;}
 @keyframes eggNudge{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-3px) rotate(-1.5deg)}
   60%{transform:translateX(3px) rotate(1.5deg)}80%{transform:translateX(-2px)}}
-.egg-trigger:hover .egg-star{color:var(--yellow);transform:rotate(90deg) scale(1.2);text-shadow:0 0 10px rgba(255,219,21,.75);}
-@keyframes eggWink{0%,100%{opacity:.7}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.egg-trigger .egg-star{animation:none;opacity:1;}}
+.egg-trigger:hover .egg-star{color:var(--mint-dark);transform:rotate(90deg);}
 .f-note{font-size:12px;color:#B3AC9D;}
 
 /* ---------- mobile quick bar ---------- */
@@ -550,9 +545,6 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .egg-x{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--surface-sub);
   display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:.2s;}
 .egg-x:hover{background:#EDE8DA;color:var(--ink);transform:rotate(90deg);}
-.sparks{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3;}
-.spark{position:absolute;font-size:15px;animation:sparkUp 1.15s var(--ease) forwards;opacity:0;}
-@keyframes sparkUp{0%{opacity:0;transform:translate(0,0) scale(.4)}22%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(140deg)}}
 
 /* ---------- nav: 오시는 길 ---------- */
 .nav-map{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--ink-2);
@@ -591,12 +583,11 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .f-map-btn:hover{border-color:var(--mint);color:var(--mint-dark);box-shadow:var(--shadow-sm);transform:translateY(-1px);}
 .egg2-trigger{display:flex;align-items:center;gap:5px;margin:0 0 9px;font-size:10.5px;font-weight:600;line-height:1;
   color:#C0B9A9;padding:4px 8px 4px 0;border-radius:8px;transition:color .25s var(--ease),background .25s;}
-.egg2-trigger .e2-star{font-size:11.5px;color:#CFC8B8;line-height:1;animation:eggWink 4.4s ease-in-out infinite;transition:transform .3s var(--ease),color .25s;}
+.egg2-trigger .e2-star{font-size:11.5px;color:#CFC8B8;line-height:1;transition:transform .3s var(--ease),color .25s;}
 .egg2-trigger:hover{color:var(--mint-dark);background:rgba(89,192,192,.08);}
-.egg2-trigger:hover .e2-star{color:var(--yellow);transform:rotate(90deg) scale(1.2);text-shadow:0 0 10px rgba(255,219,21,.7);}
+.egg2-trigger:hover .e2-star{color:var(--mint-dark);transform:rotate(90deg);}
 .egg2-trigger.tapped{color:var(--mint-dark);animation:eggNudge .36s var(--ease);}
 .egg2-trigger.tapped .e2-hint{font-weight:800;}
-@media (prefers-reduced-motion:reduce){.egg2-trigger .e2-star{animation:none;opacity:1;}}
 
 .egg2{position:fixed;inset:0;z-index:1160;display:flex;align-items:center;justify-content:center;padding:20px;
   background:rgba(18,18,16,.8);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s;}
@@ -708,7 +699,13 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   .pcard{flex-basis:calc((100% - 36px)/3);}
   .steps{grid-template-columns:repeat(5,1fr);}
   .step .st{font-size:13px;}
-  /* 상단바에 무드 테스트가 더해져 전화번호는 이 폭부터 하단·푸터로 내린다 */
+  /* 좁은 PC·태블릿 가로: 메뉴의 작은 그림을 빼고 무드 이름을 줄인다 */
+  .nav .nav-links .ic{display:none;}
+  .nav-mood .nm-long{display:none;}
+  .nav-mood .nm-short{display:inline;}
+}
+@media (max-width:1239px){
+  /* 전화번호는 이 폭부터 첫 화면 버튼·푸터로 내린다 */
   .nav-tel{display:none;}
 }
 @media (max-width:940px){
@@ -921,9 +918,10 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 }
 </script>
 <!-- 공통 모션 · 스크롤 리빌 · 숫자 카운트업 · CTA 광택 (2·3·4번) -->
-<script>document.documentElement.classList.add('dl-anim');addEventListener('load',function(){setTimeout(function(){if(!window.__dlAnimLoaded){var n=document.querySelectorAll('.reveal,.dl-rev');for(var i=0;i<n.length;i++){n[i].style.opacity='1';n[i].style.transform='none';n[i].style.transition='none';}}},400);});</script>
+<script>document.documentElement.classList.add('dl-anim','dl-ui');addEventListener('load',function(){setTimeout(function(){if(!window.__dlAnimLoaded){var n=document.querySelectorAll('.reveal,.dl-rev');for(var i=0;i<n.length;i++){n[i].style.opacity='1';n[i].style.transform='none';n[i].style.transition='none';}}},400);});</script>
 <noscript><style>.reveal,.dl-rev{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/anim.css?v=20261211b">
+<link rel="stylesheet" href="/assets/ui/press.css?v=1">
 <!-- 첫 화면 빛 연출 · 선 아이콘 -->
 <style>
 .ic{display:inline-block;flex:none;width:1.28em;height:1.28em;vertical-align:-.26em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
@@ -939,15 +937,24 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 .hero-support .hs-ico .ic{width:19px;height:19px;color:#D9BE7A;}
 .quickbar .qi{height:20px;}.quickbar .qi .ic{display:block;width:20px;height:20px;}
 .pm-ico svg{stroke-width:1.5;}
-.dl-shade{position:absolute;background:rgba(74,58,34,.30);filter:blur(9px);will-change:transform,opacity;}
+.dl-shade{position:absolute;will-change:transform,opacity;}
 .nav .brand{position:relative;}
 .dl-touch{position:absolute;left:3%;right:3%;bottom:-7px;height:9px;border-radius:50%;background:rgba(60,46,26,.75);filter:blur(4px);opacity:0;pointer-events:none;}
-.dl-take .hero h1 .mark{background-repeat:no-repeat;background-size:0 100%;}
-.dl-take.dl-draw .hero h1 .mark{background-size:100% 100%;transition:background-size .62s cubic-bezier(.5,.05,.2,1);}
+.dl-take .hero h1 .mark::before{transform:scaleX(0);}
+.dl-take.dl-draw .hero h1 .mark::before{transform:none;transition:transform .62s cubic-bezier(.5,.05,.2,1);}
 .studio .dl-sun{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease);}
 .hero-visual:hover .studio .dl-sun{transform:scale(1.014);}
 .cta-band>.dl-halo{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;}
 .cta-band.dl-lit>.dl-halo{opacity:1;}
+/* 공통 누름 반응(press)을 이 페이지 요소에 맞춘 값 */
+.cbtn,.lb-arrow{--dl-b:translateY(-50%);}.lb-thumb.on{--dl-b:translateY(-2px);}
+.dl-ui .cbtn:hover,.dl-ui .cbtn:active,.dl-ui .lb-arrow:hover,.dl-ui .lb-arrow:active{transform:translateY(-50%);}
+.dl-ui .cbtn:hover{box-shadow:0 8px 22px rgba(48,38,22,.2);background:var(--ink);color:#fff;}
+.dl-ui .nav-mood:hover,.dl-ui .nav-map:hover,.dl-ui .nav-tel:hover{box-shadow:0 3px 9px rgba(48,38,22,.10);}
+.dl-ui .cta-band .btn{--sh:rgba(0,0,0,.34);}
+.pcard{--dl-ln:#fff;}.pcard>dl-f::after{border-color:var(--mint-dark);}
+.dl-ui .step.on,.dl-ui .fbtn.on{--sh:rgba(30,28,22,.27);}
+.dl-mk{stroke-width:1.4;width:1.15em;height:1.15em;vertical-align:-.2em;}
 </style>
 </head>
 <body>
@@ -970,7 +977,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 </script>
 
 <!-- 선 아이콘 모음 -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 20V4l16 16zM8 16v-5l5 5zM4 8h1.6M4 12h1.6"/></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="M5 4h9.5c2.5 0 4.2 1.3 5 3.5-1.5-.8-3-1-4.5-.8V9H5zM8.5 9v12h3V9"/></symbol><symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 3v18M4 6.5h4M4 12.5h4M8 4.5h12v10H8zM11 9.5h6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6V20a1 1 0 01-1 1A16 16 0 013 5V4a1 1 0 011-1h3.6c0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11.5h-8.5L7 20v-3.5H4zM8 9.5h8M8 12.5h5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 100-4.6 2.3 2.3 0 000 4.6z"/></symbol><symbol id="i-mood" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 8.6l4.2-3.2 3.7 5L9 18.5M14.5 14.5H20V20H9M6.5 16.8h.01"/></symbol><symbol id="i-won" viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 100-17 8.5 8.5 0 000 17zM8 9l2 6 2-5.5 2 5.5 2-6M7.5 11.8h9"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><path d="M5.5 3h13v18h-13zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-cafe" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10.5h1.5a2.3 2.3 0 010 4.6H16M8.5 3.5v2.5M12.5 3.5v2.5"/></symbol><symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4.5 3v4.5a2.5 2.5 0 005 0V3M17 21V3c-1.8.6-2.8 2.8-2.8 6 0 2.8.9 4.5 2.8 4.5"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M6 8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM6 20.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 7.6L20 17M8 16.4L20 7"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 1.5v21M1.5 12h21"/><circle cx="12" cy="12" r="5.2"/></symbol><symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 20V4l16 16zM8 16v-5l5 5zM4 8h1.6M4 12h1.6"/></symbol><symbol id="i-hammer" viewBox="0 0 24 24"><path d="M5 4h9.5c2.5 0 4.2 1.3 5 3.5-1.5-.8-3-1-4.5-.8V9H5zM8.5 9v12h3V9"/></symbol><symbol id="i-sign" viewBox="0 0 24 24"><path d="M4 3v18M4 6.5h4M4 12.5h4M8 4.5h12v10H8zM11 9.5h6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6V20a1 1 0 01-1 1A16 16 0 013 5V4a1 1 0 011-1h3.6c0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11.5h-8.5L7 20v-3.5H4zM8 9.5h8M8 12.5h5"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 100-4.6 2.3 2.3 0 000 4.6z"/></symbol><symbol id="i-mood" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 8.6l4.2-3.2 3.7 5L9 18.5M14.5 14.5H20V20H9M6.5 16.8h.01"/></symbol><symbol id="i-won" viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 100-17 8.5 8.5 0 000 17zM8 9l2 6 2-5.5 2 5.5 2-6M7.5 11.8h9"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><path d="M5.5 3h13v18h-13zM8.5 6.5h7v3h-7zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol><symbol id="i-cafe" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10.5h1.5a2.3 2.3 0 010 4.6H16M8.5 3.5v2.5M12.5 3.5v2.5"/></symbol><symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v18M4.5 3v4.5a2.5 2.5 0 005 0V3M17 21V3c-1.8.6-2.8 2.8-2.8 6 0 2.8.9 4.5 2.8 4.5"/></symbol><symbol id="i-cut" viewBox="0 0 24 24"><path d="M6 8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM6 20.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 7.6L20 17M8 16.4L20 7"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10zM10 20v-6h4v6"/></symbol></svg>
 
 <div class="prog" id="prog" aria-hidden="true"></div>
 
@@ -1109,22 +1116,22 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <section class="services">
   <div class="wrap">
     <div class="svc-grid">
-      <div class="svc reveal" role="button" tabindex="0" data-yomi="1" data-line="가게 첫인상은 여기서 시작해요! ✨">
+      <div class="svc dl-rise" role="button" tabindex="0" data-yomi="1" data-line="가게 첫인상은 여기서 시작해요!">
         <div class="n">01</div>
         <h3>상업공간 인테리어</h3>
         <p>카페·식당·미용실·학원까지. 업종에 맞는 동선과 마감으로 설계부터 시공까지.</p>
       </div>
-      <div class="svc reveal" role="button" tabindex="0" data-yomi="2" data-line="간판은 3초 안에 기억나야죠! 🪧" style="transition-delay:.06s">
+      <div class="svc dl-rise" role="button" tabindex="0" data-yomi="2" data-line="간판은 3초 안에 기억나야죠! 🪧">
         <div class="n">02</div>
         <h3>옥외간판 · 사인</h3>
         <p>브랜드의 첫인상을 만드는 간판. 기획·제작·설치를 한 번에 진행합니다.</p>
       </div>
-      <div class="svc reveal" role="button" tabindex="0" data-yomi="3" data-line="공사 전에 3D로 먼저 걸어봐요 👀" style="transition-delay:.12s">
+      <div class="svc dl-rise" role="button" tabindex="0" data-yomi="3" data-line="공사 전에 3D로 먼저 걸어봐요 👀">
         <div class="n">03</div>
         <h3>3D 시안</h3>
         <p>시공 전에 완성된 공간을 3D로 먼저 확인합니다. 자재·컬러도 화면에서.</p>
       </div>
-      <div class="svc reveal" role="button" tabindex="0" data-yomi="4" data-line="브랜드는 공간에서 완성돼요! 🏆" style="transition-delay:.18s">
+      <div class="svc dl-rise" role="button" tabindex="0" data-yomi="4" data-line="브랜드는 공간에서 완성돼요! 🏆">
         <div class="n">04</div>
         <h3>FC 사업본부</h3>
         <p>프랜차이즈 공간 기획과 시공. 브랜드 아이덴티티를 공간으로 구현합니다.</p>
@@ -1143,13 +1150,13 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <!-- ===================== PORTFOLIO ===================== -->
 <section class="section portfolio" id="portfolio">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head dl-rise">
       <p class="eyebrow">Portfolio</p>
       <h2 class="sec-title">직접 시공한 <span class="teal">공간</span>들</h2>
       <p class="sec-sub">인스타그램에 기록한 실제 시공 현장 20곳, 사진 341장을 모두 모았습니다. 카드를 누르면 그 현장의 사진 전체를 넘겨 볼 수 있어요.</p>
     </div>
 
-    <div class="filters reveal" id="filters" role="tablist" aria-label="업종 필터">
+    <div class="filters dl-rise" id="filters" role="tablist" aria-label="업종 필터">
       <button class="fbtn on" data-filter="all" role="tab" aria-selected="true">전체 <span class="cnt">20</span></button>
       <button class="fbtn" data-filter="cafe" role="tab" aria-selected="false">카페·디저트 <span class="cnt">4</span></button>
       <button class="fbtn" data-filter="food" role="tab" aria-selected="false">식당·주점 <span class="cnt">2</span></button>
@@ -1158,7 +1165,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       <button class="fbtn" data-filter="home" role="tab" aria-selected="false">주거·기타 <span class="cnt">2</span></button>
     </div>
 
-    <div class="carousel reveal" id="carousel">
+    <div class="carousel" id="carousel">
       <button class="cbtn cbtn-prev" id="pPrev" type="button" aria-label="이전 포트폴리오 페이지" aria-controls="pages">‹</button>
       <div class="pages-viewport" id="pagesViewport">
         <div class="pages" id="pages">
@@ -1532,7 +1539,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </div>
     </div>
 
-    <div class="grid-foot reveal">
+    <div class="grid-foot dl-rise">
       <p>사진은 모두 실제 시공 현장 기록입니다. 같은 업종·평수 상담 때 더 자세히 보여드립니다.</p>
       <div class="gf-acts">
         <a href="/area/" class="btn btn-mint-out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg> 지역별 시공 지도</a>
@@ -1545,29 +1552,29 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <!-- ===================== PROCESS ===================== -->
 <section class="section process" id="process">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head dl-rise">
       <p class="eyebrow">Process</p>
       <h2 class="sec-title">계약부터 준공까지, <span class="teal">다섯 단계</span></h2>
       <p class="sec-sub">단계를 눌러 각 과정에서 무엇을 하고, 무엇을 약속하는지 확인해 보세요.</p>
     </div>
 
-    <div class="steps reveal" id="steps" role="tablist" aria-label="시공 프로세스"></div>
+    <div class="steps dl-rise" id="steps" role="tablist" aria-label="시공 프로세스"></div>
 
-    <div class="panel reveal" id="panel" role="tabpanel" aria-live="polite"></div>
+    <div class="panel dl-rise" id="panel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 
 <!-- ===================== PROMISE ===================== -->
 <section class="section" id="promise">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head dl-rise">
       <p class="eyebrow">Why DESIGN LIM</p>
       <h2 class="sec-title">디자인림의 <span class="mark">네 가지 약속</span></h2>
       <p class="sec-sub">공사는 한 번이지만, 그 공간은 오래 쓰입니다. 그래서 견적·시공·A/S까지 기준을 분명하게 둡니다.</p>
     </div>
 
     <div class="promise-grid">
-      <div class="pm reveal" role="button" tabindex="0" data-pm="1" data-line="항목별 단가까지 투명하게 보여드려요!">
+      <div class="pm dl-rise" role="button" tabindex="0" data-pm="1" data-line="항목별 단가까지 투명하게 보여드려요!">
         <div class="pm-ico">
           <svg viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 012 2v0H7v0a2 2 0 012-2z"/><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 11h8M8 15h5"/></svg>
         </div>
@@ -1578,7 +1585,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         </div>
       </div>
 
-      <div class="pm reveal" role="button" tabindex="0" data-pm="2" data-line="본계약 고객님께 현장 특전 챙겨드려요!" style="transition-delay:.06s">
+      <div class="pm dl-rise" role="button" tabindex="0" data-pm="2" data-line="본계약 고객님께 현장 특전 챙겨드려요!">
         <div class="pm-ico">
           <svg viewBox="0 0 24 24"><path d="M18.5 11V7l-4-4H5v18h7"/><path d="M14.5 3v4h4M8 11h6M8 14.5h3"/><circle cx="16.8" cy="17.5" r="3.3"/><path d="M15.5 17.600l1 1 1.700-2"/></svg>
         </div>
@@ -1589,7 +1596,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         </div>
       </div>
 
-      <div class="pm reveal" role="button" tabindex="0" data-pm="3" data-line="직영 시공팀이 공정표대로 책임져요!" style="transition-delay:.12s">
+      <div class="pm dl-rise" role="button" tabindex="0" data-pm="3" data-line="직영 시공팀이 공정표대로 책임져요!">
         <div class="pm-ico">
           <svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/></svg>
         </div>
@@ -1600,7 +1607,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         </div>
       </div>
 
-      <div class="pm reveal" role="button" tabindex="0" data-pm="4" data-line="준공 후 1년 A/S까지 약속해요 🤙" style="transition-delay:.18s">
+      <div class="pm dl-rise" role="button" tabindex="0" data-pm="4" data-line="준공 후 1년 A/S까지 약속해요 🤙">
         <div class="pm-ico">
           <svg viewBox="0 0 24 24"><path d="M20.8 8.6a5 5 0 00-8.8-1.8A5 5 0 003.2 8.6C2.2 12 5.5 15 12 19c6.5-4 9.8-7 8.8-10.4z"/><path d="M12 19v-9"/></svg>
         </div>
@@ -1612,7 +1619,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
       </div>
     </div>
 
-    <div class="cta-band reveal" style="margin-top:20px">
+    <div class="cta-band dl-rise" style="margin-top:20px">
       <div>
         <p class="eyebrow">Quick Quote</p>
         <h2>우리 가게,<br>얼마나 들까요?</h2>
@@ -1649,7 +1656,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <div class="f-top">
       <div class="f-brand">
         <button class="egg2-trigger" id="egg2Trigger" type="button" aria-haspopup="dialog" aria-controls="egg2">
-          <span class="e2-star" aria-hidden="true">✦</span><span class="e2-hint">여기도 3번 터치해보세요</span>
+          <span class="e2-star" aria-hidden="true"><svg class="ic dl-mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mark"/></svg></span><span class="e2-hint">여기도 3번 터치해보세요</span>
         </button>
         <img src="quote/designlim-logo.svg" alt="DESIGN LIM" id="footerLogo" width="640" height="133">
         <p>상업공간 인테리어 · 옥외간판 · 3D 시안<br>공간 인테리어, 옥외간판. 디자인림.</p>
@@ -1692,7 +1699,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     <div class="f-bottom">
       <div class="copy">
         <span>© 2026 DESIGNLIM. All rights reserved.</span>
-        <button class="egg-trigger" id="eggTrigger" aria-label="숨은 요소 열기"><span class="egg-star" aria-hidden="true">✦</span><span class="egg-hint">여기를 3번 눌러보세요</span></button>
+        <button class="egg-trigger" id="eggTrigger" aria-label="숨은 요소 열기"><span class="egg-star" aria-hidden="true"><svg class="ic dl-mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mark"/></svg></span><span class="egg-hint">여기를 3번 눌러보세요</span></button>
       </div>
       <span class="f-note">공간 인테리어 · 옥외간판 · 3D 시안</span>
     </div>
@@ -1746,7 +1753,6 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <!-- ===================== EASTER EGG ===================== -->
 <div class="egg" id="egg" role="dialog" aria-modal="true" aria-labelledby="eggTitle">
   <div class="egg-card" id="eggCard">
-    <div class="sparks" id="sparks" aria-hidden="true"></div>
     <button class="egg-x" id="eggClose" aria-label="닫기">✕</button>
     <img class="egg-logo" src="quote/designlim-logo.svg" alt="DESIGN LIM" width="640" height="133">
     <div class="egg-yomi-wrap">
@@ -1758,7 +1764,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <text><textPath href="#eggArcPath" startOffset="6%">디자인림 홍보대사!</textPath></text>
       </svg>
     </div>
-    <span class="egg-badge">✦ 숨은 홍보대사 발견 ✦</span>
+    <span class="egg-badge"><svg class="ic dl-mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mark"/></svg> 숨은 홍보대사 발견</span>
     <h3 id="eggTitle">어라, 숨은 디자인림<br>홍보대사를 찾으셨네요!</h3>
     <p>오늘도 멋진 공간을 고민 중입니다.<br>편하게 간이 견적도 눌러보세요!</p>
     <div class="egg-acts">
@@ -1773,7 +1779,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   <div class="svc-pop-card" id="svcPopCard">
     <img class="svc-pop-img" id="svcImg" src="assets/yomi-card1.png" alt="디자인림 홍보대사 요미" draggable="false">
     <p class="svc-pop-title" id="svcTitle" hidden></p>
-    <p class="svc-pop-line" id="svcLine">가게 첫인상은 여기서 시작해요! ✨</p>
+    <p class="svc-pop-line" id="svcLine">가게 첫인상은 여기서 시작해요!</p>
     <p class="svc-pop-hint">화면을 누르면 사라져요</p>
   </div>
 </div>
@@ -1886,7 +1892,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 
       <div class="mm-yomi guide" id="mmYomi" role="button" tabindex="0" aria-label="지휘봉으로 길을 안내하는 디자인림 요미">
         <div class="mm-body" id="mmBody"><div class="mm-flip"><img src="assets/yomi-chibi.png" alt="지휘봉을 든 디자인림 요미"></div></div>
-        <div class="mm-bubble on" id="mmBubble">동곤지암IC에서 이 길로 쭉! ✨</div>
+        <div class="mm-bubble on" id="mmBubble">동곤지암IC에서 이 길로 쭉!</div>
       </div>
     </div>
 
@@ -1915,7 +1921,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
     var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
-    prog.style.width = (p * 100).toFixed(2) + '%';
+    prog.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     nav.classList.toggle('scrolled', (window.pageYOffset || h.scrollTop) > 24);
     spy();
   }
@@ -2373,26 +2379,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   setStep(0);
 
   /* ---------- easter egg ---------- */
-  var egg = $('#egg'), eggTrigger = $('#eggTrigger'), footerLogo = $('#footerLogo'), sparks = $('#sparks');
-  var sparkChars = ['✦','✧','✨','★','･ﾟ'];
-  function makeSparks(){
-    sparks.innerHTML = '';
-    for(var i = 0; i < 12; i++){
-      var s = document.createElement('span');
-      s.className = 'spark';
-      s.textContent = sparkChars[i % sparkChars.length];
-      s.style.left = (12 + Math.random() * 76) + '%';
-      s.style.top = (16 + Math.random() * 62) + '%';
-      s.style.setProperty('--dx', (Math.random() * 120 - 60).toFixed(0) + 'px');
-      s.style.setProperty('--dy', (-40 - Math.random() * 70).toFixed(0) + 'px');
-      s.style.animationDelay = (Math.random() * 0.24).toFixed(2) + 's';
-      s.style.fontSize = (11 + Math.random() * 10).toFixed(0) + 'px';
-      s.style.color = i % 3 === 0 ? '#59C0C0' : (i % 3 === 1 ? '#FFDB15' : '#1E1E1C');
-      sparks.appendChild(s);
-    }
-  }
+  var egg = $('#egg'), eggTrigger = $('#eggTrigger'), footerLogo = $('#footerLogo');
   function openEgg(){
-    makeSparks();
     egg.classList.add('on');
     refreshLock();
     setTimeout(function(){ $('#eggClose').focus({preventScroll:true}); }, 60);
@@ -2427,7 +2415,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
     if(clicks >= 3){ clicks = 0; openEgg(); }
   });
 
-  /* ---------- 이스터에그 2 : 푸터 로고 위 ✦ 3번 터치 ---------- */
+  /* ---------- 이스터에그 2 : 푸터 로고 위 기준점 3번 터치 ---------- */
   var egg2 = $('#egg2'), egg2Trigger = $('#egg2Trigger');
   function openEgg2(){
     egg2.classList.add('on');
@@ -2499,7 +2487,7 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   var MM_DRIVE = [[0, '동곤지암IC 진출! 🚙'], [0.32, '광여로 직진~'], [0.72, '곤지암사거리 지나 쭉~']];
   var MM_ARRIVE = '스튜디오 주차 완료! 🚩';
   /* 지휘봉을 든 요미의 길안내 멘트 (번갈아) */
-  var MM_GUIDE = ['동곤지암IC에서 이 길로 쭉! ✨', '광여로 따라오면 바로예요~ 🚙', '여기가 디자인림 스튜디오! 🚩'];
+  var MM_GUIDE = ['동곤지암IC에서 이 길로 쭉!', '광여로 따라오면 바로예요~ 🚙', '여기가 디자인림 스튜디오! 🚩'];
   var mmLen = 0, mmRAF = 0, mmRunning = false, mmT0 = 0, mmPhase = 'drive', mmDriveMs = 7600, mmT = 0,
       mmDir = 1, mmEvMsg = '', mmEvHold = 0, mmGuideIdx = 0, mmGuideTimer = 0, mmYomiHold = 0;
 
@@ -2754,7 +2742,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
   onScroll();
 })();
 </script>
-<script src="/assets/home/take.js?v=1" defer></script>
+<script src="/assets/home/take.js?v=2" defer></script>
+<script src="/assets/ui/press.js?v=1" defer></script>
 <script src="/assets/anim.js?v=20261226" data-page="home" defer></script>
 </body>
 </html>
