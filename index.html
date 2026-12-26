@@ -926,6 +926,23 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <link rel="stylesheet" href="/assets/anim.css?v=20261211b">
 </head>
 <body>
+<!-- 첫 화면 인트로: 끄려면 이 블록만 지우면 된다 -->
+<script>
+(function(){
+  try{
+    if(sessionStorage.getItem('dlIntro')||location.hash||window.pageYOffset>0||!('playsInline' in document.createElement('video')))return;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+    if(document.hidden||/bot|crawl|spider|yeti|daum|lighthouse|preview/i.test(navigator.userAgent))return;
+    sessionStorage.setItem('dlIntro','1');
+  }catch(e){return}
+  var b=document.createElement('div');b.id='dl-intro';b.setAttribute('aria-hidden','true');
+  b.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;z-index:2147483000;background:#FAF8F2';
+  document.body.appendChild(b);
+  function off(){if(!window.__dlIntro&&b.parentNode)b.parentNode.removeChild(b)}
+  var s=document.createElement('script');s.src='/assets/intro/intro.js?v=1';s.async=true;s.onerror=off;document.head.appendChild(s);
+  setTimeout(off,3000);
+})();
+</script>
 
 <div class="prog" id="prog" aria-hidden="true"></div>
 
