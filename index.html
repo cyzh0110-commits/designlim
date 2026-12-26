@@ -922,7 +922,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 <noscript><style>.reveal,.dl-rev{opacity:1!important;transform:none!important}</style></noscript>
 <link rel="stylesheet" href="/assets/anim.css?v=20261211b">
 <link rel="stylesheet" href="/assets/ui/press.css?v=1">
-<link rel="stylesheet" href="/assets/home/build3d.css?v=1">
+<link rel="stylesheet" href="/assets/home/build3d.css?v=2">
+<link rel="stylesheet" href="/assets/home/scene.css?v=1">
 <!-- 첫 화면 빛 연출 · 선 아이콘 -->
 <style>
 .ic{display:inline-block;flex:none;width:1.28em;height:1.28em;vertical-align:-.26em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
@@ -1122,10 +1123,36 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
         <h3>상업공간 인테리어</h3>
         <p>카페·식당·미용실·학원까지. 업종에 맞는 동선과 마감으로 설계부터 시공까지.</p>
       </div>
+      <!-- 철거 → 뼈대 → 벽체 → 퍼티 → 도장 → 바닥 -->
+      <div class="sc" id="dlroom" data-dir="/assets/home/scene/room" data-v="?v=1" data-n="121" data-cut=".04,.24,.475,.575,.735">
+        <div class="sc-pin">
+          <div class="sc-head"><h3>벽 하나도 <br>순서대로 세웁니다.</h3></div>
+          <div class="sc-obj"><img src="/assets/home/scene/room.webp?v=1" width="1000" height="1000" loading="lazy" decoding="async" alt="흰 벽에 아치 출입구를 낸 상가 내부 3D 모형"></div>
+          <div class="sc-foot">
+            <ol class="sc-steps"><li class="sc-step">철거</li><li class="sc-step">뼈대</li><li class="sc-step">벽체</li><li class="sc-step">퍼티</li><li class="sc-step">도장</li><li class="sc-step">바닥</li></ol>
+            <div class="sc-bar" aria-hidden="true"><i></i></div>
+            <p class="sc-note">실제 현장을 바탕으로 만든 3D입니다.</p>
+            <button class="sc-skip" type="button">이 장면 넘기기</button>
+          </div>
+        </div>
+      </div>
       <div class="svc dl-rise" role="button" tabindex="0" data-yomi="2" data-line="간판은 3초 안에 기억나야죠! 🪧">
         <div class="n">02</div>
         <h3>옥외간판 · 사인</h3>
         <p>브랜드의 첫인상을 만드는 간판. 기획·제작·설치를 한 번에 진행합니다.</p>
+      </div>
+      <!-- 뼈대 → 외벽 → 창 → 간판면 → 글자 → 미아 헤어 -->
+      <div class="sc" id="dlsign" data-dir="/assets/home/scene/sign" data-v="?v=1" data-n="121" data-cut=".21,.31,.44,.56,.87">
+        <div class="sc-pin">
+          <div class="sc-head"><h3>글자보다 벽을 <br>먼저 만듭니다.</h3></div>
+          <div class="sc-obj"><img src="/assets/home/scene/sign.webp?v=1" width="1000" height="1000" loading="lazy" decoding="async" alt="흰 외벽과 나무 창틀 위에 금색 MIA HAIR 입체 글자를 붙인 미용실 외관 3D 모형"></div>
+          <div class="sc-foot">
+            <ol class="sc-steps"><li class="sc-step">뼈대</li><li class="sc-step">외벽</li><li class="sc-step">창</li><li class="sc-step">간판면</li><li class="sc-step">글자</li><li class="sc-step">미아 헤어</li></ol>
+            <div class="sc-bar" aria-hidden="true"><i></i></div>
+            <p class="sc-note">실제 현장을 바탕으로 만든 3D입니다.</p>
+            <button class="sc-skip" type="button">이 장면 넘기기</button>
+          </div>
+        </div>
       </div>
       <div class="svc dl-rise" role="button" tabindex="0" data-yomi="3" data-line="공사 전에 3D로 먼저 걸어봐요 👀">
         <div class="n">03</div>
@@ -2763,7 +2790,8 @@ a.f-tel:hover .f-hint,a.f-tel:focus-visible .f-hint{opacity:1;transform:none;}
 </script>
 <script src="/assets/home/take.js?v=2" defer></script>
 <script src="/assets/ui/press.js?v=1" defer></script>
-<script src="/assets/home/build3d.js?v=1" defer></script>
+<script src="/assets/home/build3d.js?v=2" defer></script>
+<script src="/assets/home/scene.js?v=1" defer></script>
 <script src="/assets/anim.js?v=20261226" data-page="home" defer></script>
 </body>
 </html>

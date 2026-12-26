@@ -27,6 +27,9 @@
 .d3-live .d3-bar{display:block;width:min(220px,56vw);height:2px;margin:4px auto 0;background:#E4DECF;overflow:hidden;}
 .d3-bar i{display:block;height:100%;background:#59C0C0;transform-origin:0 50%;transform:scaleX(0);}
 .d3-live .d3-skip{display:inline-block;margin:0 0 -6px;min-height:44px;padding:0 16px;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#7d7769;cursor:pointer;text-decoration:underline;text-underline-offset:4px;}
+/* 받는 동안에는 완공 사진과 마지막 글 */
+.d3-wait .d3-frame{opacity:1;}
+.d3-wait .d3-step:last-child{opacity:1;translate:0 0;}
 html.d3-in .yomi-greet{opacity:0!important;pointer-events:none!important;visibility:hidden;}
 @media (max-width:1024px){.d3{order:0;}}
 @media (min-width:900px){

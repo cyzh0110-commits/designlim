@@ -4,7 +4,9 @@
   'use strict';
   var W=window,D=document,box=D.getElementById('dl3d');if(!box)return;
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,robot=/bot|crawl|spider|mediapartners|google-|yeti|daum|lighthouse|preview/i.test(navigator.userAgent);
-  if(calm||robot||!W.IntersectionObserver)return;
+  if(calm||robot||!W.IntersectionObserver||!W.WebGL2RenderingContext)return;
+  // 자리를 먼저 잡아 둔다. 나중에 길어지면 보던 화면이 밀린다
+  if(innerHeight>=500)box.classList.add('d3-live','d3-wait');
   var DIR=box.getAttribute('data-dir')||'/assets/home/3d/',V=box.getAttribute('data-v')||'',pin=box.querySelector('.d3-pin'),view=box.querySelector('.d3-view'),photo=box.querySelector('.d3-photo'),steps=[].slice.call(box.querySelectorAll('.d3-step')),bar=box.querySelector('.d3-bar i'),head=box.querySelector('.d3-head');
   var BT=26,BB=44,H=3.26,ROOM=[-.2,-.15,3.7,7.5],YM=3.1275,PI=Math.PI;
   function cl(v,a,b){return v<a?a:v>b?b:v}
@@ -60,14 +62,17 @@
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('link');var u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(var i=0;i<n;i++){var a=gl.getActiveUniform(p,i).name;u[a.replace('[0]','')]=gl.getUniformLocation(p,a)}return{p:p,u:u}}
   function buf(t,d){var b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b}
   function img(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){(i.decode?i.decode():Promise.resolve()).then(function(){ok(i)},function(){ok(i)})};i.onerror=no;i.src=DIR+f+V})}
-  function load(){
-    if(started)return;started=true;
+  // 스크롤이 잠깐 멈춘 틈에 켠다. 움직이는 중에 켜면 화면이 멈칫한다 (오래 이어지면 12초 뒤에는 켠다)
+  var moved=0;
+  function still(v){var t0=performance.now();return new Promise(function(ok){(function w(){var n=performance.now();if(n-moved>380||n-t0>12000)ok(v);else setTimeout(w,60)})()})}
+  function load(){if(started)return;started=true;W.addEventListener('scroll',function(){moved=performance.now()},{passive:true});moved=performance.now();still().then(load2)}
+  function load2(){
     cv=D.createElement('canvas');cv.className='d3-cv';cv.setAttribute('aria-hidden','true');
     try{gl=cv.getContext('webgl2',{alpha:true,antialias:true,stencil:true,depth:true,premultipliedAlpha:true,powerPreference:'high-performance'})}catch(e){}
     if(!gl)return fail();
     var small=Math.min(screen.width,screen.height)<700;
-    Promise.all([fetch(DIR+'room.bin'+V).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}),img('light-0.webp'),img('light-1.webp'),photo.decode?photo.decode().catch(function(){}):0]).then(function(r){init(r[0],[r[1],r[2]])}).catch(fail)}
-  function fail(){ready=false;box.classList.remove('d3-live');box.classList.add('d3-off');if(cv)cv.remove();cancelAnimationFrame(raf);raf=0}
+    Promise.all([fetch(DIR+'room.bin'+V).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}),img('light-0.webp'),img('light-1.webp'),photo.decode?photo.decode().catch(function(){}):0]).then(still).then(function(r){init(r[0],[r[1],r[2]])}).catch(fail)}
+  function fail(){ready=false;box.classList.remove('d3-live','d3-wait');box.classList.add('d3-off');if(cv)cv.remove();cancelAnimationFrame(raf);raf=0}
   function init(ab,im){
     var h=new Uint32Array(ab,0,8),nv=h[1],o=32;nI=h[2];mI=h[3];nE=h[4];
     PF=prog(FV,FF);PL=prog(LV,LF);PS=prog(SV,SF);
@@ -84,7 +89,7 @@
     im.forEach(function(m,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LOD,4);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4)});
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();fail()});
-    view.insertBefore(cv,view.firstChild);box.classList.add('d3-live');ready=true;measure();x=goal();draw(x);W.addEventListener('scroll',wake,{passive:true});W.addEventListener('resize',measure);
+    view.insertBefore(cv,view.firstChild);box.classList.add('d3-live');box.classList.remove('d3-wait');ready=true;measure();x=goal();draw(x);W.addEventListener('scroll',wake,{passive:true});W.addEventListener('resize',measure);
     if(W.ResizeObserver)new ResizeObserver(measure).observe(view);
     D.addEventListener('visibilitychange',wake)}
 
