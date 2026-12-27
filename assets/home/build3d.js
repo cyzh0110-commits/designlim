@@ -139,21 +139,22 @@
   var away=false;
   function measure(){
     if(!ready)return;
+    // 자리와 진행 구간은 그림판 크기와 상관없이 먼저 잡는다 (멀리 있을 때도 시작 위치가 어긋나지 않게)
+    var pr=photo.parentNode;rc={x:pr.offsetLeft,y:pr.offsetTop+BT,w:pr.offsetWidth,h:pr.offsetHeight};
+    var y=box.getBoundingClientRect().top+W.pageYOffset;r0=y-innerHeight*.35;r1=y+box.offsetHeight-pin.offsetHeight;prev=-1;
     // 멀리 있을 때는 그림판을 접어 휴대폰 메모리를 비워 둔다
-    if(away){cv.width=cv.height=1;prev=-1;return}
+    if(away){cv.width=cv.height=1;return}
     // 가로로 눕힌 휴대폰처럼 낮은 화면에서는 완공 사진만 보여준다
     var low=innerHeight<500;box.classList.toggle('d3-live',!low);cv.style.display=low?'none':'';if(low){photo.parentNode.style.opacity='';return}
     var r=cv.getBoundingClientRect(),d=Math.min(W.devicePixelRatio||1,r.width<700?2.5:2);if(!r.width)return;
-    cw=r.width;ch=r.height;var w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}dpr=d;
-    var pr=photo.parentNode;rc={x:pr.offsetLeft,y:pr.offsetTop+BT,w:pr.offsetWidth,h:pr.offsetHeight};
-    var y=box.getBoundingClientRect().top+W.pageYOffset;r0=y-innerHeight*.35;r1=y+box.offsetHeight-pin.offsetHeight;prev=-1;wake()}
+    cw=r.width;ch=r.height;var w=Math.round(cw*d),h=Math.round(ch*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}dpr=d;wake()}
   function goal(){
     // 화면에 들어오는 동안 선이 그려지기 시작하고, 고정된 뒤 나머지가 진행된다
     var y=W.pageYOffset;return cl((y-r0)/(r1-r0),0,1)}
   var held=false;
   function wake(){if(!raf&&ready&&!held&&innerHeight>=500&&!D.hidden){last=0;raf=requestAnimationFrame(tick)}}
   function tick(n){raf=0;if(held)return;var g=goal(),dt=last?Math.min(60,n-last):16;last=n;var d=g-x;if(Math.abs(d)<.00004)x=g;else{x+=d*(1-Math.exp(-dt/TAU));raf=requestAnimationFrame(tick)}
-    if(x!==prev){var r=box.getBoundingClientRect();if(r.bottom>-80&&r.top<innerHeight+80)draw(x);prev=x}}
+    if(x!==prev){var r=box.getBoundingClientRect();if(r.bottom>-80&&r.top<innerHeight+80){draw(x);prev=x}}}
   function set(p,o){gl.useProgram(p.p);for(var k in o){var u=p.u[k],v=o[k];if(u===undefined)continue;if(k==='vp')gl.uniformMatrix4fv(u,false,v);else if(k==='rise')gl.uniform1fv(u,v);else if(k==='t0'||k==='t1')gl.uniform1i(u,v);else if(v.length===3)gl.uniform3fv(u,v);else if(v.length===2)gl.uniform2fv(u,v);else gl.uniform1f(u,v)}}
   var PAPER=[250/255,248/255,242/255];
   function draw(p){
